@@ -1,16 +1,25 @@
-# miuni_entrance_project
+# MiUni Entrance Project
 
-A new Flutter project.
+A Flutter-based service discovery app inspired by Yelp, focused on connecting users with local service providers such as cleaning personnel, butlers, mechanics, gardeners, and pool maintenance workers.
 
-## Getting Started
+## 📱 App Overview
 
-This project is a starting point for a Flutter application.
+This app is designed to help users discover and connect with local service providers in a user-friendly, efficient, and visually appealing way.
 
-A few resources to get you started if this is your first Flutter project:
+## 🛠️ Technologies Used
+- Flutter
+- Dart
+- BLoC/Cubit for state management
+- Clean Architecture
+- Local Database (Hive or sqflite)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## ✅ Key Features
+- Theme Switching: Light, Dark, and System modes
+- Service Listings and Details
+- Search Functionality
+- Favorites Management
+- Settings Page for User Preferences
+- Local Persistence
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🤝 Purpose
+This project is developed as part of an evaluation for FT Innovations LLC in Mayagüez, Puerto Rico, showcasing best practices in mobile development using Flutter, state management, and clean architecture principles.
