@@ -19,12 +19,3 @@ What should be achieved when this task is completed?
 
 ### 📝 Notes
 Any additional context or files.
-
-### 📅 Milestone
-[Select milestone]
-
-### 🔄 Status
-- [ ] To Do
-- [ ] In Progress
-- [ ] Review
-- [ ] Done
