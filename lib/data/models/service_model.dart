@@ -1,24 +1,16 @@
+import 'package:miuni_entrance_project/domain/entities/service_entity.dart';
 import 'dart:math';
 
-class ServiceModel {
-  late final String name;
-  late final String location;
-  late final String workerName;
-  late final String datePosted;
-  late int stars;
-  late final String description;
-  late final String? pictureUrl;
-  late final List<String>? imagesUrls;
-
+class ServiceModel extends ServiceEntity {
   ServiceModel({
-    required this.name,
-    required this.location,
-    required this.workerName,
-    required this.datePosted,
-    required this.stars,
-    required this.description,
-    this.pictureUrl,
-    this.imagesUrls,
+    required super.name,
+    required super.location,
+    required super.workerName,
+    required super.datePosted,
+    required super.stars,
+    required super.description,
+    super.pictureUrl,
+    super.imagesUrls,
   }) {
     stars = min(stars, 5); // Handle invalid stars amount
   }

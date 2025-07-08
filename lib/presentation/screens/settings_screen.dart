@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/theme_cubit.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -8,14 +10,12 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  bool _isOn = false;
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
-        title: const Text('Settings'),
+        title: Text("Settings", style: TextStyle(fontSize: 30)),
         backgroundColor: Theme.of(context).colorScheme.secondary,
       ),
       body: Center(
@@ -35,11 +35,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   Switch(
                     activeColor: Theme.of(context).cardColor,
-                    value: _isOn,
+                    value: context.watch<ThemeCubit>().state is DarkThemeState,
                     onChanged: (newValue) {
-                      setState(() {
-                        _isOn = newValue;
-                      });
+                      context.read<ThemeCubit>().setTheme(
+                        newValue ? ThemeMode.dark : ThemeMode.light,
+                      );
                     },
                   ),
                 ],
