@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:miuni_entrance_project/core/constants/strings.dart';
-import 'package:miuni_entrance_project/screens/home_screen.dart';
+import 'package:miuni_entrance_project/config/routes/routes.dart';
+import 'package:miuni_entrance_project/core/themes/app_theme.dart';
 
 void main() {
+  // TODO: add firebase use to run app with stored data
   runApp(const MyApp());
 }
 
@@ -14,10 +16,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: appName,
-      theme: ThemeData(
-        scaffoldBackgroundColor: Color(0xFF151E18),
-      ),
-      home: HomeScreen(),
+      theme: AppTheme.darkTheme,
+      initialRoute: '/',
+      onGenerateRoute: onGenerateRoute,
     );
   }
 }

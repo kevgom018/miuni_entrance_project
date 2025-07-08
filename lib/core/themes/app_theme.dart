@@ -9,7 +9,9 @@ class AppTheme {
 
   static Color darkBackgroundColor = const Color(0xFF1A2127);
   static Color darkPrimaryColor = const Color(0xFF1A2127);
-  static Color darkAccentColor = const Color(0xFF2ECC71); // Same accent for both modes
+  static Color darkAccentColor = const Color(
+    0xFF2ECC71,
+  ); // Same accent for both modes
 
   // Surface colors
   static Color lightSurfaceColor = Colors.white;
@@ -33,6 +35,11 @@ class AppTheme {
       surface: lightSurfaceColor,
     ),
     visualDensity: VisualDensity.adaptivePlatformDensity,
+    textTheme: TextTheme(
+      bodyLarge: TextStyle(color: lightPrimaryTextColor),
+      bodyMedium: TextStyle(color: lightSecondaryTextColor),
+    ),
+    cardColor: Colors.black.withAlpha(220),
   );
 
   static final darkTheme = ThemeData(
@@ -44,6 +51,11 @@ class AppTheme {
       surface: darkSurfaceColor,
     ),
     visualDensity: VisualDensity.adaptivePlatformDensity,
+    textTheme: TextTheme(
+      bodyLarge: TextStyle(color: darkPrimaryTextColor),
+      bodyMedium: TextStyle(color: darkSecondaryTextColor),
+    ),
+    cardColor: Colors.white.withAlpha(230),
   );
 
   static Brightness get currentSystemBrightness =>
