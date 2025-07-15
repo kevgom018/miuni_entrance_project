@@ -8,7 +8,7 @@ abstract class RemoteServicesState extends Equatable {
   const RemoteServicesState({this.services, this.exception});
 
   @override
-  List<Object?> get props => [services!, exception!];
+  List<Object?> get props => [services, exception];
 }
 
 class RemoteServicesLoading extends RemoteServicesState {

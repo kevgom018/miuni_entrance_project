@@ -140,7 +140,8 @@ class _SignUpFormState extends State<SignUpForm> {
                             password: password,
                           );
                       // TODO: add email verification
-                      await FirebaseAuth.instance.currentUser?.sendEmailVerification();
+                      await FirebaseAuth.instance.currentUser
+                          ?.sendEmailVerification();
                       final user = FirebaseAuth.instance.currentUser!;
                       // await FirebaseAuth.instance.currentUser?.linkWithPhoneNumber(phone); // TODO: add support for this line
                       await user.updateDisplayName(name);

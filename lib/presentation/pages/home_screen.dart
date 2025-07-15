@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/core/constants/strings.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_state.dart';
 import 'package:miuni_entrance_project/presentation/widgets/bottom_nav_bar.dart';
 import 'package:miuni_entrance_project/presentation/widgets/listing_card.dart';
@@ -85,16 +86,25 @@ class HomeScreen extends StatelessWidget {
           return const Center(child: Icon(Icons.refresh));
         } else if (state is RemoteServicesSuccess) {
           return SizedBox(
-            // TODO: add scroll down to refresh
             width: 320,
             height: 600,
-            child: ListView.builder(
-              physics: const AlwaysScrollableScrollPhysics(),
-              itemCount: state.services!.length,
-              itemBuilder: (context, index) => Padding(
-                padding: const EdgeInsets.only(top: 15),
-                child: ListingCard(
-                  service: ServiceModel.fromEntity(state.services![index]),
+            child: RefreshIndicator(
+              backgroundColor: Colors.transparent,
+              color: Theme.of(context).colorScheme.secondary,
+              elevation: 0,
+              onRefresh: () async {
+                context.read<RemoteServicesBloc>().add(
+                  GetServices(),
+                ); // Maybe add a way to hold the user from making changes until this goes through
+              },
+              child: ListView.builder(
+                physics: const AlwaysScrollableScrollPhysics(),
+                itemCount: state.services!.length,
+                itemBuilder: (context, index) => Padding(
+                  padding: const EdgeInsets.only(top: 15),
+                  child: ListingCard(
+                    service: ServiceModel.fromEntity(state.services![index]),
+                  ),
                 ),
               ),
             ),
