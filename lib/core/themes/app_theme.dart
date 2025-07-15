@@ -40,6 +40,11 @@ class AppTheme {
       bodyMedium: TextStyle(color: lightSecondaryTextColor),
     ),
     cardColor: darkPrimaryColor,
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: lightAccentColor.withGreen(180),
+      contentTextStyle: TextStyle(color: Colors.white),
+      actionTextColor: Colors.white,
+    ),
   );
 
   static final darkTheme = ThemeData(
@@ -56,6 +61,11 @@ class AppTheme {
       bodyMedium: TextStyle(color: darkSecondaryTextColor),
     ),
     cardColor: lightPrimaryColor,
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: darkAccentColor.withGreen(180),
+      contentTextStyle: TextStyle(color: Colors.black),
+      actionTextColor: Colors.black,
+    ),
   );
 
   static Brightness get currentSystemBrightness =>

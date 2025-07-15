@@ -34,6 +34,7 @@ class ProfileScreen extends StatelessWidget {
         child: Center(
           child: Column(
             children: [
+              const SizedBox(height: 10,),
               (user.photoURL != null
                   ? Container(
                       width: 200,
@@ -53,13 +54,18 @@ class ProfileScreen extends StatelessWidget {
                       size: 200,
                     )),
               const SizedBox(height: 20),
+
+              Divider(),
               ListTile(
                 leading: Icon(Icons.person),
                 title: Text(
                   user.displayName ?? "No display name",
                   style: TextStyle(fontSize: 18),
                 ),
+                trailing:  (user.emailVerified) ? Icon(Icons.verified, color: Colors.blueAccent,) : null,
               ),
+
+              Divider(),
               ListTile(
                 leading: Icon(Icons.email),
                 title: Text(
@@ -67,6 +73,8 @@ class ProfileScreen extends StatelessWidget {
                   style: TextStyle(fontSize: 18),
                 ),
               ),
+              Divider(),
+
               ListTile(
                 leading: Icon(Icons.phone),
                 title: Text(
@@ -74,7 +82,32 @@ class ProfileScreen extends StatelessWidget {
                   style: TextStyle(fontSize: 18),
                 ),
               ),
-              const SizedBox(height: 20),
+              Divider(),
+
+              const SizedBox(height: 10),
+              (!user.emailVerified)
+                  ? TextButton(
+                      style: ButtonStyle(
+                        backgroundColor: WidgetStatePropertyAll(Colors.grey),
+                      ),
+                      onPressed: () async {
+                        await FirebaseAuth.instance.currentUser!
+                            .sendEmailVerification();
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text("Verification email sent!")),
+                          );
+                        }
+                      },
+                      child: Text(
+                        "Resend verification email",
+                        style: TextStyle(
+                          color: Theme.of(context).textTheme.bodyLarge!.color,
+                        ),
+                      ),
+                    )
+                  : SizedBox(),
+              const SizedBox(height: 10),
               ElevatedButton.icon(
                 onPressed: () {
                   Navigator.pushReplacementNamed(context, '/editProfile');

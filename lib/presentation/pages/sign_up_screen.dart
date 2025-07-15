@@ -139,10 +139,8 @@ class _SignUpFormState extends State<SignUpForm> {
                             email: email,
                             password: password,
                           );
-                      // TODO: add email verification
-                      await FirebaseAuth.instance.currentUser
-                          ?.sendEmailVerification();
                       final user = FirebaseAuth.instance.currentUser!;
+                      await user.sendEmailVerification();
                       // await FirebaseAuth.instance.currentUser?.linkWithPhoneNumber(phone); // TODO: add support for this line
                       await user.updateDisplayName(name);
                       await user.updatePhotoURL(photoUrl);
@@ -179,7 +177,11 @@ class _SignUpFormState extends State<SignUpForm> {
                     if (context.mounted &&
                         FirebaseAuth.instance.currentUser != null) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Signed Up successfully')),
+                        const SnackBar(
+                          content: Text(
+                            'Signed Up successfully!\nPlease check your email to verify it.',
+                          ),
+                        ),
                       );
                       Navigator.pop(context);
                     }

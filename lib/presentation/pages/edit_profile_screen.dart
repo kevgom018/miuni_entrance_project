@@ -34,25 +34,32 @@ class EditProfileScreen extends StatelessWidget {
                 final photoUrl = _photoUrlController.text;
                 final email = _emailController.text;
                 final phone = _phoneController.text;
+                final password = _passwordController.text;
                 try {
                   final user = FirebaseAuth.instance.currentUser!;
-                  await user.updateProfile(
-                    displayName: name,
-                    photoURL: photoUrl,
-                  );
-                  await FirebaseFirestore.instance
-                      .collection('users')
-                      .doc(user.uid)
-                      .set({
-                        'name': name,
-                        'email': email,
-                        'photoUrl': photoUrl,
-                        'phone': phone,
-                      }, SetOptions(merge: true));
-                  // user.verifyBeforeUpdateEmail(
-                  //     _emailController.text);
-                  // user.updatePhoneNumber(_phoneController.text); // TODO: make this a possibility
-                  // user.updatePassword(_passwordController.text); // This should probably be somewhere else
+                  if (name != user.displayName ||
+                      photoUrl != user.photoURL ||
+                      user.phoneNumber != phone ||
+                      user.email != email) {
+                    await user.updateProfile(
+                      displayName: name,
+                      photoURL: photoUrl,
+                    );
+                    await user.verifyBeforeUpdateEmail(email);
+                    await FirebaseFirestore.instance
+                        .collection('users')
+                        .doc(user.uid)
+                        .set({
+                          'name': name,
+                          'email': email,
+                          'photoUrl': photoUrl,
+                          // 'phone': phone, // TODO: add this once the user has a phone linked to their account
+                        }, SetOptions(merge: true));
+                    // await user.updatePhoneNumber(phone); // TODO: make this a possibility
+                  }
+                  (password.isNotEmpty)
+                      ? await user.updatePassword(password)
+                      : null; // TODO: take this to its own screen
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
@@ -60,23 +67,22 @@ class EditProfileScreen extends StatelessWidget {
                         duration: Duration(seconds: 2),
                       ),
                     );
+                    Navigator.pushReplacementNamed(
+                      context,
+                      '/profile',
+                      arguments: true,
+                    );
                   }
                 } on FirebaseAuthException catch (e) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text("Error: ${e.message}"),
+                        backgroundColor: Colors.redAccent.shade100,
+                        content: Text("${e.message}"),
                         duration: Duration(seconds: 2),
                       ),
                     );
                   }
-                }
-                if (context.mounted) {
-                  Navigator.pushReplacementNamed(
-                    context,
-                    '/profile',
-                    arguments: true,
-                  );
                 }
               }
             },
@@ -92,6 +98,7 @@ class EditProfileScreen extends StatelessWidget {
             key: _formKey,
             child: Column(
               children: [
+                const SizedBox(height: 10),
                 (user.photoURL != null
                     ? Container(
                         width: 200,

@@ -17,6 +17,7 @@ class RemoteServicesBloc
     GetServices event,
     Emitter<RemoteServicesState> emit,
   ) async {
+    emit(const RemoteServicesLoading());
     final dataState = await _getServicesUseCase();
 
     if (dataState is DataSuccess) {
