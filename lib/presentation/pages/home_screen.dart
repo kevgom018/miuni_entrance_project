@@ -1,0 +1,113 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:miuni_entrance_project/core/constants/strings.dart';
+import 'package:miuni_entrance_project/data/models/service.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_state.dart';
+import 'package:miuni_entrance_project/presentation/widgets/bottom_nav_bar.dart';
+import 'package:miuni_entrance_project/presentation/widgets/listing_card.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      bottomNavigationBar: buildBottomNavigationBar(context, 0),
+      appBar: AppBar(
+        leading: IconButton(
+          padding: EdgeInsets.only(left: 20, top: 5),
+          onPressed: () {},
+          icon: Icon(Icons.search, size: 35),
+        ),
+        title: Text(appName, style: TextStyle(fontSize: 30)),
+        backgroundColor: Theme.of(
+          context,
+        ).colorScheme.secondary, //.withAlpha(200),
+        actions: [
+          IconButton(
+            padding: EdgeInsets.only(right: 28),
+            icon: (FirebaseAuth.instance.currentUser?.photoURL != null)
+                ? Container(
+                    clipBehavior: Clip.hardEdge,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(50),
+                    ),
+                    width: 35,
+                    height: 35,
+                    child: Image.network(
+                      "${FirebaseAuth.instance.currentUser!.photoURL}",
+                    ),
+                  )
+                : const Icon(Icons.account_circle_outlined, size: 35),
+            onPressed: () {
+              (FirebaseAuth.instance.currentUser != null)
+                  ? Navigator.pushNamed(context, '/profile')
+                  : Navigator.pushNamed(context, '/logIn');
+            },
+          ),
+        ],
+      ),
+      backgroundColor: Theme.of(context).primaryColor,
+      body: Padding(
+        padding: const EdgeInsets.only(top: 12.0),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.max,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Top Hits",
+                style: TextStyle(
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              _buildBody(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBody() {
+    return BlocBuilder<RemoteServicesBloc, RemoteServicesState>(
+      builder: (context, state) {
+        if (state is RemoteServicesLoading) {
+          return const Center(
+            child: CircularProgressIndicator(color: Colors.white),
+          );
+        } else if (state is RemoteServicesFailure) {
+          return const Center(child: Icon(Icons.refresh));
+        } else if (state is RemoteServicesSuccess) {
+          return SizedBox(
+            // TODO: add scroll down to refresh
+            width: 320,
+            height: 600,
+            child: ListView.builder(
+              physics: const AlwaysScrollableScrollPhysics(),
+              itemCount: state.services!.length,
+              itemBuilder: (context, index) => Padding(
+                padding: const EdgeInsets.only(top: 15),
+                child: ListingCard(
+                  service: ServiceModel.fromEntity(state.services![index]),
+                ),
+              ),
+            ),
+          );
+        }
+
+        return const Center(
+          child: Text(
+            "Something went wrong. Contact Support.",
+            style: TextStyle(color: Colors.red),
+          ),
+        );
+      },
+    );
+  }
+}

@@ -5,8 +5,12 @@ import 'package:miuni_entrance_project/core/constants/strings.dart';
 import 'package:miuni_entrance_project/config/routes/routes.dart';
 import 'package:miuni_entrance_project/core/themes/app_theme.dart';
 import 'package:miuni_entrance_project/injection_container.dart';
-import 'package:miuni_entrance_project/presentation/blocs/theme_cubit.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
+import 'package:miuni_entrance_project/presentation/blocs/theme/theme_cubit.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:miuni_entrance_project/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,8 +19,8 @@ void main() async {
       (await getApplicationDocumentsDirectory()).path,
     ),
   );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await initializeDependencies();
-  // TODO: add firebase use to run app with stored data
   runApp(const MyApp());
 }
 
@@ -26,7 +30,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [BlocProvider(create: (context) => sl<ThemeCubit>())],
+      providers: [
+        BlocProvider(create: (context) => sl<ThemeCubit>()),
+        BlocProvider(
+          create: (context) => sl<RemoteServicesBloc>()..add(GetServices()),
+        ),
+      ],
       child: Builder(
         builder: (context) {
           return MaterialApp(

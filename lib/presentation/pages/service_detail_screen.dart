@@ -1,6 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:miuni_entrance_project/core/constants/strings.dart';
-import 'package:miuni_entrance_project/data/models/service_model.dart';
+import 'package:miuni_entrance_project/data/models/service.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ServiceDetailScreen extends StatelessWidget {
   final ServiceModel service;
@@ -9,19 +10,31 @@ class ServiceDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButtonLocation: FloatingActionButtonLocation.endTop,
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 55),
-        child: IconButton(
-          icon: const Icon(Icons.bookmark_border),
-          onPressed: () {}, // TODO: add functionality to add to a hive database
-        ),
-      ),
       appBar: AppBar(
-        title: Text(appName, style: TextStyle(fontSize: 30)),
+        title: Text("Details", style: TextStyle(fontSize: 30)),
         backgroundColor: Theme.of(context).colorScheme.secondary,
+        actions: [
+          (FirebaseAuth.instance.currentUser?.uid != service.userId)
+              ? IconButton(
+                  padding: EdgeInsets.only(right: 28),
+                  icon: const Icon(Icons.bookmark_border),
+                  onPressed:
+                      () {}, // TODO: add functionality to add to a hive database
+                )
+              : IconButton(
+                  padding: EdgeInsets.only(right: 28),
+                  icon: const Icon(Icons.edit),
+                  onPressed: () {
+                    Navigator.pushReplacementNamed(
+                      context,
+                      '/editService',
+                      arguments: service,
+                    );
+                  },
+                ),
+        ],
       ),
-      backgroundColor: Theme.of(context).colorScheme.primary,
+      backgroundColor: Theme.of(context).primaryColor,
       body: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Center(
@@ -29,14 +42,14 @@ class ServiceDetailScreen extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  (service.pictureUrl != null
+                  (service.photoUrl != null
                       ? Container(
                           width: 120,
                           height: 120,
                           clipBehavior: Clip.hardEdge,
                           decoration: BoxDecoration(shape: BoxShape.circle),
                           child: Image.network(
-                            service.pictureUrl!,
+                            service.photoUrl!,
                             fit: BoxFit.cover,
                           ),
                         )
@@ -86,16 +99,33 @@ class ServiceDetailScreen extends StatelessWidget {
                         SizedBox(
                           width: 150,
                           height: 50,
-                          child: FloatingActionButton(
-                            shape: StadiumBorder(),
-                            elevation: 0,
-                            backgroundColor: Theme.of(
-                              context,
-                            ).colorScheme.secondary.withAlpha(200),
-                            onPressed: () {},
-                            child: const Text(
-                              'Contact Worker',
-                              style: TextStyle(color: Colors.white),
+                          child: TextButton(
+                            style: ButtonStyle(
+                              backgroundColor: WidgetStateProperty.all(
+                                Theme.of(
+                                  context,
+                                ).colorScheme.secondary.withAlpha(200),
+                              ),
+                            ),
+                            onPressed: () async {
+                              final Uri launchUri = Uri(
+                                scheme: 'tel',
+                                path: service.contactNumber.replaceAll(
+                                  RegExp(r'[\s()-]'),
+                                  '',
+                                ),
+                              );
+                              await launchUrl(
+                                launchUri,
+                                mode: LaunchMode.externalApplication,
+                              );
+                            },
+                            child: Text(
+                              " Contact Worker ",
+                              style: TextStyle(
+                                color: Colors
+                                    .white, // TODO: replace with corresponding text color
+                              ),
                             ),
                           ),
                         ),
@@ -120,25 +150,50 @@ class ServiceDetailScreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(
-                height: 50,
-                width: 250,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 5,
-                  itemBuilder: (context, index) {
-                    return IconButton(
-                      iconSize: 50,
-                      padding: EdgeInsets.all(0),
-                      onPressed:
-                          () {}, // TODO: add functionality to rate service with cubit functions
-                      icon: Icon(
-                        Icons.star_border,
-                        color: Theme.of(context).colorScheme.secondary,
-                      ),
-                    );
-                  },
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    height: 50,
+                    width: service.stars * 250 / 5,
+                    child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: service.stars,
+                      itemBuilder: (context, index) {
+                        return IconButton(
+                          iconSize: 50,
+                          padding: EdgeInsets.all(0),
+                          onPressed:
+                              () {}, // TODO: add functionality to rate service with cubit functions
+                          icon: Icon(
+                            Icons.star,
+                            color: Theme.of(context).colorScheme.secondary,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  SizedBox(
+                    height: 50,
+                    width: (5 - service.stars) * 250 / 5,
+                    child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: 5 - service.stars,
+                      itemBuilder: (context, index) {
+                        return IconButton(
+                          iconSize: 50,
+                          padding: EdgeInsets.all(0),
+                          onPressed:
+                              () {}, // TODO: add functionality to rate service with cubit functions
+                          icon: Icon(
+                            Icons.star_border,
+                            color: Theme.of(context).colorScheme.secondary,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
 
               const SizedBox(height: 20),
@@ -207,7 +262,9 @@ class ServiceDetailScreen extends StatelessWidget {
                   crossAxisSpacing: 8,
                   mainAxisSpacing: 8,
                   shrinkWrap: true,
-                  children: (service.imagesUrls != null)
+                  children:
+                      (service.imagesUrls != null &&
+                          service.imagesUrls!.isNotEmpty)
                       ? List.generate(
                           service.imagesUrls!.length,
                           (index) => Container(

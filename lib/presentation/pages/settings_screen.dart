@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:miuni_entrance_project/presentation/blocs/theme_cubit.dart';
+import 'package:miuni_entrance_project/presentation/blocs/theme/theme_cubit.dart';
+import 'package:miuni_entrance_project/presentation/widgets/bottom_nav_bar.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -8,6 +9,7 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: buildBottomNavigationBar(context, 3),
       backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
         title: Text("Settings", style: TextStyle(fontSize: 30)),
@@ -18,6 +20,15 @@ class SettingsScreen extends StatelessWidget {
           padding: const EdgeInsets.only(top: 20, left: 20, right: 20),
           child: Column(
             children: [
+              // Container(
+              //   clipBehavior: Clip.hardEdge,
+              //   decoration: BoxDecoration(shape: BoxShape.circle, ),
+              //   child: Image.asset(
+              //     'assets/images/logo.png',
+              //     width: 200,
+              //     height: 200,
+              //   ),
+              // ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -50,13 +61,14 @@ class SettingsScreen extends StatelessWidget {
                 style: ButtonStyle(
                   backgroundColor: WidgetStateProperty.all(Colors.redAccent),
                 ),
-                clipBehavior: Clip.antiAlias,
-                onPressed: () {},
+                onPressed: () {}, // TODO: add functionality using app database
                 child: Text(
                   " Delete All Saved Services ",
                   style: TextStyle(
                     fontSize: 20,
-                    color: Theme.of(context).cardColor,
+                    color: Theme.of(
+                      context,
+                    ).cardColor, // TODO: replace with corresponding text color
                   ),
                 ),
               ),

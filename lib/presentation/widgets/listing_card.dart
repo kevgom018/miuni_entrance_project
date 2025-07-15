@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:miuni_entrance_project/data/models/service_model.dart';
-import 'package:miuni_entrance_project/presentation/screens/service_detail_screen.dart';
+import 'package:miuni_entrance_project/data/models/service.dart';
 
 class ListingCard extends StatelessWidget {
   final ServiceModel service;
@@ -10,11 +9,10 @@ class ListingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.push(
+        Navigator.pushNamed(
           context,
-          MaterialPageRoute(
-            builder: (context) => ServiceDetailScreen(service: service),
-          ),
+          '/serviceDetails',
+          arguments: {'service': service},
         );
       },
       child: Container(
@@ -43,21 +41,25 @@ class ListingCard extends StatelessWidget {
                           itemBuilder: (context, index) {
                             return Icon(
                               Icons.star,
-                              color: Theme.of(context).colorScheme.primary,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .primary, // TODO: replace with corresponding color from theme
                             );
                           },
                         ),
                       ),
                       SizedBox(
                         height: 25,
-                        width: 120,
+                        width: (5 - service.stars) * 120 / 5,
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
                           itemCount: 5 - service.stars,
                           itemBuilder: (context, index) {
                             return Icon(
                               Icons.star_border,
-                              color: Theme.of(context).colorScheme.primary,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .primary, // TODO: replace with corresponding color from theme
                             );
                           },
                         ),
@@ -68,7 +70,9 @@ class ListingCard extends StatelessWidget {
                     onTap: () {}, // TODO: implement adding to favorite
                     child: Icon(
                       Icons.bookmark_border,
-                      color: Theme.of(context).colorScheme.primary,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .primary, // TODO: replace with corresponding color from theme
                     ),
                   ),
                 ],
@@ -79,7 +83,9 @@ class ListingCard extends StatelessWidget {
               Text(
                 service.name,
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: Theme.of(context)
+                      .colorScheme
+                      .primary, // TODO: replace with corresponding color from theme
                   fontSize: 25,
                   fontWeight: FontWeight.bold,
                 ),
@@ -90,7 +96,9 @@ class ListingCard extends StatelessWidget {
               Text(
                 service.location,
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: Theme.of(context)
+                      .colorScheme
+                      .primary, // TODO: replace with corresponding color from theme
                   fontSize: 15,
                 ),
               ),
@@ -99,20 +107,22 @@ class ListingCard extends StatelessWidget {
 
               Row(
                 children: [
-                  (service.pictureUrl != null
+                  (service.photoUrl != null
                       ? Container(
                           width: 35,
                           height: 35,
                           clipBehavior: Clip.hardEdge,
                           decoration: BoxDecoration(shape: BoxShape.circle),
                           child: Image.network(
-                            service.pictureUrl!,
+                            service.photoUrl!,
                             fit: BoxFit.cover,
                           ),
                         )
                       : Icon(
                           Icons.account_circle_outlined,
-                          color: Theme.of(context).colorScheme.primary,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .primary, // TODO: replace with corresponding color from theme
                           size: 35,
                         )),
 
@@ -125,18 +135,18 @@ class ListingCard extends StatelessWidget {
                         service.workerName,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.primary.withAlpha(150),
+                          color: Theme.of(context).colorScheme.primary.withAlpha(
+                            150,
+                          ), // TODO: replace with corresponding color from theme
                         ),
                       ),
                       Text(
                         service.datePosted,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.primary.withAlpha(100),
+                          color: Theme.of(context).colorScheme.primary.withAlpha(
+                            100,
+                          ), // TODO: replace with corresponding color from theme
                         ),
                       ),
                     ],
