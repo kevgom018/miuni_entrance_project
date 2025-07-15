@@ -34,7 +34,7 @@ class ProfileScreen extends StatelessWidget {
         child: Center(
           child: Column(
             children: [
-              const SizedBox(height: 10,),
+              const SizedBox(height: 10),
               (user.photoURL != null
                   ? Container(
                       width: 200,
@@ -62,7 +62,9 @@ class ProfileScreen extends StatelessWidget {
                   user.displayName ?? "No display name",
                   style: TextStyle(fontSize: 18),
                 ),
-                trailing:  (user.emailVerified) ? Icon(Icons.verified, color: Colors.blueAccent,) : null,
+                trailing: (user.emailVerified)
+                    ? Icon(Icons.verified, color: Colors.blueAccent)
+                    : null,
               ),
 
               Divider(),

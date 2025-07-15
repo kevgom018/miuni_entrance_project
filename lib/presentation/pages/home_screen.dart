@@ -20,11 +20,9 @@ class HomeScreen extends StatelessWidget {
         leading: IconButton(
           padding: EdgeInsets.only(left: 20, top: 5),
           onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text("Snacky"),
-              ),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text("Snacky")));
           },
           icon: Icon(Icons.search, size: 35),
         ),
@@ -91,7 +89,9 @@ class HomeScreen extends StatelessWidget {
             width: 320,
             height: 600,
             child: Center(
-              child: CircularProgressIndicator(color: Theme.of(context).cardColor),
+              child: CircularProgressIndicator(
+                color: Theme.of(context).cardColor,
+              ),
             ),
           );
         } else if (state is RemoteServicesFailure) {

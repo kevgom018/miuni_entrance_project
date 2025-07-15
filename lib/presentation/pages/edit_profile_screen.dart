@@ -57,9 +57,9 @@ class EditProfileScreen extends StatelessWidget {
                         }, SetOptions(merge: true));
                     // await user.updatePhoneNumber(phone); // TODO: make this a possibility
                   }
-                  (password.isNotEmpty)
-                      ? await user.updatePassword(password)
-                      : null; // TODO: take this to its own screen
+                  if (password.isNotEmpty) {
+                    await user.updatePassword(password);
+                  } // TODO: take this to its own screen
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
