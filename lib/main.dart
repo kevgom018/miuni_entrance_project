@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:miuni_entrance_project/core/constants/strings.dart';
 import 'package:miuni_entrance_project/config/routes/routes.dart';
-import 'package:miuni_entrance_project/core/themes/app_theme.dart';
+import 'package:miuni_entrance_project/config/themes/app_theme.dart';
 import 'package:miuni_entrance_project/injection_container.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';

@@ -45,7 +45,12 @@ class HomeScreen extends StatelessWidget {
                     height: 35,
                     child: Image.network("${authCubit.state.user?.photoURL}"),
                   )
-                : Icon((authCubit.state is AuthLoggedIn) ? Icons.account_circle_outlined : Icons.login, size: 35),
+                : Icon(
+                    (authCubit.state is AuthLoggedIn)
+                        ? Icons.account_circle_outlined
+                        : Icons.login,
+                    size: 35,
+                  ),
             onPressed: () {
               (authCubit.state is AuthLoggedIn)
                   ? Navigator.pushNamed(context, '/profile')

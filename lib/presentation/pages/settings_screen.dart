@@ -22,15 +22,20 @@ class SettingsScreen extends StatelessWidget {
             padding: EdgeInsets.only(right: 28),
             icon: (authCubit.state.user?.photoURL != null)
                 ? Container(
-              clipBehavior: Clip.hardEdge,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(50),
-              ),
-              width: 35,
-              height: 35,
-              child: Image.network("${authCubit.state.user?.photoURL}"),
-            )
-                : Icon((authCubit.state is AuthLoggedIn) ? Icons.account_circle_outlined : Icons.login, size: 35),
+                    clipBehavior: Clip.hardEdge,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(50),
+                    ),
+                    width: 35,
+                    height: 35,
+                    child: Image.network("${authCubit.state.user?.photoURL}"),
+                  )
+                : Icon(
+                    (authCubit.state is AuthLoggedIn)
+                        ? Icons.account_circle_outlined
+                        : Icons.login,
+                    size: 35,
+                  ),
             onPressed: () {
               (authCubit.state is AuthLoggedIn)
                   ? Navigator.pushNamed(context, '/profile')

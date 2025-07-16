@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
-import 'package:miuni_entrance_project/presentation/pages/create_service_screen.dart';
-import 'package:miuni_entrance_project/presentation/pages/edit_profile_screen.dart';
-import 'package:miuni_entrance_project/presentation/pages/edit_service_screen.dart';
-import 'package:miuni_entrance_project/presentation/pages/email_verification_screen.dart';
-import 'package:miuni_entrance_project/presentation/pages/home_screen.dart';
-import 'package:miuni_entrance_project/presentation/pages/log_in_screen.dart';
-import 'package:miuni_entrance_project/presentation/pages/profile_screen.dart';
-import 'package:miuni_entrance_project/presentation/pages/saved_services_screen.dart';
-import 'package:miuni_entrance_project/presentation/pages/service_detail_screen.dart';
+import 'package:miuni_entrance_project/presentation/pages/services/create_service_screen.dart';
+import 'package:miuni_entrance_project/presentation/pages/auth/edit_profile_screen.dart';
+import 'package:miuni_entrance_project/presentation/pages/services/edit_service_screen.dart';
+import 'package:miuni_entrance_project/presentation/pages/services/home_screen.dart';
+import 'package:miuni_entrance_project/presentation/pages/auth/log_in_screen.dart';
+import 'package:miuni_entrance_project/presentation/pages/auth/profile_screen.dart';
+import 'package:miuni_entrance_project/presentation/pages/services/saved_services_screen.dart';
+import 'package:miuni_entrance_project/presentation/pages/services/service_detail_screen.dart';
 import 'package:miuni_entrance_project/presentation/pages/settings_screen.dart';
-import 'package:miuni_entrance_project/presentation/pages/sign_up_screen.dart';
+import 'package:miuni_entrance_project/presentation/pages/auth/sign_up_screen.dart';
 
 Route<MaterialPageRoute> onGenerateRoute(RouteSettings settings) {
   switch (settings.name) {
@@ -74,14 +73,6 @@ Route<MaterialPageRoute> onGenerateRoute(RouteSettings settings) {
     case '/logIn':
       return PageRouteBuilder(
         pageBuilder: (_, __, ___) => LogInScreen(),
-        transitionsBuilder: (_, animation, __, child) {
-          return FadeTransition(opacity: animation, child: child);
-        },
-      );
-
-    case '/verify':
-      return PageRouteBuilder(
-        pageBuilder: (_, __, ___) => EmailVerificationScreen(),
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(opacity: animation, child: child);
         },
