@@ -7,7 +7,7 @@ import 'package:miuni_entrance_project/core/themes/app_theme.dart';
 import 'package:miuni_entrance_project/injection_container.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
-import 'package:miuni_entrance_project/presentation/blocs/theme/theme_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:firebase_core/firebase_core.dart';

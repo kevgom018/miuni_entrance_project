@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:miuni_entrance_project/presentation/blocs/theme/theme_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
+import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/widgets/bottom_nav_bar.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -8,12 +10,34 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AuthCubit authCubit = context.read<AuthCubit>();
     return Scaffold(
       bottomNavigationBar: buildBottomNavigationBar(context, 3),
       backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
         title: Text("Settings", style: TextStyle(fontSize: 30)),
         backgroundColor: Theme.of(context).colorScheme.secondary,
+        actions: [
+          IconButton(
+            padding: EdgeInsets.only(right: 28),
+            icon: (authCubit.state.user?.photoURL != null)
+                ? Container(
+              clipBehavior: Clip.hardEdge,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(50),
+              ),
+              width: 35,
+              height: 35,
+              child: Image.network("${authCubit.state.user?.photoURL}"),
+            )
+                : Icon((authCubit.state is AuthLoggedIn) ? Icons.account_circle_outlined : Icons.login, size: 35),
+            onPressed: () {
+              (authCubit.state is AuthLoggedIn)
+                  ? Navigator.pushNamed(context, '/profile')
+                  : Navigator.pushNamed(context, '/logIn');
+            },
+          ),
+        ],
       ),
       body: Center(
         child: Padding(

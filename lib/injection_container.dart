@@ -9,7 +9,7 @@ import 'package:miuni_entrance_project/domain/usecases/get_services.dart';
 import 'package:miuni_entrance_project/domain/usecases/remove_service.dart';
 import 'package:miuni_entrance_project/domain/usecases/save_service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
-import 'package:miuni_entrance_project/presentation/blocs/theme/theme_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 
 final sl = GetIt.instance;
