@@ -10,11 +10,13 @@ import 'package:miuni_entrance_project/domain/usecases/remove_service.dart';
 import 'package:miuni_entrance_project/domain/usecases/save_service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/theme/theme_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 
 final sl = GetIt.instance;
 
 Future<void> initializeDependencies() async {
   sl.registerSingleton<ThemeCubit>(ThemeCubit());
+  sl.registerSingleton<AuthCubit>(AuthCubit());
 
   sl.registerSingleton<ServicesFirebaseService>(ServicesFirebaseService());
   // sl.registerSingleton<AppDatabase>(AppDatabase());

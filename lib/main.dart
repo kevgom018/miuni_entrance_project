@@ -8,6 +8,7 @@ import 'package:miuni_entrance_project/injection_container.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
 import 'package:miuni_entrance_project/presentation/blocs/theme/theme_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:miuni_entrance_project/firebase_options.dart';
@@ -35,6 +36,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) => sl<RemoteServicesBloc>()..add(GetServices()),
         ),
+        BlocProvider(create: (context) => sl<AuthCubit>()),
       ],
       child: Builder(
         builder: (context) {

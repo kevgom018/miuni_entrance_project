@@ -1,5 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
 import 'package:miuni_entrance_project/presentation/widgets/form_input_decoration.dart';
 
 class LogInScreen extends StatelessWidget {
@@ -85,10 +88,12 @@ class _LogInFormState extends State<LogInForm> {
                   final email = _emailController.text;
                   final password = _passwordController.text;
                   try {
-                    await FirebaseAuth.instance.signInWithEmailAndPassword(
-                      email: email,
-                      password: password,
-                    );
+                    if (context.mounted) {
+                      await context.read<AuthCubit>().login(
+                        email: email,
+                        password: password,
+                      );
+                    }
                   } on FirebaseAuthException catch (e) {
                     if (context.mounted) {
                       if (e.code == 'invalid-credential') {
@@ -120,7 +125,7 @@ class _LogInFormState extends State<LogInForm> {
                     }
                   }
                   if (context.mounted &&
-                      FirebaseAuth.instance.currentUser != null) {
+                      context.read<AuthCubit>().state is AuthLoggedIn) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('Logged in successfully')),
                     );

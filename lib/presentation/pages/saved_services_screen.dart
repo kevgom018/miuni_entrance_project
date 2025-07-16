@@ -1,7 +1,9 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/core/constants/strings.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
 import 'package:miuni_entrance_project/presentation/widgets/bottom_nav_bar.dart';
 import 'package:miuni_entrance_project/presentation/widgets/listing_card.dart';
 
@@ -11,6 +13,7 @@ class SavedServicesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AuthCubit authCubit = context.read<AuthCubit>();
     return Scaffold(
       backgroundColor: Theme.of(context).primaryColor,
       bottomNavigationBar: buildBottomNavigationBar(context, 2),
@@ -27,7 +30,7 @@ class SavedServicesScreen extends StatelessWidget {
         actions: [
           IconButton(
             padding: EdgeInsets.only(right: 28),
-            icon: (FirebaseAuth.instance.currentUser?.photoURL != null)
+            icon: (authCubit.state.user?.photoURL != null)
                 ? Container(
                     clipBehavior: Clip.hardEdge,
                     decoration: BoxDecoration(
@@ -35,13 +38,11 @@ class SavedServicesScreen extends StatelessWidget {
                     ),
                     width: 35,
                     height: 35,
-                    child: Image.network(
-                      "${FirebaseAuth.instance.currentUser!.photoURL}",
-                    ),
+                    child: Image.network("${authCubit.state.user?.photoURL}"),
                   )
                 : const Icon(Icons.account_circle_outlined, size: 35),
             onPressed: () {
-              (FirebaseAuth.instance.currentUser != null)
+              (authCubit.state is AuthLoggedIn)
                   ? Navigator.pushNamed(context, '/profile')
                   : Navigator.pushNamed(context, '/logIn');
             },

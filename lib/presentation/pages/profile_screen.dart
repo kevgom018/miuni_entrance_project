@@ -1,8 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
+import 'package:miuni_entrance_project/injection_container.dart';
 
 class ProfileScreen extends StatelessWidget {
-  final User user = FirebaseAuth.instance.currentUser!;
+  final User user = sl<AuthCubit>().state.user!;
   ProfileScreen({super.key});
 
   @override
@@ -14,15 +17,17 @@ class ProfileScreen extends StatelessWidget {
         actions: [
           IconButton(
             padding: EdgeInsets.only(right: 20),
-            onPressed: () {
-              FirebaseAuth.instance.signOut();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text("Signed out"),
-                  duration: Duration(seconds: 2),
-                ),
-              );
-              Navigator.pop(context);
+            onPressed: () async {
+              await context.read<AuthCubit>().logout();
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text("Signed out"),
+                    duration: Duration(seconds: 2),
+                  ),
+                );
+                Navigator.pop(context);
+              }
             },
             icon: Icon(Icons.logout),
           ),
@@ -93,12 +98,17 @@ class ProfileScreen extends StatelessWidget {
                         backgroundColor: WidgetStatePropertyAll(Colors.grey),
                       ),
                       onPressed: () async {
-                        await FirebaseAuth.instance.currentUser!
-                            .sendEmailVerification();
                         if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text("Verification email sent!")),
-                          );
+                          await context
+                              .read<AuthCubit>()
+                              .sendVerificationEmail();
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text("Verification email sent!"),
+                              ),
+                            );
+                          }
                         }
                       },
                       child: Text(

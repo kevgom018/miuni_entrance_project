@@ -1,6 +1,8 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
 import 'package:miuni_entrance_project/presentation/widgets/form_input_decoration.dart';
 
 class SignUpScreen extends StatelessWidget {
@@ -123,6 +125,7 @@ class _SignUpFormState extends State<SignUpForm> {
                   labelText: 'Photo URL',
                   hintText: 'https://example.com/images/2',
                 ),
+                keyboardType: TextInputType.url,
               ),
               const SizedBox(height: 20),
               ElevatedButton(
@@ -134,25 +137,16 @@ class _SignUpFormState extends State<SignUpForm> {
                     final password = _passwordController.text;
                     final photoUrl = _photoUrlController.text;
                     try {
-                      await FirebaseAuth.instance
-                          .createUserWithEmailAndPassword(
-                            email: email,
-                            password: password,
-                          );
-                      final user = FirebaseAuth.instance.currentUser!;
-                      await user.sendEmailVerification();
-                      // await FirebaseAuth.instance.currentUser?.linkWithPhoneNumber(phone); // TODO: add support for this line
-                      await user.updateDisplayName(name);
-                      await user.updatePhotoURL(photoUrl);
-                      await FirebaseFirestore.instance
-                          .collection('users')
-                          .doc(user.uid)
-                          .set({
-                            'name': name,
-                            'email': email,
-                            'phone': phone,
-                            'photoUrl': (photoUrl.isNotEmpty) ? photoUrl : null,
-                          }, SetOptions(merge: true));
+                      if (context.mounted &&
+                          context.read<AuthCubit>().state is AuthLoggedOut) {
+                        await context.read<AuthCubit>().register(
+                          name: name,
+                          email: email,
+                          phone: phone,
+                          password: password,
+                          photoUrl: photoUrl,
+                        );
+                      }
                     } on FirebaseAuthException catch (e) {
                       if (context.mounted) {
                         if (e.code == 'invalid-email') {
@@ -175,7 +169,7 @@ class _SignUpFormState extends State<SignUpForm> {
                       }
                     }
                     if (context.mounted &&
-                        FirebaseAuth.instance.currentUser != null) {
+                        context.read<AuthCubit>().state.user != null) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text(

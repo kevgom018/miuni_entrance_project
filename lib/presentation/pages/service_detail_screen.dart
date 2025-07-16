@@ -1,6 +1,7 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ServiceDetailScreen extends StatelessWidget {
@@ -14,7 +15,7 @@ class ServiceDetailScreen extends StatelessWidget {
         title: Text("Details", style: TextStyle(fontSize: 30)),
         backgroundColor: Theme.of(context).colorScheme.secondary,
         actions: [
-          (FirebaseAuth.instance.currentUser?.uid != service.userId)
+          (context.read<AuthCubit>().state.user?.uid != service.userId)
               ? IconButton(
                   padding: EdgeInsets.only(right: 28),
                   icon: const Icon(Icons.bookmark_border),

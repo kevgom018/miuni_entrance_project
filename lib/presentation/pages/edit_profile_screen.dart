@@ -1,10 +1,13 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
 import 'package:miuni_entrance_project/presentation/widgets/form_input_decoration.dart';
+import 'package:miuni_entrance_project/injection_container.dart';
 
 class EditProfileScreen extends StatelessWidget {
-  final User user = FirebaseAuth.instance.currentUser!;
+  final User user = sl<AuthCubit>().state.user!;
   late final TextEditingController _nameController;
   late final TextEditingController _photoUrlController;
   late final TextEditingController _emailController;
@@ -36,30 +39,16 @@ class EditProfileScreen extends StatelessWidget {
                 final phone = _phoneController.text;
                 final password = _passwordController.text;
                 try {
-                  final user = FirebaseAuth.instance.currentUser!;
-                  if (name != user.displayName ||
-                      photoUrl != user.photoURL ||
-                      user.phoneNumber != phone ||
-                      user.email != email) {
-                    await user.updateProfile(
-                      displayName: name,
-                      photoURL: photoUrl,
+                  if (context.mounted &&
+                      context.read<AuthCubit>().state is AuthLoggedIn) {
+                    await context.read<AuthCubit>().updateUserCredentials(
+                      name: name,
+                      photoUrl: photoUrl,
+                      email: email,
+                      phoneNumber: phone,
+                      password: password,
                     );
-                    await user.verifyBeforeUpdateEmail(email);
-                    await FirebaseFirestore.instance
-                        .collection('users')
-                        .doc(user.uid)
-                        .set({
-                          'name': name,
-                          'email': email,
-                          'photoUrl': photoUrl,
-                          // 'phone': phone, // TODO: add this once the user has a phone linked to their account
-                        }, SetOptions(merge: true));
-                    // await user.updatePhoneNumber(phone); // TODO: make this a possibility
                   }
-                  if (password.isNotEmpty) {
-                    await user.updatePassword(password);
-                  } // TODO: take this to its own screen
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
@@ -134,6 +123,7 @@ class EditProfileScreen extends StatelessWidget {
                     style: TextStyle(fontSize: 18),
                     decoration: FormInputDecoration(context: context),
                     cursorColor: Theme.of(context).dividerColor,
+                    keyboardType: TextInputType.url,
                   ),
                 ),
                 ListTile(
@@ -143,6 +133,7 @@ class EditProfileScreen extends StatelessWidget {
                     style: TextStyle(fontSize: 18),
                     decoration: FormInputDecoration(context: context),
                     cursorColor: Theme.of(context).dividerColor,
+                    keyboardType: TextInputType.emailAddress,
                   ),
                 ),
                 ListTile(
@@ -152,6 +143,7 @@ class EditProfileScreen extends StatelessWidget {
                     style: TextStyle(fontSize: 18),
                     decoration: FormInputDecoration(context: context),
                     cursorColor: Theme.of(context).dividerColor,
+                    keyboardType: TextInputType.phone,
                   ),
                 ),
                 ListTile(
