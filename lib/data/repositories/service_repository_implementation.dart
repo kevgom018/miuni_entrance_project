@@ -12,8 +12,8 @@ class ServiceRepositoryImpl implements ServiceRepository {
   ServiceRepositoryImpl(this.servicesFirebaseService); //, this.appDatabase);
 
   @override
-  Future<DataState<List<ServiceModel>>> getAllServices() {
-    return servicesFirebaseService.getAllServices();
+  Future<DataState<List<ServiceModel>>> fetchServices() {
+    return servicesFirebaseService.fetchServices();
   }
 
   @override

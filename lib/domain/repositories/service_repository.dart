@@ -2,7 +2,7 @@ import 'package:miuni_entrance_project/core/resources/data_state.dart';
 import 'package:miuni_entrance_project/domain/entities/service.dart';
 
 abstract class ServiceRepository {
-  Future<DataState<List<ServiceEntity>>> getAllServices();
+  Future<DataState<List<ServiceEntity>>> fetchServices();
 
   Future<DataState<ServiceEntity>> createService(ServiceEntity service);
 

@@ -5,7 +5,7 @@ import 'package:miuni_entrance_project/data/models/service.dart';
 class ServicesFirebaseService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  Future<DataState<List<ServiceModel>>> getAllServices() async {
+  Future<DataState<List<ServiceModel>>> fetchServices() async {
     try {
       final querySnapshot = await _firestore.collection('services').get();
 

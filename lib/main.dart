@@ -34,7 +34,7 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => sl<ThemeCubit>()),
         BlocProvider(
-          create: (context) => sl<RemoteServicesBloc>()..add(GetServices()),
+          create: (context) => sl<RemoteServicesBloc>()..add(FetchServices()),
         ),
         BlocProvider(create: (context) => sl<AuthCubit>()),
       ],

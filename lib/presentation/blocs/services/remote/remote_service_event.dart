@@ -4,8 +4,8 @@ abstract class RemoteServicesEvent {
   const RemoteServicesEvent();
 }
 
-class GetServices extends RemoteServicesEvent {
-  const GetServices();
+class FetchServices extends RemoteServicesEvent {
+  const FetchServices();
 }
 
 class CreateService extends RemoteServicesEvent {

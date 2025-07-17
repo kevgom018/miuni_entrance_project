@@ -106,7 +106,7 @@ class HomeScreen extends StatelessWidget {
             child: Center(
               child: IconButton(
                 onPressed: () {
-                  context.read<RemoteServicesBloc>().add(GetServices());
+                  context.read<RemoteServicesBloc>().add(FetchServices());
                 },
                 icon: Icon(Icons.refresh, color: Theme.of(context).cardColor),
               ),
@@ -121,7 +121,7 @@ class HomeScreen extends StatelessWidget {
               color: Theme.of(context).colorScheme.secondary,
               elevation: 0,
               onRefresh: () async {
-                context.read<RemoteServicesBloc>().add(GetServices());
+                context.read<RemoteServicesBloc>().add(FetchServices());
               },
               child: ListView.builder(
                 physics: const AlwaysScrollableScrollPhysics(),
