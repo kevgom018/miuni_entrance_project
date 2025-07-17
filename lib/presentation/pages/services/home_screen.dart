@@ -100,7 +100,18 @@ class HomeScreen extends StatelessWidget {
             ),
           );
         } else if (state is RemoteServicesFailure) {
-          return const Center(child: Icon(Icons.refresh));
+          return SizedBox(
+            width: 320,
+            height: 600,
+            child: Center(
+              child: IconButton(
+                onPressed: () {
+                  context.read<RemoteServicesBloc>().add(GetServices());
+                },
+                icon: Icon(Icons.refresh, color: Theme.of(context).cardColor),
+              ),
+            ),
+          );
         } else if (state is RemoteServicesSuccess) {
           return SizedBox(
             width: 320,

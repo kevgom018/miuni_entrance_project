@@ -215,7 +215,7 @@ class ServiceDetailScreen extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    service.datePosted,
+                    service.formatedDate(),
                     style: TextStyle(
                       fontSize: 14,
                       color: Theme.of(context).textTheme.bodyMedium?.color,

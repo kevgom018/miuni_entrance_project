@@ -1,7 +1,10 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
 import 'package:miuni_entrance_project/presentation/widgets/bottom_nav_bar.dart';
 import 'package:miuni_entrance_project/presentation/widgets/form_input_decoration.dart';
 
@@ -12,7 +15,6 @@ class CreateServiceScreen extends StatelessWidget {
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _locationController = TextEditingController();
   final TextEditingController _imagesUrlsController = TextEditingController();
-  late final ServiceModel service;
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
@@ -95,10 +97,13 @@ class CreateServiceScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton(
-                  onPressed: () async {
-                    if (FirebaseAuth.instance.currentUser == null) {
+                  onPressed: () {
+                    if (context.read<AuthCubit>().state is AuthLoggedOut) {
                       Navigator.of(context).pushNamed('/logIn');
+                      return;
                     }
+
+                    if (!_formKey.currentState!.validate()) return;
 
                     final name = _nameController.text;
                     final description = _descriptionController.text;
@@ -106,25 +111,22 @@ class CreateServiceScreen extends StatelessWidget {
                     final imagesUrls = _imagesUrlsController.text
                         .replaceAll(RegExp(r'[\s"]'), '')
                         .split(',');
-
-                    if (_formKey.currentState!.validate()) {
-                      await FirebaseFirestore.instance
-                          .collection('services')
-                          .add({
-                            'name': name,
-                            'description': description,
-                            'location': location,
-                            'imagesUrls': (imagesUrls[0] == "")
-                                ? null
-                                : imagesUrls,
-                            'userId': FirebaseAuth.instance.currentUser!.uid,
-                            'datePosted': DateTime.now(),
-                            'stars': 0,
-                          });
-                      if (context.mounted) {
-                        Navigator.pushReplacementNamed(context, '/');
-                      }
-                    }
+                    context.read<RemoteServicesBloc>().add(
+                      CreateService(
+                        service: ServiceModel.fromJson({
+                          'name': name,
+                          'description': description,
+                          'location': location,
+                          'imagesUrls': (imagesUrls[0] == "")
+                              ? null
+                              : imagesUrls,
+                          'userId': context.read<AuthCubit>().state.user!.uid,
+                          'datePosted': DateTime.now(),
+                          'stars': 0,
+                        }),
+                      ),
+                    );
+                    Navigator.pushReplacementNamed(context, '/');
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Theme.of(

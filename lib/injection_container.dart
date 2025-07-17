@@ -1,13 +1,16 @@
 import 'package:get_it/get_it.dart';
-import 'package:miuni_entrance_project/data/data_sources/local/app_database.dart';
+// import 'package:miuni_entrance_project/data/data_sources/local/app_database.dart';
 import 'package:miuni_entrance_project/data/data_sources/remote/services_firebase_service.dart';
 import 'package:miuni_entrance_project/data/repositories/service_repository_implementation.dart';
 import 'package:miuni_entrance_project/domain/repositories/service_repository.dart';
-import 'package:miuni_entrance_project/domain/usecases/delete_all_services.dart';
-import 'package:miuni_entrance_project/domain/usecases/get_saved_services.dart';
-import 'package:miuni_entrance_project/domain/usecases/get_services.dart';
-import 'package:miuni_entrance_project/domain/usecases/remove_service.dart';
-import 'package:miuni_entrance_project/domain/usecases/save_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/local/remove_all_services.dart';
+import 'package:miuni_entrance_project/domain/usecases/local/get_saved_services.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/create_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/delete_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/get_services.dart';
+import 'package:miuni_entrance_project/domain/usecases/local/remove_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/local/save_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/update_service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
@@ -19,15 +22,20 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<AuthCubit>(AuthCubit());
 
   sl.registerSingleton<ServicesFirebaseService>(ServicesFirebaseService());
-  // sl.registerSingleton<AppDatabase>(AppDatabase());
+  // sl.registerSingleton<AppDatabase>(AppDatabase()); // TODO: Add
   sl.registerSingleton<ServiceRepository>(ServiceRepositoryImpl(sl()));
 
   sl.registerSingleton<GetServicesUseCase>(GetServicesUseCase(sl()));
-  sl.registerFactory<RemoteServicesBloc>(() => RemoteServicesBloc(sl()));
+  sl.registerSingleton<CreateServiceUseCase>(CreateServiceUseCase(sl()));
+  sl.registerSingleton<DeleteServiceUseCase>(DeleteServiceUseCase(sl()));
+  sl.registerSingleton<UpdateServiceUseCase>(UpdateServiceUseCase(sl()));
+  sl.registerFactory<RemoteServicesBloc>(
+    () => RemoteServicesBloc(sl(), sl(), sl(), sl()),
+  );
   sl.registerSingleton<SaveServiceUseCase>(SaveServiceUseCase(sl()));
   sl.registerSingleton<RemoveServiceUseCase>(RemoveServiceUseCase(sl()));
-  sl.registerSingleton<DeleteAllServicesUseCase>(
-    DeleteAllServicesUseCase(sl()),
+  sl.registerSingleton<RemoveAllServicesUseCase>(
+    RemoveAllServicesUseCase(sl()),
   );
   sl.registerSingleton<GetSavedServicesUseCase>(GetSavedServicesUseCase(sl()));
 }

@@ -29,7 +29,7 @@ class ProfileScreen extends StatelessWidget {
                 Navigator.pop(context);
               }
             },
-            icon: Icon(Icons.logout),
+            icon: Icon(Icons.logout, size: 30),
           ),
         ],
       ),

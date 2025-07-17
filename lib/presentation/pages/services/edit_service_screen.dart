@@ -1,6 +1,8 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
 import 'package:miuni_entrance_project/presentation/widgets/form_input_decoration.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -46,31 +48,25 @@ class EditServiceScreen extends StatelessWidget {
                 'imagesUrls': (imagesUrls[0] == "") ? null : imagesUrls,
                 'datePosted': date,
               };
-              if (_formKey.currentState!.validate()) {
-                await FirebaseFirestore.instance
-                    .collection('services')
-                    .doc(service.id)
-                    .set(updatedData, SetOptions(merge: true));
-              }
-              if (context.mounted) {
+              if (_formKey.currentState!.validate() && context.mounted) {
+                final newService = ServiceModel.fromJson(
+                  service.toJson()..addAll(
+                    updatedData..addAll({
+                      'workerName': service.workerName,
+                      'photoUrl': service.photoUrl,
+                    }),
+                  ),
+                );
+                context.read<RemoteServicesBloc>().add(
+                  UpdateService(service: newService),
+                );
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('Service updated successfully')),
                 );
                 Navigator.pushReplacementNamed(
                   context,
                   '/serviceDetails',
-                  arguments: {
-                    'fade': true,
-                    'service': ServiceModel.fromJson(
-                      service.toJson()..addAll(
-                        updatedData..addAll({
-                          'workerName': service.workerName,
-                          'photoUrl': service.photoUrl,
-                          'datePosted': Timestamp.fromDate(date),
-                        }),
-                      ),
-                    ),
-                  },
+                  arguments: {'fade': true, 'service': newService},
                 );
               }
             },
@@ -277,7 +273,7 @@ class EditServiceScreen extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      service.datePosted,
+                      service.formatedDate(),
                       style: TextStyle(
                         fontSize: 14,
                         color: Theme.of(context).textTheme.bodyMedium?.color,
@@ -339,17 +335,14 @@ class EditServiceScreen extends StatelessWidget {
                   style: TextButton.styleFrom(
                     backgroundColor: Colors.redAccent,
                   ),
-                  onPressed: () async {
-                    await FirebaseFirestore.instance
-                        .collection('services')
-                        .doc(service.id)
-                        .delete();
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Service deleted successfully')),
-                      );
-                      Navigator.pushReplacementNamed(context, '/');
-                    }
+                  onPressed: () {
+                    context.read<RemoteServicesBloc>().add(
+                      DeleteService(service: service),
+                    );
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Service deleted successfully')),
+                    );
+                    Navigator.pushReplacementNamed(context, '/');
                   },
                   child: SizedBox(
                     width: 100,

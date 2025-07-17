@@ -17,7 +17,15 @@ class ServiceModel extends ServiceEntity {
     super.imagesUrls,
   }) : super(stars: max(min(stars, 5), 0));
 
+  String formatedDate() {
+    return DateFormat('MMMM d, yyyy').format(datePosted);
+  }
+
   factory ServiceModel.fromJson(Map<String, dynamic> json) {
+    if (json['datePosted'] != null && json['datePosted'] is! DateTime) {
+      json['datePosted'] = json['datePosted'].toDate();
+    }
+
     return ServiceModel(
       id: json['id'] ?? "NoID",
       name: json['name'] ?? "NoName",
@@ -25,9 +33,7 @@ class ServiceModel extends ServiceEntity {
       userId: json['userId'] ?? "NoUserID",
       workerName: json['workerName'] ?? "NoWorker",
       contactNumber: json['phone'] ?? "NoContact",
-      datePosted: json['datePosted'] != null
-          ? DateFormat('MMMM d, y').format((json['datePosted']).toDate())
-          : "UnknownDate",
+      datePosted: json['datePosted'] ?? "UnknownDate",
       stars: json['stars'] ?? 0,
       description: json['description'] ?? "NoDescription",
       photoUrl: (json['photoUrl'] != null && json['photoUrl'] != "")

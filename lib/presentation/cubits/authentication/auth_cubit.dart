@@ -1,4 +1,3 @@
-// import 'package:bloc/bloc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
@@ -14,7 +13,7 @@ class AuthCubit extends HydratedCubit<AuthState> {
     String? password,
     String? phoneNumber,
   }) async {
-    if (state is! AuthLoggedIn) return;
+    if (state is AuthLoggedOut) return;
     final user = (state as AuthLoggedIn).user;
     final bool newName =
         name != null && name != user?.displayName && name.isNotEmpty;
@@ -63,7 +62,7 @@ class AuthCubit extends HydratedCubit<AuthState> {
   }
 
   Future<void> updatePassword(User? user, String? password) async {
-    if (state is! AuthLoggedIn) return;
+    if (state is AuthLoggedOut) return;
     if (password != null && password.isNotEmpty) {
       await user?.updatePassword(password);
     }
@@ -103,13 +102,13 @@ class AuthCubit extends HydratedCubit<AuthState> {
   }
 
   Future<void> logout() async {
-    if (state is! AuthLoggedIn) return;
+    if (state is AuthLoggedOut) return;
     await FirebaseAuth.instance.signOut();
     emit(AuthLoggedOut());
   }
 
   Future<void> sendVerificationEmail() async {
-    if (state is! AuthLoggedIn) return;
+    if (state is AuthLoggedOut) return;
     state.user?.sendEmailVerification();
   }
 

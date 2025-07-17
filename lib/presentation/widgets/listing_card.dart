@@ -141,7 +141,7 @@ class ListingCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        service.datePosted,
+                        service.formatedDate(),
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Theme.of(context).colorScheme.primary.withAlpha(

@@ -17,18 +17,37 @@ class ServiceRepositoryImpl implements ServiceRepository {
   }
 
   @override
+  Future<DataState<ServiceModel>> createService(ServiceEntity service) {
+    return servicesFirebaseService.createService(
+      ServiceModel.fromEntity(service),
+    );
+  }
+
+  @override
+  Future<DataState<ServiceModel>> updateService(ServiceEntity service) {
+    return servicesFirebaseService.updateService(
+      ServiceModel.fromEntity(service),
+    );
+  }
+
+  @override
+  Future<DataState<void>> deleteService(ServiceEntity service) {
+    return servicesFirebaseService.deleteService(service.id);
+  }
+
+  @override
   Future<void> saveService(ServiceEntity service) {
     return appDatabase!.saveService(ServiceModel.fromEntity(service));
   }
 
   @override
-  Future<void> deleteService(ServiceEntity service) {
-    return appDatabase!.deleteService(ServiceModel.fromEntity(service));
+  Future<void> removeService(ServiceEntity service) {
+    return appDatabase!.removeService(ServiceModel.fromEntity(service));
   }
 
   @override
-  Future<void> deleteAllServices() {
-    return appDatabase!.deleteAllServices();
+  Future<void> removeAllServices() {
+    return appDatabase!.removeAllServices();
   }
 
   @override

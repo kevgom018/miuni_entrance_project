@@ -7,7 +7,7 @@ class ServiceEntity extends Equatable {
   final String userId;
   final String workerName;
   final String contactNumber;
-  final String datePosted;
+  final DateTime datePosted;
   final int stars;
   final String description;
   final String? photoUrl;

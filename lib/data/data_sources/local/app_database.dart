@@ -5,11 +5,11 @@ class AppDatabase {
   final Box<ServiceModel> servicesBox =
       Hive.openBox('services') as Box<ServiceModel>;
 
-  Future<void> deleteAllServices() async {
+  Future<void> removeAllServices() async {
     servicesBox.clear();
   }
 
-  Future<void> deleteService(ServiceModel service) {
+  Future<void> removeService(ServiceModel service) {
     return servicesBox.delete(service.id);
   }
 
