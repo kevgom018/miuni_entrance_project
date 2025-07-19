@@ -43,9 +43,9 @@ class ServiceModel extends ServiceEntity {
       workerName: json['workerName'] ?? "NoWorker",
       contactNumber: json['phone'] ?? "NoContact",
       datePosted: json['datePosted'] ?? "UnknownDate",
-      stars: json['stars'].toDouble() ?? 0.0,
+      stars: double.tryParse(json['stars'].toString()) ?? 0.0,
       numVotes: json['numVotes'] ?? 0,
-      price: json['price'] ?? "Custom",
+      price: json['price'] ?? "Custom Prices",
       description: json['description'] ?? "NoDescription",
       photoUrl: (json['photoUrl'] != null && json['photoUrl'] != "")
           ? json['photoUrl']

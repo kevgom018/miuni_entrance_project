@@ -303,7 +303,6 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                                 : imagesUrls,
                             'userId': context.read<AuthCubit>().state.user!.uid,
                             'datePosted': DateTime.now(),
-                            'stars': 0,
                           }),
                         ),
                       );
