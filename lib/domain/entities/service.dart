@@ -8,12 +8,14 @@ class ServiceEntity extends Equatable {
   final String workerName;
   final String contactNumber;
   final DateTime datePosted;
-  final int stars;
+  double stars;
+  int numVotes;
+  final String price;
   final String description;
   final String? photoUrl;
   final List<dynamic>? imagesUrls;
 
-  const ServiceEntity({
+  ServiceEntity({
     required this.id,
     required this.name,
     required this.location,
@@ -22,6 +24,8 @@ class ServiceEntity extends Equatable {
     required this.contactNumber,
     required this.datePosted,
     required this.stars,
+    required this.numVotes,
+    required this.price,
     required this.description,
     this.photoUrl,
     this.imagesUrls,

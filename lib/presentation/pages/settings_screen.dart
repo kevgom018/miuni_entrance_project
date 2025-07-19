@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
-import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
+import 'package:miuni_entrance_project/presentation/widgets/app_bar.dart';
 import 'package:miuni_entrance_project/presentation/widgets/bottom_nav_bar.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -10,54 +10,33 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AuthCubit authCubit = context.read<AuthCubit>();
+    AuthCubit authCubit = context.watch<AuthCubit>();
     return Scaffold(
-      bottomNavigationBar: buildBottomNavigationBar(context, 3),
       backgroundColor: Theme.of(context).primaryColor,
-      appBar: AppBar(
-        title: Text("Settings", style: TextStyle(fontSize: 30)),
-        backgroundColor: Theme.of(context).colorScheme.secondary,
-        actions: [
-          IconButton(
-            padding: EdgeInsets.only(right: 28),
-            icon: (authCubit.state.user?.photoURL != null)
-                ? Container(
-                    clipBehavior: Clip.hardEdge,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                    width: 35,
-                    height: 35,
-                    child: Image.network("${authCubit.state.user?.photoURL}"),
-                  )
-                : Icon(
-                    (authCubit.state is AuthLoggedIn)
-                        ? Icons.account_circle_outlined
-                        : Icons.login,
-                    size: 35,
-                  ),
-            onPressed: () {
-              (authCubit.state is AuthLoggedIn)
-                  ? Navigator.pushNamed(context, '/profile')
-                  : Navigator.pushNamed(context, '/logIn');
-            },
-          ),
-        ],
-      ),
+      appBar: buildAppBar(context, authCubit),
+      bottomNavigationBar: buildBottomNavigationBar(context, 3),
       body: Center(
         child: Padding(
-          padding: const EdgeInsets.only(top: 20, left: 20, right: 20),
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 40),
           child: Column(
             children: [
-              // Container(
-              //   clipBehavior: Clip.hardEdge,
-              //   decoration: BoxDecoration(shape: BoxShape.circle, ),
-              //   child: Image.asset(
-              //     'assets/images/logo.png',
-              //     width: 200,
-              //     height: 200,
-              //   ),
-              // ),
+              Row(
+                children: [
+                  Text(
+                    "Settings",
+                    style: TextStyle(
+                      color: Theme.of(context).textTheme.bodyLarge?.color,
+                      fontSize: 30,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+
+              Divider(),
+
+              const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 class FormInputDecoration extends InputDecoration {
   FormInputDecoration({
     required BuildContext context,
-    super.labelText = "",
-    super.hintText = "",
+    super.labelText,
+    super.hintText,
     super.icon,
     super.iconColor,
     super.label,

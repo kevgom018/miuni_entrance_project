@@ -34,29 +34,17 @@ class ListingCard extends StatelessWidget {
                     children: [
                       SizedBox(
                         height: 25,
-                        width: service.stars * 120 / 5,
+                        width: 120,
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
-                          itemCount: service.stars,
+                          itemCount: 5,
                           itemBuilder: (context, index) {
                             return Icon(
-                              Icons.star,
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .primary, // TODO: replace with corresponding color from theme
-                            );
-                          },
-                        ),
-                      ),
-                      SizedBox(
-                        height: 25,
-                        width: (5 - service.stars) * 120 / 5,
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: 5 - service.stars,
-                          itemBuilder: (context, index) {
-                            return Icon(
-                              Icons.star_border,
+                              (index < service.stars.truncate())
+                                  ? Icons.star
+                                  : (index < service.stars)
+                                  ? Icons.star_half
+                                  : Icons.star_border,
                               color: Theme.of(context)
                                   .colorScheme
                                   .primary, // TODO: replace with corresponding color from theme
@@ -107,24 +95,26 @@ class ListingCard extends StatelessWidget {
 
               Row(
                 children: [
-                  (service.photoUrl != null
-                      ? Container(
-                          width: 35,
-                          height: 35,
-                          clipBehavior: Clip.hardEdge,
-                          decoration: BoxDecoration(shape: BoxShape.circle),
-                          child: Image.network(
-                            service.photoUrl!,
-                            fit: BoxFit.cover,
-                          ),
-                        )
-                      : Icon(
-                          Icons.account_circle_outlined,
-                          color: Theme.of(context)
-                              .colorScheme
-                              .primary, // TODO: replace with corresponding color from theme
-                          size: 35,
-                        )),
+                  Visibility(
+                    visible: service.photoUrl != null,
+                    replacement: Icon(
+                      Icons.account_circle_outlined,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .primary, // TODO: replace with corresponding color from theme
+                      size: 35,
+                    ),
+                    child: Container(
+                      width: 35,
+                      height: 35,
+                      clipBehavior: Clip.hardEdge,
+                      decoration: BoxDecoration(shape: BoxShape.circle),
+                      child: Image.network(
+                        service.photoUrl.toString(),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
 
                   const SizedBox(width: 10),
 
@@ -151,6 +141,17 @@ class ListingCard extends StatelessWidget {
                       ),
                     ],
                   ),
+
+                  const Spacer(),
+
+                  Text(
+                    service.price,
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).primaryColor.withAlpha(200),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
                 ],
               ),
             ],

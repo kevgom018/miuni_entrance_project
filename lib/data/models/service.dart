@@ -11,14 +11,22 @@ class ServiceModel extends ServiceEntity {
     required super.workerName,
     required super.contactNumber,
     required super.datePosted,
-    required stars,
+    required super.stars,
+    required super.numVotes,
+    required super.price,
     required super.description,
     super.photoUrl,
     super.imagesUrls,
-  }) : super(stars: max(min(stars, 5), 0));
+  });
 
   String formatedDate() {
     return DateFormat('MMMM d, yyyy').format(datePosted);
+  }
+
+  void rate(int stars) {
+    final double total = (this.stars * numVotes) + stars;
+    numVotes++;
+    this.stars = max(min(total / numVotes, 5), 0);
   }
 
   factory ServiceModel.fromJson(Map<String, dynamic> json) {
@@ -34,7 +42,9 @@ class ServiceModel extends ServiceEntity {
       workerName: json['workerName'] ?? "NoWorker",
       contactNumber: json['phone'] ?? "NoContact",
       datePosted: json['datePosted'] ?? "UnknownDate",
-      stars: json['stars'] ?? 0,
+      stars: json['stars'].toDouble() ?? 0.0,
+      numVotes: json['numVotes'] ?? 0,
+      price: json['price'] ?? "Custom",
       description: json['description'] ?? "NoDescription",
       photoUrl: (json['photoUrl'] != null && json['photoUrl'] != "")
           ? json['photoUrl']
@@ -51,6 +61,8 @@ class ServiceModel extends ServiceEntity {
       'userId': userId,
       'datePosted': datePosted,
       'stars': stars,
+      'numVotes': numVotes,
+      'price': price,
       'description': description,
       'imagesUrls': imagesUrls,
     };
@@ -66,6 +78,8 @@ class ServiceModel extends ServiceEntity {
       contactNumber: entity.contactNumber,
       datePosted: entity.datePosted,
       stars: entity.stars,
+      numVotes: entity.numVotes,
+      price: entity.price,
       description: entity.description,
       photoUrl: entity.photoUrl,
       imagesUrls: entity.imagesUrls,

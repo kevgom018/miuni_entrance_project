@@ -14,7 +14,7 @@ class AuthCubit extends HydratedCubit<AuthState> {
     String? phoneNumber,
   }) async {
     if (state is AuthLoggedOut) return;
-    final user = (state as AuthLoggedIn).user;
+    var user = (state as AuthLoggedIn).user;
     final bool newName =
         name != null && name != user?.displayName && name.isNotEmpty;
     final bool newPhoto =
@@ -57,6 +57,7 @@ class AuthCubit extends HydratedCubit<AuthState> {
           .doc(user?.uid)
           .set(newData, SetOptions(merge: true));
     }
+    user = FirebaseAuth.instance.currentUser;
 
     emit(AuthLoggedIn(user: user));
   }
