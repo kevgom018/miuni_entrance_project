@@ -99,7 +99,11 @@ class SavedServicesScreen extends StatelessWidget {
                       child: Icon(Icons.delete),
                     ),
                     onDismissed: (direction) {
-                      context.read<LocalServicesBloc>().add(RemoveService(service: ServiceModel.fromEntity(services[index])));
+                      context.read<LocalServicesBloc>().add(
+                        RemoveService(
+                          service: ServiceModel.fromEntity(services[index]),
+                        ),
+                      );
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text('Service unsaved successfully')),
                       );

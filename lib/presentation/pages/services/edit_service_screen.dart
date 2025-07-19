@@ -353,7 +353,14 @@ class EditServiceScreen extends StatelessWidget {
                           actions: [
                             TextButton(
                               onPressed: () => Navigator.of(context).pop(),
-                              child: Text("Cancel", style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color)),
+                              child: Text(
+                                "Cancel",
+                                style: TextStyle(
+                                  color: Theme.of(
+                                    context,
+                                  ).textTheme.bodyMedium?.color,
+                                ),
+                              ),
                             ),
                             TextButton(
                               onPressed: () {
@@ -362,7 +369,11 @@ class EditServiceScreen extends StatelessWidget {
                                 );
                                 Navigator.of(context).pop();
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text('Service deleted successfully')),
+                                  SnackBar(
+                                    content: Text(
+                                      'Service deleted successfully',
+                                    ),
+                                  ),
                                 );
                                 Navigator.pushReplacementNamed(context, '/');
                               },

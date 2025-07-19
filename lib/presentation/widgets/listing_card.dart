@@ -60,15 +60,13 @@ class ListingCard extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      if(saved){
+                      if (saved) {
                         context.read<LocalServicesBloc>().add(
                           RemoveService(service: service),
                         );
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text(
-                              'Service unsaved successfully',
-                            ),
+                            content: Text('Service unsaved successfully'),
                           ),
                         );
                       } else {
@@ -76,11 +74,7 @@ class ListingCard extends StatelessWidget {
                           SaveService(service: service),
                         );
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              'Service saved successfully',
-                            ),
-                          ),
+                          SnackBar(content: Text('Service saved successfully')),
                         );
                       }
                     },

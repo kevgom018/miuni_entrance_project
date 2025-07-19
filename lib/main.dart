@@ -26,11 +26,13 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => sl<ThemeCubit>()),
         BlocProvider(
-          create: (context) => sl<RemoteServicesBloc>()..add(const FetchServices()),
+          create: (context) =>
+              sl<RemoteServicesBloc>()..add(const FetchServices()),
         ),
         BlocProvider(create: (context) => sl<AuthCubit>()),
         BlocProvider(
-          create: (context) => sl<LocalServicesBloc>()..add(const GetSavedServices()),
+          create: (context) =>
+              sl<LocalServicesBloc>()..add(const GetSavedServices()),
         ),
       ],
       child: Builder(

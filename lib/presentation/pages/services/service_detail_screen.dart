@@ -16,13 +16,14 @@ class ServiceDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final savedServices = context.select<LocalServicesBloc, List<ServiceEntity>>((bloc) {
-      final state = bloc.state;
-      if (state is LocalServicesDone) {
-        return state.services;
-      }
-      return [];
-    });
+    final savedServices = context
+        .select<LocalServicesBloc, List<ServiceEntity>>((bloc) {
+          final state = bloc.state;
+          if (state is LocalServicesDone) {
+            return state.services;
+          }
+          return [];
+        });
     final bool saved = savedServices.any((element) => element.id == service.id);
     return Scaffold(
       appBar: AppBar(
@@ -47,27 +48,19 @@ class ServiceDetailScreen extends StatelessWidget {
               padding: EdgeInsets.only(right: 28),
               icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border),
               onPressed: () {
-                if(saved){
+                if (saved) {
                   context.read<LocalServicesBloc>().add(
                     RemoveService(service: service),
                   );
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Service unsaved successfully',
-                      ),
-                    ),
+                    SnackBar(content: Text('Service unsaved successfully')),
                   );
                 } else {
                   context.read<LocalServicesBloc>().add(
                     SaveService(service: service),
                   );
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Service saved successfully',
-                      ),
-                    ),
+                    SnackBar(content: Text('Service saved successfully')),
                   );
                 }
               },
