@@ -342,13 +342,39 @@ class EditServiceScreen extends StatelessWidget {
                     backgroundColor: Colors.redAccent,
                   ),
                   onPressed: () {
-                    context.read<RemoteServicesBloc>().add(
-                      DeleteService(service: service),
+                    showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return AlertDialog(
+                          title: Text("Confirm Deletion"),
+                          content: Text(
+                            "Are you sure you want to delete this service? This action cannot be undone.",
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.of(context).pop(),
+                              child: Text("Cancel", style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color)),
+                            ),
+                            TextButton(
+                              onPressed: () {
+                                context.read<RemoteServicesBloc>().add(
+                                  DeleteService(service: service),
+                                );
+                                Navigator.of(context).pop();
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text('Service deleted successfully')),
+                                );
+                                Navigator.pushReplacementNamed(context, '/');
+                              },
+                              child: Text(
+                                "Delete",
+                                style: TextStyle(color: Colors.red),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     );
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Service deleted successfully')),
-                    );
-                    Navigator.pushReplacementNamed(context, '/');
                   },
                   child: SizedBox(
                     width: 100,
