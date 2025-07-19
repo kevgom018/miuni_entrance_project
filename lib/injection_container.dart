@@ -1,7 +1,8 @@
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:miuni_entrance_project/data/data_sources/local/app_database.dart';
-import 'package:miuni_entrance_project/data/data_sources/remote/services_firebase_service.dart';
+import 'package:miuni_entrance_project/data/data_sources/remote/firebase_service.dart';
+import 'package:miuni_entrance_project/data/data_sources/remote/services_service.dart';
 import 'package:miuni_entrance_project/data/repositories/service_repository_implementation.dart';
 import 'package:miuni_entrance_project/domain/repositories/service_repository.dart';
 import 'package:miuni_entrance_project/domain/usecases/local/remove_all_services.dart';
@@ -25,7 +26,6 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 final sl = GetIt.instance;
 
 Future<void> initializeDependencies() async {
-
   HydratedBloc.storage = await HydratedStorage.build(
     storageDirectory: HydratedStorageDirectory(
       (await getApplicationDocumentsDirectory()).path,
@@ -34,17 +34,17 @@ Future<void> initializeDependencies() async {
 
   await Hive.initFlutter();
 
-  final FirebaseApp firebase = await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  final Box<Map> servicesBox = await Hive.openBox(
-    'services',
-  );
+  final Box<Map> servicesBox = await Hive.openBox('services');
+
+  sl.registerSingleton<FirebaseService>(FirebaseService());
 
   sl.registerSingleton<ThemeCubit>(ThemeCubit());
   sl.registerSingleton<AuthCubit>(AuthCubit());
 
-  sl.registerSingleton<ServicesFirebaseService>(ServicesFirebaseService());
-  sl.registerSingleton<AppDatabase>(AppDatabase(servicesBox: servicesBox));
+  sl.registerSingleton<ServicesFirebaseService>(ServicesFirebaseService(sl()));
+  sl.registerSingleton<AppDatabase>(AppDatabase(servicesBox));
   sl.registerSingleton<ServiceRepository>(ServiceRepositoryImpl(sl(), sl()));
 
   sl.registerSingleton<CreateServiceUseCase>(CreateServiceUseCase(sl()));

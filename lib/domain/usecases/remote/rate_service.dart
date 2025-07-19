@@ -14,8 +14,18 @@ class RateServiceUseCase
     if (params == null) {
       return DataFailed(exception: Exception('Invalid params'));
     }
-    params.service.rate(params.stars);
-    return await _serviceRepository.updateService(params.service);
+    final serviceData = await _serviceRepository.fetchService(
+      params.service.id,
+    );
+    if (serviceData is DataFailed) {
+      return DataFailed(exception: serviceData.exception);
+    } else if (serviceData is DataSuccess) {
+      final service = serviceData.data!;
+      service.rate(params.stars);
+      params.service.rate(params.stars);
+      return _serviceRepository.updateService(service);
+    }
+    return DataFailed(exception: Exception('Rating service failed.'));
   }
 }
 

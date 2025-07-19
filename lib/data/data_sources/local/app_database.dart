@@ -5,7 +5,7 @@ import 'package:miuni_entrance_project/data/models/service.dart';
 class AppDatabase {
   final Box servicesBox;
 
-  AppDatabase({required this.servicesBox});
+  AppDatabase(this.servicesBox);
 
   Future<DataState<int>> removeAllServices() async {
     try {

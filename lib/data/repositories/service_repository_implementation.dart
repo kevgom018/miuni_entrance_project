@@ -1,6 +1,6 @@
 import 'package:miuni_entrance_project/core/resources/data_state.dart';
 import 'package:miuni_entrance_project/data/data_sources/local/app_database.dart';
-import 'package:miuni_entrance_project/data/data_sources/remote/services_firebase_service.dart';
+import 'package:miuni_entrance_project/data/data_sources/remote/services_service.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
 import 'package:miuni_entrance_project/domain/entities/service.dart';
 import 'package:miuni_entrance_project/domain/repositories/service_repository.dart';
@@ -10,6 +10,11 @@ class ServiceRepositoryImpl implements ServiceRepository {
   late final AppDatabase appDatabase;
 
   ServiceRepositoryImpl(this.servicesFirebaseService, this.appDatabase);
+
+  @override
+  Future<DataState<ServiceModel>> fetchService(String id) {
+    return servicesFirebaseService.fetchService(id);
+  }
 
   @override
   Future<DataState<List<ServiceModel>>> fetchServices() {
