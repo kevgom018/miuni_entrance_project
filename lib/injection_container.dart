@@ -10,6 +10,7 @@ import 'package:miuni_entrance_project/domain/usecases/remote/delete_service.dar
 import 'package:miuni_entrance_project/domain/usecases/remote/fetch_services.dart';
 import 'package:miuni_entrance_project/domain/usecases/local/remove_service.dart';
 import 'package:miuni_entrance_project/domain/usecases/local/save_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/rate_service.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/update_service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
@@ -29,8 +30,9 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<FetchServicesUseCase>(FetchServicesUseCase(sl()));
   sl.registerSingleton<DeleteServiceUseCase>(DeleteServiceUseCase(sl()));
   sl.registerSingleton<UpdateServiceUseCase>(UpdateServiceUseCase(sl()));
+  sl.registerSingleton<RateServiceUseCase>(RateServiceUseCase(sl()));
   sl.registerFactory<RemoteServicesBloc>(
-    () => RemoteServicesBloc(sl(), sl(), sl(), sl()),
+    () => RemoteServicesBloc(sl(), sl(), sl(), sl(), sl()),
   );
   sl.registerSingleton<SaveServiceUseCase>(SaveServiceUseCase(sl()));
   sl.registerSingleton<RemoveServiceUseCase>(RemoveServiceUseCase(sl()));

@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-class ServiceEntity extends Equatable {
+abstract class ServiceEntity extends Equatable {
   final String id;
   final String name;
   final String location;
@@ -30,6 +30,8 @@ class ServiceEntity extends Equatable {
     this.photoUrl,
     this.imagesUrls,
   });
+
+  void rate(int stars);
 
   @override
   List<Object?> get props => [name, location, userId, description];

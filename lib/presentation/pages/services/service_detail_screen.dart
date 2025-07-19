@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -151,6 +153,7 @@ class ServiceDetailScreen extends StatelessWidget {
 
               const SizedBox(height: 10),
 
+              // TODO: maybe add the numVotes so people see out of how many people have rated the service
               Text(
                 "Rate Service:",
                 style: TextStyle(
@@ -160,30 +163,7 @@ class ServiceDetailScreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(
-                height: 50,
-                width: 250,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 5,
-                  itemBuilder: (context, index) {
-                    return IconButton(
-                      iconSize: 50,
-                      padding: EdgeInsets.all(0),
-                      // TODO: take to a cubit function for persistence on firestore
-                      onPressed: () => service.rate(index + 1), //context.watch?
-                      icon: Icon(
-                        (index < service.stars.truncate())
-                            ? Icons.star
-                            : (index < service.stars)
-                            ? Icons.star_half
-                            : Icons.star_border,
-                        color: Theme.of(context).colorScheme.secondary,
-                      ),
-                    );
-                  },
-                ),
-              ),
+              Rater(service: service),
 
               const SizedBox(height: 20),
 
@@ -275,6 +255,52 @@ class ServiceDetailScreen extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class Rater extends StatefulWidget {
+  final ServiceModel service;
+  const Rater({super.key, required this.service});
+
+  @override
+  State<Rater> createState() => _RaterState();
+}
+
+class _RaterState extends State<Rater> {
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 50,
+      width: 250,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: 5,
+        itemBuilder: (context, index) {
+          return IconButton(
+            iconSize: 50,
+            padding: EdgeInsets.all(0),
+            onPressed: () {
+              if (widget.service.userId !=
+                  context.read<AuthCubit>().state.user?.uid) {
+                setState(() {
+                  context.read<RemoteServicesBloc>().add(
+                    RateService(service: widget.service, rating: index + 1),
+                  );
+                });
+              }
+            },
+            icon: Icon(
+              (index < widget.service.stars.truncate())
+                  ? Icons.star
+                  : (index < widget.service.stars)
+                  ? Icons.star_half
+                  : Icons.star_border,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
+          );
+        },
       ),
     );
   }

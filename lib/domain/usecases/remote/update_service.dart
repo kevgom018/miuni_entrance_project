@@ -3,7 +3,8 @@ import 'package:miuni_entrance_project/core/usecase/usecase.dart';
 import 'package:miuni_entrance_project/domain/entities/service.dart';
 import 'package:miuni_entrance_project/domain/repositories/service_repository.dart';
 
-class UpdateServiceUseCase implements UseCase<void, ServiceEntity> {
+class UpdateServiceUseCase
+    implements UseCase<DataState<ServiceEntity>, ServiceEntity> {
   final ServiceRepository _serviceRepository;
 
   UpdateServiceUseCase(this._serviceRepository);

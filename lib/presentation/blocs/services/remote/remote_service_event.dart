@@ -22,3 +22,9 @@ class UpdateService extends RemoteServicesEvent {
   final ServiceModel service;
   const UpdateService({required this.service});
 }
+
+class RateService extends RemoteServicesEvent {
+  final ServiceModel service;
+  final int rating;
+  const RateService({required this.service, required this.rating});
+}

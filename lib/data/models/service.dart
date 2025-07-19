@@ -23,6 +23,7 @@ class ServiceModel extends ServiceEntity {
     return DateFormat('MMMM d, yyyy').format(datePosted);
   }
 
+  @override
   void rate(int stars) {
     final double total = (this.stars * numVotes) + stars;
     numVotes++;

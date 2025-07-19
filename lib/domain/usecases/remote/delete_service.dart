@@ -3,7 +3,7 @@ import 'package:miuni_entrance_project/core/usecase/usecase.dart';
 import 'package:miuni_entrance_project/domain/entities/service.dart';
 import 'package:miuni_entrance_project/domain/repositories/service_repository.dart';
 
-class DeleteServiceUseCase implements UseCase<void, ServiceEntity> {
+class DeleteServiceUseCase implements UseCase<DataState<void>, ServiceEntity> {
   final ServiceRepository _serviceRepository;
 
   DeleteServiceUseCase(this._serviceRepository);
