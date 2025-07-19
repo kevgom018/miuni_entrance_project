@@ -153,16 +153,6 @@ class ServiceDetailScreen extends StatelessWidget {
 
               const SizedBox(height: 10),
 
-              // TODO: maybe add the numVotes so people see out of how many people have rated the service
-              Text(
-                "Rate Service:",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Theme.of(context).textTheme.bodyLarge?.color,
-                ),
-              ),
-
               Rater(service: service),
 
               const SizedBox(height: 20),
@@ -271,37 +261,50 @@ class Rater extends StatefulWidget {
 class _RaterState extends State<Rater> {
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 50,
-      width: 250,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: 5,
-        itemBuilder: (context, index) {
-          return IconButton(
-            iconSize: 50,
-            padding: EdgeInsets.all(0),
-            onPressed: () {
-              if (widget.service.userId !=
-                  context.read<AuthCubit>().state.user?.uid) {
-                setState(() {
-                  context.read<RemoteServicesBloc>().add(
-                    RateService(service: widget.service, rating: index + 1),
-                  );
-                });
-              }
+    return Column(
+      children: [
+        // TODO: Get potential user feedback on how this looks with the numVotes
+        Text(
+          "Rate Service: (${widget.service.numVotes})",
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Theme.of(context).textTheme.bodyLarge?.color,
+          ),
+        ),
+        SizedBox(
+          height: 50,
+          width: 250,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: 5,
+            itemBuilder: (context, index) {
+              return IconButton(
+                iconSize: 50,
+                padding: EdgeInsets.all(0),
+                onPressed: () {
+                  if (widget.service.userId !=
+                      context.read<AuthCubit>().state.user?.uid) {
+                    setState(() {
+                      context.read<RemoteServicesBloc>().add(
+                        RateService(service: widget.service, rating: index + 1),
+                      );
+                    });
+                  }
+                },
+                icon: Icon(
+                  (index < widget.service.stars.truncate())
+                      ? Icons.star
+                      : (index < widget.service.stars)
+                      ? Icons.star_half
+                      : Icons.star_border,
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
+              );
             },
-            icon: Icon(
-              (index < widget.service.stars.truncate())
-                  ? Icons.star
-                  : (index < widget.service.stars)
-                  ? Icons.star_half
-                  : Icons.star_border,
-              color: Theme.of(context).colorScheme.secondary,
-            ),
-          );
-        },
-      ),
+          ),
+        ),
+      ],
     );
   }
 }
