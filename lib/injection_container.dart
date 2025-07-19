@@ -1,5 +1,5 @@
 import 'package:get_it/get_it.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:miuni_entrance_project/data/data_sources/local/app_database.dart';
 import 'package:miuni_entrance_project/data/data_sources/remote/services_firebase_service.dart';
 import 'package:miuni_entrance_project/data/repositories/service_repository_implementation.dart';
@@ -17,13 +17,29 @@ import 'package:miuni_entrance_project/presentation/blocs/services/local/local_s
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:miuni_entrance_project/firebase_options.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 final sl = GetIt.instance;
 
 Future<void> initializeDependencies() async {
+
+  HydratedBloc.storage = await HydratedStorage.build(
+    storageDirectory: HydratedStorageDirectory(
+      (await getApplicationDocumentsDirectory()).path,
+    ),
+  );
+
+  await Hive.initFlutter();
+
+  final FirebaseApp firebase = await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   final Box<Map> servicesBox = await Hive.openBox(
     'services',
   );
+
   sl.registerSingleton<ThemeCubit>(ThemeCubit());
   sl.registerSingleton<AuthCubit>(AuthCubit());
 
