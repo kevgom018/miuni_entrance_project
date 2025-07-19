@@ -447,7 +447,11 @@ class _PriceEditorState extends State<PriceEditor> {
                 onChanged: (value) => setState(() {}),
                 textAlign: TextAlign.center,
                 controller: widget.paymentRateController,
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  color: Theme.of(context).textTheme.bodyMedium?.color,
+                ),
                 keyboardType: TextInputType.number,
                 decoration: FormInputDecoration(
                   isCollapsed: true,
