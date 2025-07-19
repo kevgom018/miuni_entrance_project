@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
+import 'package:miuni_entrance_project/domain/entities/service.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_event.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_state.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
@@ -12,6 +16,14 @@ class ServiceDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final savedServices = context.select<LocalServicesBloc, List<ServiceEntity>>((bloc) {
+      final state = bloc.state;
+      if (state is LocalServicesDone) {
+        return state.services;
+      }
+      return [];
+    });
+    final bool saved = savedServices.any((element) => element.id == service.id);
     return Scaffold(
       appBar: AppBar(
         title: Text("Details", style: TextStyle(fontSize: 30)),
@@ -33,9 +45,32 @@ class ServiceDetailScreen extends StatelessWidget {
             ),
             child: IconButton(
               padding: EdgeInsets.only(right: 28),
-              icon: const Icon(Icons.bookmark_border),
-              onPressed:
-                  () {}, // TODO: add functionality to add to a hive database
+              icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border),
+              onPressed: () {
+                if(saved){
+                  context.read<LocalServicesBloc>().add(
+                    RemoveService(service: service),
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        'Service unsaved successfully',
+                      ),
+                    ),
+                  );
+                } else {
+                  context.read<LocalServicesBloc>().add(
+                    SaveService(service: service),
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        'Service saved successfully',
+                      ),
+                    ),
+                  );
+                }
+              },
             ),
           ),
         ],

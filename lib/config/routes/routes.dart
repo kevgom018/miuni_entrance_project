@@ -38,8 +38,7 @@ Route<MaterialPageRoute> onGenerateRoute(RouteSettings settings) {
 
     case '/savedServices':
       return PageRouteBuilder(
-        // TODO: get these from Hive
-        pageBuilder: (_, __, ___) => SavedServicesScreen(services: []),
+        pageBuilder: (_, __, ___) => SavedServicesScreen(),
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(opacity: animation, child: child);
         },

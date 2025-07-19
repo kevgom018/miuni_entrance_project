@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_event.dart';
 
 class ListingCard extends StatelessWidget {
   final ServiceModel service;
-  const ListingCard({super.key, required this.service});
+  final bool saved;
+  const ListingCard({super.key, required this.service, this.saved = false});
 
   @override
   Widget build(BuildContext context) {
@@ -55,9 +59,33 @@ class ListingCard extends StatelessWidget {
                     ],
                   ),
                   GestureDetector(
-                    onTap: () {}, // TODO: implement adding to favorite
+                    onTap: () {
+                      if(saved){
+                        context.read<LocalServicesBloc>().add(
+                          RemoveService(service: service),
+                        );
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Service unsaved successfully',
+                            ),
+                          ),
+                        );
+                      } else {
+                        context.read<LocalServicesBloc>().add(
+                          SaveService(service: service),
+                        );
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Service saved successfully',
+                            ),
+                          ),
+                        );
+                      }
+                    },
                     child: Icon(
-                      Icons.bookmark_border,
+                      saved ? Icons.bookmark : Icons.bookmark_border,
                       color: Theme.of(context)
                           .colorScheme
                           .primary, // TODO: replace with corresponding color from theme

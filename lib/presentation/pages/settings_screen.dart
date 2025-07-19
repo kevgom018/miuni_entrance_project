@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_event.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/widgets/app_bar.dart';
@@ -69,7 +71,44 @@ class SettingsScreen extends StatelessWidget {
                 style: ButtonStyle(
                   backgroundColor: WidgetStateProperty.all(Colors.redAccent),
                 ),
-                onPressed: () {}, // TODO: add functionality using app database
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return AlertDialog(
+                        title: Text("Confirm Deletion"),
+                        content: Text(
+                          "Are you sure you want to delete all saved services? This action cannot be undone.",
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.of(context).pop(),
+                            child: Text("Cancel", style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color)),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              context.read<LocalServicesBloc>().add(
+                                RemoveAllServices(),
+                              );
+                              Navigator.of(context).pop();
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    "All saved services have been deleted.",
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Text(
+                              "Delete",
+                              style: TextStyle(color: Colors.red),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
                 child: Text(
                   " Delete All Saved Services ",
                   style: TextStyle(

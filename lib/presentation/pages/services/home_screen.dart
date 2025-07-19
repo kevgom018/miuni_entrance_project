@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
+import 'package:miuni_entrance_project/domain/entities/service.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_state.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_state.dart';
@@ -65,6 +68,14 @@ class HomeScreen extends StatelessWidget {
             ),
           );
         } else if (state is RemoteServicesSuccess) {
+          final savedServices = context
+              .select<LocalServicesBloc, List<ServiceEntity>>((bloc) {
+                final state = bloc.state;
+                if (state is LocalServicesDone) {
+                  return state.services;
+                }
+                return [];
+              });
           return Flexible(
             child: RefreshIndicator(
               backgroundColor: Colors.transparent,
@@ -80,6 +91,9 @@ class HomeScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 15),
                   child: ListingCard(
                     service: ServiceModel.fromEntity(state.services![index]),
+                    saved: savedServices.any(
+                      (element) => element.id == state.services![index].id,
+                    ),
                   ),
                 ),
               ),

@@ -10,11 +10,11 @@ abstract class ServiceRepository {
 
   Future<DataState<void>> deleteService(ServiceEntity service);
 
-  Future<List<ServiceEntity>> getSavedServices();
+  Future<DataState<List<ServiceEntity>>> getSavedServices();
 
-  Future<void> saveService(ServiceEntity service);
+  Future<DataState<void>> saveService(ServiceEntity service);
 
-  Future<void> removeService(ServiceEntity service);
+  Future<DataState<void>> removeService(ServiceEntity service);
 
-  Future<void> removeAllServices();
+  Future<DataState<void>> removeAllServices();
 }

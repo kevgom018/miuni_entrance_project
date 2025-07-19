@@ -7,9 +7,9 @@ import 'package:miuni_entrance_project/domain/repositories/service_repository.da
 
 class ServiceRepositoryImpl implements ServiceRepository {
   final ServicesFirebaseService servicesFirebaseService;
-  late final AppDatabase? appDatabase;
+  late final AppDatabase appDatabase;
 
-  ServiceRepositoryImpl(this.servicesFirebaseService); //, this.appDatabase);
+  ServiceRepositoryImpl(this.servicesFirebaseService, this.appDatabase);
 
   @override
   Future<DataState<List<ServiceModel>>> fetchServices() {
@@ -36,22 +36,22 @@ class ServiceRepositoryImpl implements ServiceRepository {
   }
 
   @override
-  Future<void> saveService(ServiceEntity service) {
-    return appDatabase!.saveService(ServiceModel.fromEntity(service));
+  Future<DataState<void>> saveService(ServiceEntity service) {
+    return appDatabase.saveService(ServiceModel.fromEntity(service));
   }
 
   @override
-  Future<void> removeService(ServiceEntity service) {
-    return appDatabase!.removeService(ServiceModel.fromEntity(service));
+  Future<DataState<void>> removeService(ServiceEntity service) {
+    return appDatabase.removeService(ServiceModel.fromEntity(service));
   }
 
   @override
-  Future<void> removeAllServices() {
-    return appDatabase!.removeAllServices();
+  Future<DataState<void>> removeAllServices() {
+    return appDatabase.removeAllServices();
   }
 
   @override
-  Future<List<ServiceModel>> getSavedServices() {
-    return appDatabase!.getSavedServices();
+  Future<DataState<List<ServiceModel>>> getSavedServices() {
+    return appDatabase.getSavedServices();
   }
 }
