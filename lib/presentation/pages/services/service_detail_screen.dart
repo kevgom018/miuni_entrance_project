@@ -291,7 +291,6 @@ class _RaterState extends State<Rater> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // TODO: Get potential user feedback on how this looks with the numVotes
         Text(
           "Rate Service: (${widget.service.numVotes})",
           style: TextStyle(
