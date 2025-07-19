@@ -229,7 +229,7 @@ class EditServiceScreen extends StatelessWidget {
                 const SizedBox(height: 10),
 
                 Text(
-                  "Rate Service:",
+                  "Rate Service: (${service.numVotes})",
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -374,7 +374,6 @@ class EditServiceScreen extends StatelessWidget {
   }
 }
 
-// TODO: move to its own file
 class PriceEditor extends StatefulWidget {
   final TextEditingController priceUnitController;
   final TextEditingController paymentRateController;
