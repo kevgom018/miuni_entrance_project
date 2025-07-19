@@ -14,6 +14,9 @@ class RateServiceUseCase
     if (params == null) {
       return DataFailed(exception: Exception('Invalid params'));
     }
+    params.service.rate(
+      params.stars,
+    ); // TODO: remove when service cubit is added
     final serviceData = await _serviceRepository.fetchService(
       params.service.id,
     );
@@ -22,7 +25,6 @@ class RateServiceUseCase
     } else if (serviceData is DataSuccess) {
       final service = serviceData.data!;
       service.rate(params.stars);
-      params.service.rate(params.stars);
       return _serviceRepository.updateService(service);
     }
     return DataFailed(exception: Exception('Rating service failed.'));
