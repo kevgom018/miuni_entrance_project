@@ -1,4 +1,3 @@
-import 'package:firebase_ai/firebase_ai.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
@@ -6,9 +5,12 @@ import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
+import 'package:miuni_entrance_project/presentation/cubits/generation/generation_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/generation/generation_state.dart';
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/widgets/app_bar.dart';
 import 'package:miuni_entrance_project/presentation/widgets/bottom_nav_bar.dart';
+import 'package:miuni_entrance_project/presentation/widgets/description_generator_button.dart';
 import 'package:miuni_entrance_project/presentation/widgets/drop_down_entry.dart';
 import 'package:miuni_entrance_project/presentation/widgets/form_input_decoration.dart';
 
@@ -41,6 +43,7 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    GenerationCubit generationCubit = context.watch<GenerationCubit>();
     AuthCubit authCubit = context.watch<AuthCubit>();
     return Scaffold(
       bottomNavigationBar: buildBottomNavigationBar(context, 1),
@@ -65,6 +68,9 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
+                    onChanged: (value) {
+                      setState(() {});
+                    },
                     cursorColor: Theme.of(context).dividerColor,
                     controller: _nameController,
                     validator: (value) {
@@ -81,49 +87,33 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  TextFormField(
-                    cursorColor: Theme.of(context).dividerColor,
-                    controller: _descriptionController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter a service description';
+                  BlocListener<GenerationCubit, GenerationState>(
+                    listener: (context, state) {
+                      if (state is GenerationActive) {
+                        _descriptionController.text = state.text;
                       }
-                      return null;
                     },
-                    decoration: FormInputDecoration(
-                      context: context,
-                      labelText: 'Description',
-                      hintText: 'Describe the service or ->',
-                      prefixIcon: Icon(Icons.description_outlined),
-                      suffixIcon: IconButton(
-                        onPressed: () async {
-                          if (_nameController.text.isEmpty) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Please enter a service name first',
-                                ),
-                              ),
-                            );
-                            return;
-                          }
-                          final model = FirebaseAI.googleAI().generativeModel(
-                            model: 'gemini-2.5-flash',
-                          );
-
-                          final prompt = [
-                            Content.text(
-                              "Write a concise and engaging description for a user-created service titled ‘${_nameController.text}’. Highlight what the service offers, the key benefits to customers, and make it sound appealing and trustworthy. Keep it under 3 sentences and easy to understand.",
-                            ),
-                          ];
-
-                          final response = await model.generateContent(
-                            prompt,
-                          ); // TODO: use stream
-                          _descriptionController.text = response.text!;
-                        },
-                        icon: Icon(Icons.auto_awesome),
-                      ), // TODO: replace with Gemini logo
+                    child: TextFormField(
+                      cursorColor: Theme.of(context).dividerColor,
+                      controller: _descriptionController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter a service description';
+                        }
+                        return null;
+                      },
+                      decoration: FormInputDecoration(
+                        context: context,
+                        labelText: 'Description',
+                        hintText: 'Describe the service or ->',
+                        prefixIcon: Icon(Icons.description_outlined),
+                        suffixIcon: DescriptionGeneratorButton(
+                          nameController: _nameController,
+                          generationCubit: generationCubit,
+                          context: context,
+                          descriptionController: _descriptionController,
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -291,6 +281,15 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                         return;
                       }
 
+                      if (generationCubit.state is! GenerationIdle){
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Please wait for the generation to finish.'),
+                          ),
+                        );
+                        return;
+                      }
+
                       if (!_formKey.currentState!.validate()) return;
 
                       final Map<String, String> rateTypeChanger = {
@@ -359,6 +358,14 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                   const SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () {
+                      if (generationCubit.state is! GenerationIdle){
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Please wait for the generation to finish.'),
+                          ),
+                        );
+                        return;
+                      }
                       Navigator.pushReplacementNamed(context, '/');
                     },
                     style: ElevatedButton.styleFrom(

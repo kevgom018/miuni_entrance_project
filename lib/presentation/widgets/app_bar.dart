@@ -7,7 +7,9 @@ AppBar buildAppBar(BuildContext context, AuthCubit authCubit) {
   return AppBar(
     leading: IconButton(
       padding: EdgeInsets.only(left: 20, top: 5),
-      onPressed: () {},
+      onPressed: () {
+        Navigator.pushNamed(context, '/search');
+      },
       icon: Icon(Icons.search, size: 35),
     ),
     title: Text(appName, style: TextStyle(fontSize: 30)),

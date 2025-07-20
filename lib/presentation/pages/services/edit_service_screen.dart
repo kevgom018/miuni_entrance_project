@@ -5,7 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
+import 'package:miuni_entrance_project/presentation/cubits/generation/generation_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/generation/generation_state.dart';
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
+import 'package:miuni_entrance_project/presentation/widgets/description_generator_button.dart';
 import 'package:miuni_entrance_project/presentation/widgets/drop_down_entry.dart';
 import 'package:miuni_entrance_project/presentation/widgets/form_input_decoration.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -25,7 +28,9 @@ class EditServiceScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ServiceModel service = context.read<ServiceCubit>().state.service!;
+    final ServiceCubit serviceCubit = context.read<ServiceCubit>();
+    final ServiceModel service = serviceCubit.state.service!;
+
     _nameController = TextEditingController(text: service.name);
     _locationController = TextEditingController(text: service.location);
     _descriptionController = TextEditingController(text: service.description);
@@ -55,6 +60,15 @@ class EditServiceScreen extends StatelessWidget {
             padding: EdgeInsets.only(right: 28),
             icon: const Icon(Icons.check_circle),
             onPressed: () async {
+              if (context.read<GenerationCubit>().state is! GenerationIdle){
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Please wait for the generation to finish.'),
+                  ),
+                );
+                return;
+              }
+              if (_formKey.currentState!.validate() && context.mounted) {
               final name = _nameController.text;
               final location = _locationController.text;
               final date = DateTime.now();
@@ -76,7 +90,6 @@ class EditServiceScreen extends StatelessWidget {
                 'description': description,
                 'imagesUrls': (imagesUrls[0] == "") ? null : imagesUrls,
               };
-              if (_formKey.currentState!.validate() && context.mounted) {
                 final newService = ServiceModel.fromJson(
                   service.toJson()..addAll(
                     updatedData..addAll({
@@ -85,7 +98,7 @@ class EditServiceScreen extends StatelessWidget {
                     }),
                   ),
                 );
-                context.read<ServiceCubit>().updateService(newService).then((
+                serviceCubit.updateService(newService).then((
                   _,
                 ) {
                   if (context.mounted) {
@@ -294,23 +307,10 @@ class EditServiceScreen extends StatelessWidget {
 
                 const SizedBox(height: 10),
 
-                SizedBox(
-                  height: 72,
-                  child: SingleChildScrollView(
-                    child: TextFormField(
-                      controller: _descriptionController,
-                      maxLines: 3,
-                      decoration: FormInputDecoration(
-                        isCollapsed: true,
-                        context: context,
-                      ),
-                      cursorColor: Theme.of(context).dividerColor,
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Theme.of(context).textTheme.bodyMedium?.color,
-                      ),
-                    ),
-                  ),
+                DescriptionEditor(
+                  descriptionController: _descriptionController,
+                  nameController: _nameController,
+                  context: context,
                 ),
 
                 const SizedBox(height: 10),
@@ -368,8 +368,15 @@ class EditServiceScreen extends StatelessWidget {
                             ),
                             TextButton(
                               onPressed: () {
-                                context
-                                    .read<ServiceCubit>()
+                                if (context.read<GenerationCubit>().state is! GenerationIdle){
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Please wait for the generation to finish.'),
+                                    ),
+                                  );
+                                  return;
+                                }
+                                serviceCubit
                                     .deleteService(service)
                                     .then((_) {
                                       if (context.mounted) {
@@ -573,6 +580,62 @@ class _PriceEditorState extends State<PriceEditor> {
           ),
         ),
       ],
+    );
+  }
+}
+
+
+class DescriptionEditor extends StatefulWidget {
+  const DescriptionEditor({
+    super.key,
+    required this.descriptionController,
+    required this.nameController,
+    required this.context,
+  });
+
+  final TextEditingController descriptionController;
+  final TextEditingController nameController;
+  final BuildContext context;
+
+  @override
+  State<DescriptionEditor> createState() => _DescriptionEditorState();
+}
+
+class _DescriptionEditorState extends State<DescriptionEditor> {
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<GenerationCubit, GenerationState>(
+      listener: (context, state) {
+        if (state is GenerationActive) {
+          widget.descriptionController.text = state.text;
+        }
+      },
+      child: SizedBox(
+        height: 72,
+        child: SingleChildScrollView(
+          child: TextFormField(
+            onChanged: (value) {
+              setState(() {});
+            },
+            controller: widget.descriptionController,
+            maxLines: 3,
+            decoration: FormInputDecoration(
+              isCollapsed: true,
+              context: context,
+              suffixIcon: DescriptionGeneratorButton(
+                generationCubit: context.watch<GenerationCubit>(),
+                context: context,
+                descriptionController: widget.descriptionController,
+              ),
+            ),
+            cursorColor: Theme.of(context).dividerColor,
+            style: TextStyle(
+              fontSize: 16,
+              color: Theme.of(context).textTheme.bodyMedium?.color,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

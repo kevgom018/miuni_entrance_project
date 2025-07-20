@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:miuni_entrance_project/presentation/pages/search_screen.dart';
 import 'package:miuni_entrance_project/presentation/pages/services/create_service_screen.dart';
 import 'package:miuni_entrance_project/presentation/pages/auth/edit_profile_screen.dart';
 import 'package:miuni_entrance_project/presentation/pages/services/edit_service_screen.dart';
@@ -93,6 +94,14 @@ Route<MaterialPageRoute> onGenerateRoute(RouteSettings settings) {
     case '/editProfile':
       return PageRouteBuilder(
         pageBuilder: (_, __, ___) => EditProfileScreen(),
+        transitionsBuilder: (_, animation, __, child) {
+          return FadeTransition(opacity: animation, child: child);
+        },
+      );
+
+    case '/search':
+      return PageRouteBuilder(
+        pageBuilder: (_, __, ___) => SearchScreen(),
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(opacity: animation, child: child);
         },

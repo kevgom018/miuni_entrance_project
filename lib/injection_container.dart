@@ -17,6 +17,7 @@ import 'package:miuni_entrance_project/domain/usecases/remote/rate_service.dart'
 import 'package:miuni_entrance_project/domain/usecases/remote/update_service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
+import 'package:miuni_entrance_project/presentation/cubits/generation/generation_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
@@ -41,6 +42,8 @@ Future<void> initializeDependencies() async {
   final Box<Map> servicesBox = await Hive.openBox('services');
 
   sl.registerSingleton<FirebaseService>(FirebaseService());
+
+  sl.registerSingleton<GenerationCubit>(GenerationCubit());
 
   sl.registerSingleton<ThemeCubit>(ThemeCubit());
   sl.registerSingleton<AuthCubit>(AuthCubit());
