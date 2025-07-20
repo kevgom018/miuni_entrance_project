@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:miuni_entrance_project/data/models/service.dart';
 import 'package:miuni_entrance_project/presentation/pages/services/create_service_screen.dart';
 import 'package:miuni_entrance_project/presentation/pages/auth/edit_profile_screen.dart';
 import 'package:miuni_entrance_project/presentation/pages/services/edit_service_screen.dart';
@@ -22,19 +21,15 @@ Route<MaterialPageRoute> onGenerateRoute(RouteSettings settings) {
       );
 
     case '/serviceDetails':
-      final arguments = settings.arguments as Map<String, dynamic>;
-      return (arguments['fade'] ?? false)
+      final arguments = settings.arguments as Map<String, dynamic>?;
+      return (arguments?['fade'] ?? false)
           ? PageRouteBuilder(
-              pageBuilder: (_, __, ___) =>
-                  ServiceDetailScreen(service: arguments['service']),
+              pageBuilder: (_, __, ___) => ServiceDetailScreen(),
               transitionsBuilder: (_, animation, __, child) {
                 return FadeTransition(opacity: animation, child: child);
               },
             )
-          : MaterialPageRoute(
-              builder: (_) =>
-                  ServiceDetailScreen(service: arguments['service']),
-            );
+          : MaterialPageRoute(builder: (_) => ServiceDetailScreen());
 
     case '/savedServices':
       return PageRouteBuilder(
@@ -53,9 +48,8 @@ Route<MaterialPageRoute> onGenerateRoute(RouteSettings settings) {
       );
 
     case '/editService':
-      final service = settings.arguments as ServiceModel;
       return PageRouteBuilder(
-        pageBuilder: (_, __, ___) => EditServiceScreen(service: service),
+        pageBuilder: (_, __, ___) => EditServiceScreen(),
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(opacity: animation, child: child);
         },

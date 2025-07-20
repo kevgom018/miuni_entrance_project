@@ -5,6 +5,7 @@ import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
+import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/widgets/app_bar.dart';
 import 'package:miuni_entrance_project/presentation/widgets/bottom_nav_bar.dart';
 import 'package:miuni_entrance_project/presentation/widgets/drop_down_entry.dart';
@@ -39,7 +40,7 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    AuthCubit authCubit = context.read<AuthCubit>();
+    AuthCubit authCubit = context.watch<AuthCubit>();
     return Scaffold(
       bottomNavigationBar: buildBottomNavigationBar(context, 1),
       backgroundColor: Theme.of(context).primaryColor,
@@ -255,7 +256,7 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                   const SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () {
-                      if (context.read<AuthCubit>().state is AuthLoggedOut) {
+                      if (authCubit.state is AuthLoggedOut) {
                         Navigator.of(context).pushNamed('/logIn');
                         return;
                       }
@@ -291,22 +292,29 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                         price = "$priceUnit$paymentRate / $paymentRateType";
                       }
 
-                      context.read<RemoteServicesBloc>().add(
-                        CreateService(
-                          service: ServiceModel.fromJson({
-                            'name': name,
-                            'description': description,
-                            'location': location,
-                            'price': price,
-                            'imagesUrls': (imagesUrls[0] == "")
-                                ? null
-                                : imagesUrls,
-                            'userId': context.read<AuthCubit>().state.user!.uid,
-                            'datePosted': DateTime.now(),
-                          }),
-                        ),
-                      );
-                      Navigator.pushReplacementNamed(context, '/');
+                      context
+                          .read<ServiceCubit>()
+                          .createService(
+                            ServiceModel.fromJson({
+                              'name': name,
+                              'description': description,
+                              'location': location,
+                              'price': price,
+                              'imagesUrls': (imagesUrls[0] == "")
+                                  ? null
+                                  : imagesUrls,
+                              'userId': authCubit.state.user!.uid,
+                              'datePosted': DateTime.now(),
+                            }),
+                          )
+                          .then((_) {
+                            if (context.mounted) {
+                              context.read<RemoteServicesBloc>().add(
+                                const FetchServices(),
+                              );
+                              Navigator.pushReplacementNamed(context, '/');
+                            }
+                          });
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Theme.of(

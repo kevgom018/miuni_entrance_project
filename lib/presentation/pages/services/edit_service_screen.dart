@@ -5,12 +5,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
+import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/widgets/drop_down_entry.dart';
 import 'package:miuni_entrance_project/presentation/widgets/form_input_decoration.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class EditServiceScreen extends StatelessWidget {
-  final ServiceModel service;
   late final TextEditingController _nameController;
   late final TextEditingController _locationController;
   late final TextEditingController _descriptionController;
@@ -19,7 +19,13 @@ class EditServiceScreen extends StatelessWidget {
   late final TextEditingController _paymentRateController;
   late final TextEditingController _paymentRateTypeController;
 
-  EditServiceScreen({super.key, required this.service}) {
+  EditServiceScreen({super.key});
+
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    final ServiceModel service = context.read<ServiceCubit>().state.service!;
     _nameController = TextEditingController(text: service.name);
     _locationController = TextEditingController(text: service.location);
     _descriptionController = TextEditingController(text: service.description);
@@ -39,11 +45,7 @@ class EditServiceScreen extends StatelessWidget {
       _paymentRateController = TextEditingController(text: "0");
       _paymentRateTypeController = TextEditingController(text: "Custom Prices");
     }
-  }
-  final _formKey = GlobalKey<FormState>();
 
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text("Edit Service", style: TextStyle(fontSize: 30)),
@@ -83,17 +85,19 @@ class EditServiceScreen extends StatelessWidget {
                     }),
                   ),
                 );
-                context.read<RemoteServicesBloc>().add(
-                  UpdateService(service: newService),
-                );
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Service updated successfully')),
-                );
-                Navigator.pushReplacementNamed(
-                  context,
-                  '/serviceDetails',
-                  arguments: {'fade': true, 'service': newService},
-                );
+                context.read<ServiceCubit>().updateService(newService).then((
+                  _,
+                ) {
+                  if (context.mounted) {
+                    context.read<RemoteServicesBloc>().add(
+                      const FetchServices(),
+                    );
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Service updated successfully')),
+                    );
+                    Navigator.pop(context);
+                  }
+                });
               }
             },
           ),
@@ -352,7 +356,7 @@ class EditServiceScreen extends StatelessWidget {
                           ),
                           actions: [
                             TextButton(
-                              onPressed: () => Navigator.of(context).pop(),
+                              onPressed: () => Navigator.pop(context),
                               child: Text(
                                 "Cancel",
                                 style: TextStyle(
@@ -364,18 +368,30 @@ class EditServiceScreen extends StatelessWidget {
                             ),
                             TextButton(
                               onPressed: () {
-                                context.read<RemoteServicesBloc>().add(
-                                  DeleteService(service: service),
-                                );
-                                Navigator.of(context).pop();
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      'Service deleted successfully',
-                                    ),
-                                  ),
-                                );
-                                Navigator.pushReplacementNamed(context, '/');
+                                context
+                                    .read<ServiceCubit>()
+                                    .deleteService(service)
+                                    .then((_) {
+                                      if (context.mounted) {
+                                        context.read<RemoteServicesBloc>().add(
+                                          const FetchServices(),
+                                        );
+                                        // Pop the dialog
+                                        Navigator.pop(context);
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              'Service deleted successfully',
+                                            ),
+                                          ),
+                                        );
+                                        // Pop the edit screen and the detail screen
+                                        Navigator.pop(context);
+                                        Navigator.pop(context);
+                                      }
+                                    });
                               },
                               child: Text(
                                 "Delete",

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_event.dart';
+import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 
 class ListingCard extends StatelessWidget {
   final ServiceModel service;
@@ -13,11 +14,8 @@ class ListingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.pushNamed(
-          context,
-          '/serviceDetails',
-          arguments: {'service': service},
-        );
+        context.read<ServiceCubit>().viewService(service);
+        Navigator.pushNamed(context, '/serviceDetails');
       },
       child: Container(
         height: 200,

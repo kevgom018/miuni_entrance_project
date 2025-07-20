@@ -17,6 +17,7 @@ import 'package:miuni_entrance_project/domain/usecases/remote/rate_service.dart'
 import 'package:miuni_entrance_project/domain/usecases/remote/update_service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
+import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:path_provider/path_provider.dart';
@@ -48,22 +49,24 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<AppDatabase>(AppDatabase(servicesBox));
   sl.registerSingleton<ServiceRepository>(ServiceRepositoryImpl(sl(), sl()));
 
+  sl.registerSingleton<FetchServicesUseCase>(FetchServicesUseCase(sl()));
+  sl.registerFactory<RemoteServicesBloc>(() => RemoteServicesBloc(sl()));
+
   sl.registerSingleton<CreateServiceUseCase>(CreateServiceUseCase(sl()));
   sl.registerSingleton<FetchServiceUseCase>(FetchServiceUseCase(sl()));
-  sl.registerSingleton<FetchServicesUseCase>(FetchServicesUseCase(sl()));
   sl.registerSingleton<DeleteServiceUseCase>(DeleteServiceUseCase(sl()));
   sl.registerSingleton<UpdateServiceUseCase>(UpdateServiceUseCase(sl()));
   sl.registerSingleton<RateServiceUseCase>(RateServiceUseCase(sl()));
-  sl.registerFactory<RemoteServicesBloc>(
-    () => RemoteServicesBloc(sl(), sl(), sl(), sl(), sl()),
+  sl.registerSingleton<ServiceCubit>(
+    ServiceCubit(sl(), sl(), sl(), sl(), sl()),
   );
+
   sl.registerSingleton<SaveServiceUseCase>(SaveServiceUseCase(sl()));
   sl.registerSingleton<RemoveServiceUseCase>(RemoveServiceUseCase(sl()));
   sl.registerSingleton<RemoveAllServicesUseCase>(
     RemoveAllServicesUseCase(sl()),
   );
   sl.registerSingleton<GetSavedServicesUseCase>(GetSavedServicesUseCase(sl()));
-
   sl.registerFactory<LocalServicesBloc>(
     () => LocalServicesBloc(sl(), sl(), sl(), sl()),
   );

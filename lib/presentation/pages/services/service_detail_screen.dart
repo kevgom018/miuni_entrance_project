@@ -8,14 +8,22 @@ import 'package:miuni_entrance_project/presentation/blocs/services/local/local_s
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ServiceDetailScreen extends StatelessWidget {
-  final ServiceModel service;
-  const ServiceDetailScreen({super.key, required this.service});
+  const ServiceDetailScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final serviceCubit = context.watch<ServiceCubit>();
+    // This safeguard is for the awkward state the app is in when a service is deleted from the editing page
+    if (serviceCubit.state.service == null) {
+      return Container();
+    }
+    final ServiceModel service = serviceCubit.state.service!;
+    final user = context.read<AuthCubit>().state.user;
+
     final savedServices = context
         .select<LocalServicesBloc, List<ServiceEntity>>((bloc) {
           final state = bloc.state;
@@ -31,17 +39,12 @@ class ServiceDetailScreen extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.secondary,
         actions: [
           Visibility(
-            visible:
-                context.watch<AuthCubit>().state.user?.uid != service.userId,
+            visible: user?.uid != service.userId,
             replacement: IconButton(
               padding: EdgeInsets.only(right: 28),
               icon: const Icon(Icons.edit),
               onPressed: () {
-                Navigator.pushReplacementNamed(
-                  context,
-                  '/editService',
-                  arguments: service,
-                );
+                Navigator.pushNamed(context, '/editService');
               },
             ),
             child: IconButton(
@@ -278,21 +281,16 @@ class ServiceDetailScreen extends StatelessWidget {
   }
 }
 
-class Rater extends StatefulWidget {
+class Rater extends StatelessWidget {
   final ServiceModel service;
   const Rater({super.key, required this.service});
 
-  @override
-  State<Rater> createState() => _RaterState();
-}
-
-class _RaterState extends State<Rater> {
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         Text(
-          "Rate Service: (${widget.service.numVotes})",
+          "Rate Service: (${service.numVotes})",
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -310,19 +308,24 @@ class _RaterState extends State<Rater> {
                 iconSize: 50,
                 padding: EdgeInsets.all(0),
                 onPressed: () {
-                  if (widget.service.userId !=
+                  if (service.userId !=
                       context.read<AuthCubit>().state.user?.uid) {
-                    setState(() {
-                      context.read<RemoteServicesBloc>().add(
-                        RateService(service: widget.service, rating: index + 1),
-                      );
-                    });
+                    context
+                        .read<ServiceCubit>()
+                        .rateService(service, index + 1)
+                        .then((value) {
+                          if (context.mounted) {
+                            context.read<RemoteServicesBloc>().add(
+                              const FetchServices(),
+                            );
+                          }
+                        });
                   }
                 },
                 icon: Icon(
-                  (index < widget.service.stars.truncate())
+                  (index < service.stars.truncate())
                       ? Icons.star
-                      : (index < widget.service.stars)
+                      : (index < service.stars)
                       ? Icons.star_half
                       : Icons.star_border,
                   color: Theme.of(context).colorScheme.secondary,

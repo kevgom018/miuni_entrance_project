@@ -8,6 +8,7 @@ import 'package:miuni_entrance_project/presentation/blocs/services/local/local_s
 import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_event.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
+import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 
@@ -34,6 +35,7 @@ class MyApp extends StatelessWidget {
           create: (context) =>
               sl<LocalServicesBloc>()..add(const GetSavedServices()),
         ),
+        BlocProvider(create: (context) => sl<ServiceCubit>()),
       ],
       child: Builder(
         builder: (context) {

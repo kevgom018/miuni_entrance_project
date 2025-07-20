@@ -12,22 +12,10 @@ class RateServiceUseCase
   @override
   Future<DataState<ServiceEntity>> call({RateServiceParams? params}) async {
     if (params == null) {
-      return DataFailed(exception: Exception('Invalid params'));
+      return DataFailed(exception: Exception('Invalid params for rating.'));
     }
-    params.service.rate(
-      params.stars,
-    ); // TODO: remove when service cubit is added
-    final serviceData = await _serviceRepository.fetchService(
-      params.service.id,
-    );
-    if (serviceData is DataFailed) {
-      return DataFailed(exception: serviceData.exception);
-    } else if (serviceData is DataSuccess) {
-      final service = serviceData.data!;
-      service.rate(params.stars);
-      return _serviceRepository.updateService(service);
-    }
-    return DataFailed(exception: Exception('Rating service failed.'));
+    params.service.rate(params.stars);
+    return _serviceRepository.updateService(params.service);
   }
 }
 
