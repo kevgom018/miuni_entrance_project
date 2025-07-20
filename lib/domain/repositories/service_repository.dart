@@ -4,7 +4,10 @@ import 'package:miuni_entrance_project/domain/entities/service.dart';
 abstract class ServiceRepository {
   Future<DataState<ServiceEntity>> fetchService(String id);
 
-  Future<DataState<List<ServiceEntity>>> fetchServicesByCategory(String field, dynamic value);
+  Future<DataState<List<ServiceEntity>>> fetchServicesByCategory(
+    String field,
+    dynamic value,
+  );
 
   Future<DataState<List<ServiceEntity>>> fetchServices();
 

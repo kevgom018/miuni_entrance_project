@@ -34,7 +34,10 @@ class ServicesFirebaseService {
     return DataFailed(exception: Exception('Fetching service failed.'));
   }
 
-  Future<DataState<List<ServiceModel>>> fetchServicesByCategory(String field, dynamic value) async {
+  Future<DataState<List<ServiceModel>>> fetchServicesByCategory(
+    String field,
+    dynamic value,
+  ) async {
     final servicesData = await _firebase.fetchByQuery('services', field, value);
 
     if (servicesData is DataFailed) {
