@@ -20,6 +20,9 @@ This app is designed to help users discover and connect with local service provi
 - Favorites Management
 - Settings Page for User Preferences
 - Local Persistence
+- Firebase App Check (Note: Not enabled in this demo, but recommended for production to protect backend resources)
 
 ## 🤝 Purpose
 This project is developed as part of an evaluation for FT Innovations LLC in Mayagüez, Puerto Rico, showcasing best practices in mobile development using Flutter, state management, and clean architecture principles.
+
+While Firebase App Check is not enabled in this demo version, its use is acknowledged as a best practice for securing backend resources in production apps.

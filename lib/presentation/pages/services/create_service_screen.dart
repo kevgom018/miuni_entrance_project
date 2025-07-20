@@ -1,3 +1,4 @@
+import 'package:firebase_ai/firebase_ai.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
@@ -92,8 +93,37 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                     decoration: FormInputDecoration(
                       context: context,
                       labelText: 'Description',
-                      hintText: 'Describe the service',
+                      hintText: 'Describe the service or ->',
                       prefixIcon: Icon(Icons.description_outlined),
+                      suffixIcon: IconButton(
+                        onPressed: () async {
+                          if (_nameController.text.isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Please enter a service name first',
+                                ),
+                              ),
+                            );
+                            return;
+                          }
+                          final model = FirebaseAI.googleAI().generativeModel(
+                            model: 'gemini-2.5-flash',
+                          );
+
+                          final prompt = [
+                            Content.text(
+                              "Write a concise and engaging description for a user-created service titled ‘${_nameController.text}’. Highlight what the service offers, the key benefits to customers, and make it sound appealing and trustworthy. Keep it under 3 sentences and easy to understand.",
+                            ),
+                          ];
+
+                          final response = await model.generateContent(
+                            prompt,
+                          ); // TODO: use stream
+                          _descriptionController.text = response.text!;
+                        },
+                        icon: Icon(Icons.auto_awesome),
+                      ), // TODO: replace with Gemini logo
                     ),
                   ),
                   const SizedBox(height: 16),
