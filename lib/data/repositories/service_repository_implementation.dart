@@ -17,6 +17,11 @@ class ServiceRepositoryImpl implements ServiceRepository {
   }
 
   @override
+  Future<DataState<List<ServiceModel>>> fetchServicesByCategory(String field, dynamic value) {
+    return servicesFirebaseService.fetchServicesByCategory(field, value);
+  }
+
+  @override
   Future<DataState<List<ServiceModel>>> fetchServices() {
     return servicesFirebaseService.fetchServices();
   }

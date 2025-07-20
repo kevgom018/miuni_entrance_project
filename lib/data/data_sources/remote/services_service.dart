@@ -34,6 +34,37 @@ class ServicesFirebaseService {
     return DataFailed(exception: Exception('Fetching service failed.'));
   }
 
+  Future<DataState<List<ServiceModel>>> fetchServicesByCategory(String field, dynamic value) async {
+    final servicesData = await _firebase.fetchByQuery('services', field, value);
+
+    if (servicesData is DataFailed) {
+      return DataFailed(exception: servicesData.exception);
+    } else if (servicesData is DataSuccess) {
+      List<ServiceModel> servicesList = [];
+      for (var doc in servicesData.data!.docs) {
+        final userData = await _firebase.get('users', doc.data()['userId']);
+        if (userData is DataFailed) {
+          return DataFailed(exception: userData.exception);
+        } else if (userData is DataSuccess) {
+          Map<String, dynamic> user = userData.data!.data()!;
+          servicesList.add(
+            ServiceModel.fromJson(
+              doc.data()..addAll({
+                'id': doc.id,
+                'userId': doc.data()['userId'],
+                'photoUrl': user['photoUrl'],
+                'workerName': user['name'],
+                'phone': user['phone'],
+              }),
+            ),
+          );
+        }
+      }
+      return DataSuccess(data: servicesList);
+    }
+    return DataFailed(exception: Exception('Fetching services failed.'));
+  }
+
   Future<DataState<List<ServiceModel>>> fetchServices() async {
     final servicesData = await _firebase.fetchAll('services');
 

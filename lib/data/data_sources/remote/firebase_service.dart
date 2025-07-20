@@ -36,6 +36,20 @@ class FirebaseService {
     }
   }
 
+  Future<DataState<QuerySnapshot<Map<String, dynamic>>>> fetchByQuery(
+      String collection,
+      String field,
+      dynamic value,
+      ) async {
+    try {
+      final docs = await _firestore.collection(collection).where(field, isEqualTo: value).get();
+      return DataSuccess(data: docs);
+    } on Exception catch (e) {
+      return DataFailed(exception: e);
+    }
+  }
+
+
   Future<DataState<void>> update(String collection, dynamic data) async {
     try {
       await _firestore
