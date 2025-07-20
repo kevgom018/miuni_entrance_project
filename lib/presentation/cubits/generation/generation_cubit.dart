@@ -45,7 +45,6 @@ class GenerationCubit extends Cubit<GenerationState> {
     generate(prompt);
   }
 
-
   /// Updates a previously generated service description to make it clearer,
   /// more engaging, or better aligned with marketing goals.
   ///

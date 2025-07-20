@@ -6,6 +6,7 @@ import 'package:miuni_entrance_project/injection_container.dart';
 
 class ProfileScreen extends StatelessWidget {
   final User user = sl<AuthCubit>().state.user!;
+  // TODO: update this so that it receives the user to be viewed as a param but still uses the current user for editing capabilities
   ProfileScreen({super.key});
 
   @override
@@ -136,6 +137,7 @@ class ProfileScreen extends StatelessWidget {
                   textStyle: const TextStyle(fontSize: 16),
                 ),
               ),
+              // TODO: add the services created by this user
             ],
           ),
         ),

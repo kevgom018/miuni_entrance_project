@@ -281,10 +281,12 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                         return;
                       }
 
-                      if (generationCubit.state is! GenerationIdle){
+                      if (generationCubit.state is! GenerationIdle) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Please wait for the generation to finish.'),
+                            content: Text(
+                              'Please wait for the generation to finish.',
+                            ),
                           ),
                         );
                         return;
@@ -358,10 +360,12 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                   const SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () {
-                      if (generationCubit.state is! GenerationIdle){
+                      if (generationCubit.state is! GenerationIdle) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Please wait for the generation to finish.'),
+                            content: Text(
+                              'Please wait for the generation to finish.',
+                            ),
                           ),
                         );
                         return;

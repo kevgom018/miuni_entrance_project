@@ -60,7 +60,7 @@ class EditServiceScreen extends StatelessWidget {
             padding: EdgeInsets.only(right: 28),
             icon: const Icon(Icons.check_circle),
             onPressed: () async {
-              if (context.read<GenerationCubit>().state is! GenerationIdle){
+              if (context.read<GenerationCubit>().state is! GenerationIdle) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Please wait for the generation to finish.'),
@@ -69,27 +69,27 @@ class EditServiceScreen extends StatelessWidget {
                 return;
               }
               if (_formKey.currentState!.validate() && context.mounted) {
-              final name = _nameController.text;
-              final location = _locationController.text;
-              final date = DateTime.now();
-              final description = _descriptionController.text;
-              final priceUnit = _priceUnitController.text;
-              final paymentRate = _paymentRateController.text;
-              final paymentRateType = _paymentRateTypeController.text;
-              final price = (paymentRateType == "Custom Prices")
-                  ? "Custom Prices"
-                  : "$priceUnit$paymentRate $paymentRateType";
-              final imagesUrls = _imagesUrlsController.text
-                  .replaceAll(RegExp(r'[\s"]'), "")
-                  .split(",");
-              final updatedData = {
-                'name': name,
-                'location': location,
-                'datePosted': date,
-                'price': price,
-                'description': description,
-                'imagesUrls': (imagesUrls[0] == "") ? null : imagesUrls,
-              };
+                final name = _nameController.text;
+                final location = _locationController.text;
+                final date = DateTime.now();
+                final description = _descriptionController.text;
+                final priceUnit = _priceUnitController.text;
+                final paymentRate = _paymentRateController.text;
+                final paymentRateType = _paymentRateTypeController.text;
+                final price = (paymentRateType == "Custom Prices")
+                    ? "Custom Prices"
+                    : "$priceUnit$paymentRate $paymentRateType";
+                final imagesUrls = _imagesUrlsController.text
+                    .replaceAll(RegExp(r'[\s"]'), "")
+                    .split(",");
+                final updatedData = {
+                  'name': name,
+                  'location': location,
+                  'datePosted': date,
+                  'price': price,
+                  'description': description,
+                  'imagesUrls': (imagesUrls[0] == "") ? null : imagesUrls,
+                };
                 final newService = ServiceModel.fromJson(
                   service.toJson()..addAll(
                     updatedData..addAll({
@@ -98,9 +98,7 @@ class EditServiceScreen extends StatelessWidget {
                     }),
                   ),
                 );
-                serviceCubit.updateService(newService).then((
-                  _,
-                ) {
+                serviceCubit.updateService(newService).then((_) {
                   if (context.mounted) {
                     context.read<RemoteServicesBloc>().add(
                       const FetchServices(),
@@ -368,37 +366,36 @@ class EditServiceScreen extends StatelessWidget {
                             ),
                             TextButton(
                               onPressed: () {
-                                if (context.read<GenerationCubit>().state is! GenerationIdle){
+                                if (context.read<GenerationCubit>().state
+                                    is! GenerationIdle) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
-                                      content: Text('Please wait for the generation to finish.'),
+                                      content: Text(
+                                        'Please wait for the generation to finish.',
+                                      ),
                                     ),
                                   );
                                   return;
                                 }
-                                serviceCubit
-                                    .deleteService(service)
-                                    .then((_) {
-                                      if (context.mounted) {
-                                        context.read<RemoteServicesBloc>().add(
-                                          const FetchServices(),
-                                        );
-                                        // Pop the dialog
-                                        Navigator.pop(context);
-                                        ScaffoldMessenger.of(
-                                          context,
-                                        ).showSnackBar(
-                                          SnackBar(
-                                            content: Text(
-                                              'Service deleted successfully',
-                                            ),
-                                          ),
-                                        );
-                                        // Pop the edit screen and the detail screen
-                                        Navigator.pop(context);
-                                        Navigator.pop(context);
-                                      }
-                                    });
+                                serviceCubit.deleteService(service).then((_) {
+                                  if (context.mounted) {
+                                    context.read<RemoteServicesBloc>().add(
+                                      const FetchServices(),
+                                    );
+                                    // Pop the dialog
+                                    Navigator.pop(context);
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          'Service deleted successfully',
+                                        ),
+                                      ),
+                                    );
+                                    // Pop the edit screen and the detail screen
+                                    Navigator.pop(context);
+                                    Navigator.pop(context);
+                                  }
+                                });
                               },
                               child: Text(
                                 "Delete",
@@ -583,7 +580,6 @@ class _PriceEditorState extends State<PriceEditor> {
     );
   }
 }
-
 
 class DescriptionEditor extends StatefulWidget {
   const DescriptionEditor({
