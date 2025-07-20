@@ -12,8 +12,8 @@ class ServiceRepositoryImpl implements ServiceRepository {
   ServiceRepositoryImpl(this.servicesFirebaseService, this.appDatabase);
 
   @override
-  Future<DataState<ServiceModel>> fetchService(String id) {
-    return servicesFirebaseService.fetchService(id);
+  Future<DataState<ServiceModel>> fetchService(ServiceEntity service) {
+    return servicesFirebaseService.fetchService(service.id);
   }
 
   @override
