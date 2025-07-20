@@ -30,6 +30,7 @@ class DescriptionGeneratorButton extends StatelessWidget {
       ),
       child: IconButton(
         onPressed: () async {
+          // TODO: add support for updating (not just generating) the description from the `Create Service` screen
           if (nameController != null && nameController!.text.isEmpty) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
