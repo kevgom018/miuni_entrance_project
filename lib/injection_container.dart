@@ -9,6 +9,7 @@ import 'package:miuni_entrance_project/domain/usecases/local/remove_all_services
 import 'package:miuni_entrance_project/domain/usecases/local/get_saved_services.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/create_service.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/delete_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/fetch_service.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/fetch_services.dart';
 import 'package:miuni_entrance_project/domain/usecases/local/remove_service.dart';
 import 'package:miuni_entrance_project/domain/usecases/local/save_service.dart';
@@ -48,6 +49,7 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<ServiceRepository>(ServiceRepositoryImpl(sl(), sl()));
 
   sl.registerSingleton<CreateServiceUseCase>(CreateServiceUseCase(sl()));
+  sl.registerSingleton<FetchServiceUseCase>(FetchServiceUseCase(sl()));
   sl.registerSingleton<FetchServicesUseCase>(FetchServicesUseCase(sl()));
   sl.registerSingleton<DeleteServiceUseCase>(DeleteServiceUseCase(sl()));
   sl.registerSingleton<UpdateServiceUseCase>(UpdateServiceUseCase(sl()));
