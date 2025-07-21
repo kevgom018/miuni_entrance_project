@@ -13,8 +13,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton:
-      FloatingActionButton(
+      floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.pushNamed(context, '/editProfile');
         },
@@ -110,18 +109,16 @@ class ProfileScreen extends StatelessWidget {
                 visible: !user.emailVerified,
                 child: TextButton(
                   style: ButtonStyle(
-                    backgroundColor: WidgetStatePropertyAll(Theme.of(context).dividerColor.withAlpha(100)),
+                    backgroundColor: WidgetStatePropertyAll(
+                      Theme.of(context).dividerColor.withAlpha(100),
+                    ),
                   ),
                   onPressed: () async {
                     if (context.mounted) {
-                      await context
-                          .read<AuthCubit>()
-                          .sendVerificationEmail();
+                      await context.read<AuthCubit>().sendVerificationEmail();
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text("Verification email sent!"),
-                          ),
+                          SnackBar(content: Text("Verification email sent!")),
                         );
                       }
                     }
@@ -132,7 +129,7 @@ class ProfileScreen extends StatelessWidget {
                       color: Theme.of(context).textTheme.bodyLarge!.color,
                     ),
                   ),
-                )
+                ),
               ),
 
               const SizedBox(height: 10),
