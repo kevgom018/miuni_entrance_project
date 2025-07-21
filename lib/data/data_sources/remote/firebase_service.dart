@@ -27,6 +27,7 @@ class FirebaseService {
         displayName: user.name,
         photoURL: user.photoUrl,
       );
+      // We use set to create a user document with their specific uid
       await set('users', {
         'id': _auth.currentUser!.uid,
         'name': user.name,
@@ -80,15 +81,15 @@ class FirebaseService {
         name: _auth.currentUser!.displayName!,
         email: _auth.currentUser!.email!,
         phone: doc.data!
-            .data()?['phone'], // we get the phone like this because we cant save it to the account right now
+            .data()?['phone'], // We get the phone like this because we cant save it to the account right now
         verified: _auth.currentUser!.emailVerified,
         photoUrl: _auth.currentUser?.photoURL,
       );
-      // check if verified status has changed and update it if it has
+      // Check if verified status has changed and update firestore it if it has
       if (doc.data!.data()?['verified'] != user.verified) {
         await update('users', {
           'id': user.id,
-          'verified': user.verified, // TODO: find way to update verified ASAP
+          'verified': user.verified,
         });
       }
       return DataSuccess(data: user);
@@ -111,7 +112,7 @@ class FirebaseService {
         'name': user.name,
         'email': user.email,
         'phone': user.phone,
-        'verified': user.verified,
+        'verified': _auth.currentUser!.emailVerified,
         'photoUrl': user.photoUrl,
       });
       return DataSuccess(data: null);
@@ -181,6 +182,7 @@ class FirebaseService {
     }
   }
 
+  // This method is useful because it allows us to create a document with a specific ID like for the users table
   Future<DataState<void>> set(String collection, dynamic data) async {
     try {
       await _firestore

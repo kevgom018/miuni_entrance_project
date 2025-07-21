@@ -56,6 +56,13 @@ class AuthCubit extends HydratedCubit<AuthState> {
     }
   }
 
+  void fetchLastUser() async {
+    final result = await _fetchCurrentUserUseCase();
+    if (result is DataSuccess) {
+      emit(AuthLoggedIn(user: UserModel.fromEntity(result.data!)));
+    }
+  }
+
   Future<void> register({
     required String name,
     required String email,
@@ -65,7 +72,7 @@ class AuthCubit extends HydratedCubit<AuthState> {
   }) async {
     if (state is AuthLoggedIn) return;
     final user = UserModel(
-      id: '', // This is set automatically by the server
+      id: '', // This is set automatically by the service
       name: name,
       email: email,
       verified: false,
@@ -123,26 +130,14 @@ class AuthCubit extends HydratedCubit<AuthState> {
 
   @override
   AuthState? fromJson(Map<String, dynamic> json) {
-    if (json.containsKey('id')) {
-      return AuthLoggedIn(user: UserModel.fromJson(json));
-    } else {
-      return AuthLoggedOut(reason: 'initial');
+    if (json['logged_in']) {
+      Future.microtask(() => fetchLastUser());
     }
+    return AuthLoggedOut(reason: 'initial');
   }
 
   @override
   Map<String, dynamic>? toJson(AuthState state) {
-    if (state is AuthLoggedIn) {
-      return {
-        'id': state.user?.id,
-        'name': state.user?.name,
-        'email': state.user?.email,
-        'phone': state.user?.phone,
-        'verified': state.user?.verified,
-        'photoUrl': state.user?.photoUrl,
-      };
-    } else {
-      return null;
-    }
+    return {'logged_in': state is AuthLoggedIn};
   }
 }
