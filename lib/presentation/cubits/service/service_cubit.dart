@@ -1,11 +1,11 @@
 import 'package:bloc/bloc.dart';
 import 'package:miuni_entrance_project/core/resources/data_state.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
-import 'package:miuni_entrance_project/domain/usecases/remote/create_service.dart';
-import 'package:miuni_entrance_project/domain/usecases/remote/delete_service.dart';
-import 'package:miuni_entrance_project/domain/usecases/remote/fetch_service.dart';
-import 'package:miuni_entrance_project/domain/usecases/remote/rate_service.dart';
-import 'package:miuni_entrance_project/domain/usecases/remote/update_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/services/create_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/services/delete_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/services/fetch_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/services/rate_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/services/update_service.dart';
 import 'package:miuni_entrance_project/presentation/cubits/service/service_state.dart';
 
 class ServiceCubit extends Cubit<ServiceState> {
