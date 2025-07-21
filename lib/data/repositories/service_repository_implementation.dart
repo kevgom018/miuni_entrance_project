@@ -6,7 +6,7 @@ import 'package:miuni_entrance_project/domain/entities/service.dart';
 import 'package:miuni_entrance_project/domain/repositories/service_repository.dart';
 
 class ServiceRepositoryImpl implements ServiceRepository {
-  final ServicesFirebaseService servicesFirebaseService;
+  final ServicesService servicesFirebaseService;
   late final AppDatabase appDatabase;
 
   ServiceRepositoryImpl(this.servicesFirebaseService, this.appDatabase);

@@ -2,9 +2,9 @@ import 'package:miuni_entrance_project/core/resources/data_state.dart';
 import 'package:miuni_entrance_project/data/data_sources/remote/firebase_service.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
 
-class ServicesFirebaseService {
+class ServicesService {
   late final FirebaseService _firebase;
-  ServicesFirebaseService(this._firebase);
+  ServicesService(this._firebase);
 
   Future<DataState<ServiceModel>> fetchService(String id) async {
     final serviceData = await _firebase.get('services', id);

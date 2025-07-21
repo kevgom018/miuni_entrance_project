@@ -48,7 +48,7 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<ThemeCubit>(ThemeCubit());
   sl.registerSingleton<AuthCubit>(AuthCubit());
 
-  sl.registerSingleton<ServicesFirebaseService>(ServicesFirebaseService(sl()));
+  sl.registerSingleton<ServicesService>(ServicesService(sl()));
   sl.registerSingleton<AppDatabase>(AppDatabase(servicesBox));
   sl.registerSingleton<ServiceRepository>(ServiceRepositoryImpl(sl(), sl()));
 
