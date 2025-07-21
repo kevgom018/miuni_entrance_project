@@ -186,7 +186,7 @@ class FirebaseService {
       await _firestore
           .collection(collection)
           .doc(data['id'])
-          .set(data..remove('id'));
+          .set(data..remove('id'), SetOptions(merge: true));
       return DataSuccess(data: null);
     } on Exception catch (e) {
       return DataFailed(exception: e);
