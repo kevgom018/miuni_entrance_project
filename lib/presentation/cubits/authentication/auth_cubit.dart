@@ -1,71 +1,58 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:miuni_entrance_project/core/resources/data_state.dart';
+import 'package:miuni_entrance_project/data/models/user.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/login_user.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/logout_user.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/register_user.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/send_verification_email.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/update_user.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/update_password.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/fetch_current_user.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
 
 class AuthCubit extends HydratedCubit<AuthState> {
-  AuthCubit() : super(AuthLoggedOut());
+  final LogInUseCase _logInUseCase;
+  final LogOutUseCase _logOutUseCase;
+  final RegisterUseCase _registerUseCase;
+  final UpdateUserUseCase _updateUserUseCase;
+  final UpdatePasswordUseCase _updatePasswordUseCase;
+  final FetchCurrentUserUseCase _fetchCurrentUserUseCase;
+  final SendVerificationEmailUseCase _sendVerificationEmailUseCase;
 
-  Future<void> updateUserCredentials({
-    String? name,
-    String? photoUrl,
-    String? email,
-    String? password,
-    String? phoneNumber,
-  }) async {
-    if (state is AuthLoggedOut) return;
-    var user = (state as AuthLoggedIn).user;
-    final bool newName =
-        name != null && name != user?.displayName && name.isNotEmpty;
-    final bool newPhoto =
-        photoUrl != null && photoUrl != user?.photoURL && photoUrl.isNotEmpty;
-    final bool newEmail = email != null && email != user?.email;
+  AuthCubit(
+    this._logInUseCase,
+    this._logOutUseCase,
+    this._registerUseCase,
+    this._updateUserUseCase,
+    this._updatePasswordUseCase,
+    this._fetchCurrentUserUseCase,
+    this._sendVerificationEmailUseCase,
+  ) : super(AuthLoggedOut(reason: 'initial'));
 
-    Map<String, String> newData = {};
-
-    if (newName && newPhoto) {
-      newData['name'] = name;
-      newData['photoUrl'] = photoUrl;
-      await user?.updateProfile(displayName: name, photoURL: photoUrl);
-    } else if (newName) {
-      newData['name'] = name;
-      await user?.updateDisplayName(name);
-    } else if (newPhoto) {
-      newData['photoUrl'] = photoUrl;
-      await user?.updatePhotoURL(photoUrl);
+  Future<void> login({required String email, required String password}) async {
+    if (state is AuthLoggedIn) return;
+    final result = await _logInUseCase(params: LogInParams(email, password));
+    if (result is DataSuccess) {
+      emit(AuthLoggedIn(user: UserModel.fromEntity(result.data!)));
+    } else if (result is DataFailed) {
+      // TODO: maybe add a new state for errors
+      emit(AuthLoggedOut(reason: result.exception.toString()));
     }
-
-    if (newEmail) {
-      newData['email'] = email;
-      await user?.verifyBeforeUpdateEmail(email);
-    }
-
-    updatePassword(
-      user,
-      password,
-    ); // TODO: remove this line once UI is ready for password change flow on its own screen
-
-    // TODO: add this once the user has a phone linked to their account
-    // if(phoneNumber != null && phoneNumber != user.phoneNumber) {
-    //   newData['phone'] = phoneNumber;
-    //   await user.updatePhoneNumber(phoneNumber);
-    // }
-
-    if (newName || newEmail || newPhoto) {
-      await FirebaseFirestore.instance
-          .collection('users')
-          .doc(user?.uid)
-          .set(newData, SetOptions(merge: true));
-    }
-    user = FirebaseAuth.instance.currentUser;
-
-    emit(AuthLoggedIn(user: user));
   }
 
-  Future<void> updatePassword(User? user, String? password) async {
+  Future<void> logout() async {
     if (state is AuthLoggedOut) return;
-    if (password != null && password.isNotEmpty) {
-      await user?.updatePassword(password);
+    final result = await _logOutUseCase();
+    if (result is DataSuccess) {
+      emit(AuthLoggedOut(reason: 'user logged out'));
+    }
+  }
+
+  Future<void> fetchCurrentUser() async {
+    if (state is AuthLoggedOut) return;
+    final result = await _fetchCurrentUserUseCase();
+    if (result is DataSuccess) {
+      emit(AuthLoggedIn(user: UserModel.fromEntity(result.data!)));
     }
   }
 
@@ -74,51 +61,72 @@ class AuthCubit extends HydratedCubit<AuthState> {
     required String email,
     required String phone,
     required String password,
-    required String photoUrl,
+    String? photoUrl,
   }) async {
     if (state is AuthLoggedIn) return;
-    await FirebaseAuth.instance.createUserWithEmailAndPassword(
+    final user = UserModel(
+      id: '', // This is set automatically by the server
+      name: name,
       email: email,
-      password: password,
+      verified: false,
+      phone: phone,
+      photoUrl: photoUrl,
     );
-    User user = FirebaseAuth.instance.currentUser!;
-    await user.sendEmailVerification();
-    await user.updateProfile(displayName: name, photoURL: photoUrl);
-    await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-      'name': name,
-      'email': email,
-      'phone': phone,
-      'photoUrl': (photoUrl.isNotEmpty) ? photoUrl : null,
-    }, SetOptions(merge: true));
-    emit(AuthLoggedIn(user: user));
+    final result = await _registerUseCase(
+      params: RegisterParams(user, password),
+    );
+    if (result is DataSuccess) {
+      emit(AuthLoggedIn(user: UserModel.fromEntity(result.data!)));
+    } else if (result is DataFailed) {
+      emit(AuthLoggedOut(reason: result.exception.toString()));
+    }
   }
 
-  Future<void> login({required String email, required String password}) async {
-    if (state is AuthLoggedIn) return;
-    await FirebaseAuth.instance.signInWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
-    emit(AuthLoggedIn(user: FirebaseAuth.instance.currentUser!));
-  }
-
-  Future<void> logout() async {
+  Future<void> updatePassword(String? password) async {
     if (state is AuthLoggedOut) return;
-    await FirebaseAuth.instance.signOut();
-    emit(AuthLoggedOut());
+    if (password != null && password.isNotEmpty) {
+      await _updatePasswordUseCase(params: password);
+    }
+  }
+
+  Future<void> updateUserCredentials({
+    String? name,
+    String? email,
+    String? password,
+    String? phoneNumber,
+    String? photoUrl,
+  }) async {
+    if (state is AuthLoggedOut) return;
+
+    final UserModel newUser = UserModel(
+      id: state.user!.id,
+      name: name ?? state.user!.name,
+      email: email ?? state.user!.email,
+      verified: state.user!.verified,
+      phone: phoneNumber ?? state.user!.phone,
+      photoUrl: photoUrl,
+    );
+
+    final result = await _updateUserUseCase(params: newUser);
+    if (result is DataSuccess) {
+      if (password != null && password.isNotEmpty) {
+        await updatePassword(password);
+      }
+      emit(AuthLoggedIn(user: UserModel.fromEntity(result.data!)));
+    }
   }
 
   Future<void> sendVerificationEmail() async {
     if (state is AuthLoggedOut) return;
-    state.user?.sendEmailVerification();
+    await _sendVerificationEmailUseCase();
   }
 
   @override
   AuthState? fromJson(Map<String, dynamic> json) {
-    if (json.containsKey('uid')) {
-      return AuthLoggedIn(user: FirebaseAuth.instance.currentUser!);
+    if (json.containsKey('id')) {
+      return AuthLoggedIn(user: UserModel.fromJson(json));
     } else {
-      return AuthLoggedOut();
+      return AuthLoggedOut(reason: 'initial');
     }
   }
 
@@ -126,10 +134,12 @@ class AuthCubit extends HydratedCubit<AuthState> {
   Map<String, dynamic>? toJson(AuthState state) {
     if (state is AuthLoggedIn) {
       return {
-        'uid': state.user?.uid,
+        'id': state.user?.id,
+        'name': state.user?.name,
         'email': state.user?.email,
-        'name': state.user?.displayName,
-        'photoUrl': state.user?.photoURL,
+        'phone': state.user?.phone,
+        'verified': state.user?.verified,
+        'photoUrl': state.user?.photoUrl,
       };
     } else {
       return null;

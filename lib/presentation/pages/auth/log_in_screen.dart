@@ -97,6 +97,7 @@ class _LogInFormState extends State<LogInForm> {
                       );
                     }
                   } on FirebaseAuthException catch (e) {
+                    // TODO: fix this handling to match cubit state failure handling
                     if (context.mounted) {
                       if (e.code == 'invalid-credential') {
                         ScaffoldMessenger.of(context).showSnackBar(

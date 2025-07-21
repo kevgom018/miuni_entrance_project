@@ -18,7 +18,7 @@ AppBar buildAppBar(BuildContext context, AuthCubit authCubit) {
       IconButton(
         padding: EdgeInsets.only(right: 28),
         icon: Visibility(
-          visible: authCubit.state.user?.photoURL != null,
+          visible: authCubit.state.user?.photoUrl != null,
           replacement: Icon(
             (authCubit.state is AuthLoggedIn)
                 ? Icons.account_circle_outlined
@@ -30,7 +30,7 @@ AppBar buildAppBar(BuildContext context, AuthCubit authCubit) {
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(50)),
             width: 35,
             height: 35,
-            child: Image.network("${authCubit.state.user?.photoURL}"),
+            child: Image.network("${authCubit.state.user?.photoUrl}"),
           ),
         ),
         onPressed: () {

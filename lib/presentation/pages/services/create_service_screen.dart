@@ -334,7 +334,7 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                               'imagesUrls': (imagesUrls[0] == "")
                                   ? null
                                   : imagesUrls,
-                              'userId': authCubit.state.user!.uid,
+                              'userId': authCubit.state.user!.id,
                               'datePosted': DateTime.now(),
                             }),
                           )
@@ -342,6 +342,12 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                             if (context.mounted) {
                               context.read<RemoteServicesBloc>().add(
                                 const FetchServices(),
+                              );
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Service created successfully'),
+                                  duration: Duration(seconds: 1),
+                                ),
                               );
                               Navigator.pushReplacementNamed(context, '/');
                             }

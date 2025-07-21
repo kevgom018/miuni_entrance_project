@@ -1,12 +1,12 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:miuni_entrance_project/data/models/user.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/injection_container.dart';
 // import 'package:sizer/sizer.dart';
 
 class ProfileScreen extends StatelessWidget {
-  final User user = sl<AuthCubit>().state.user!;
+  final UserModel user = sl<AuthCubit>().state.user!;
   // TODO: update this so that it receives the user to be viewed as a param but still uses the current user for editing and logout capabilities
   ProfileScreen({super.key});
 
@@ -52,14 +52,14 @@ class ProfileScreen extends StatelessWidget {
           child: Column(
             children: [
               const SizedBox(height: 10),
-              (user.photoURL != null
+              (user.photoUrl != null
                   ? Container(
                       width: 200,
                       height: 200,
                       clipBehavior: Clip.hardEdge,
                       decoration: BoxDecoration(shape: BoxShape.circle),
                       child: Image.network(
-                        "${user.photoURL}",
+                        "${user.photoUrl}",
                         fit: BoxFit.cover,
                       ),
                     )
@@ -75,11 +75,8 @@ class ProfileScreen extends StatelessWidget {
               Divider(),
               ListTile(
                 leading: Icon(Icons.person),
-                title: Text(
-                  user.displayName ?? "No display name",
-                  style: TextStyle(fontSize: 18),
-                ),
-                trailing: (user.emailVerified)
+                title: Text(user.name, style: TextStyle(fontSize: 18)),
+                trailing: (user.verified)
                     ? Icon(Icons.verified, color: Colors.blueAccent)
                     : null,
               ),
@@ -87,26 +84,20 @@ class ProfileScreen extends StatelessWidget {
               Divider(),
               ListTile(
                 leading: Icon(Icons.email_outlined),
-                title: Text(
-                  user.email ?? "No email",
-                  style: TextStyle(fontSize: 18),
-                ),
+                title: Text(user.email, style: TextStyle(fontSize: 18)),
               ),
               Divider(),
 
               ListTile(
                 leading: Icon(Icons.phone),
-                title: Text(
-                  user.phoneNumber ?? "No phone number",
-                  style: TextStyle(fontSize: 18),
-                ),
+                title: Text(user.phone, style: TextStyle(fontSize: 18)),
               ),
               Divider(),
 
               const SizedBox(height: 10),
 
               Visibility(
-                visible: !user.emailVerified,
+                visible: !user.verified,
                 child: TextButton(
                   style: ButtonStyle(
                     backgroundColor: WidgetStatePropertyAll(

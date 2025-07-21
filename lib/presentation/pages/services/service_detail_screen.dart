@@ -39,7 +39,7 @@ class ServiceDetailScreen extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.secondary,
         actions: [
           Visibility(
-            visible: user?.uid != service.userId,
+            visible: user?.id != service.userId,
             replacement: IconButton(
               padding: EdgeInsets.only(right: 28),
               icon: const Icon(Icons.edit),
@@ -315,7 +315,7 @@ class Rater extends StatelessWidget {
                 padding: EdgeInsets.all(0),
                 onPressed: () {
                   if (service.userId !=
-                      context.read<AuthCubit>().state.user?.uid) {
+                      context.read<AuthCubit>().state.user?.id) {
                     context
                         .read<ServiceCubit>()
                         .rateService(service, index + 1)

@@ -1,23 +1,24 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:miuni_entrance_project/data/models/user.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
 import 'package:miuni_entrance_project/presentation/widgets/form_input_decoration.dart';
 import 'package:miuni_entrance_project/injection_container.dart';
 
 class EditProfileScreen extends StatelessWidget {
-  final User user = sl<AuthCubit>().state.user!;
+  final UserModel user = sl<AuthCubit>().state.user!;
   late final TextEditingController _nameController;
   late final TextEditingController _photoUrlController;
   late final TextEditingController _emailController;
   late final TextEditingController _phoneController;
   late final TextEditingController _passwordController;
   EditProfileScreen({super.key}) {
-    _nameController = TextEditingController(text: user.displayName);
-    _photoUrlController = TextEditingController(text: user.photoURL);
+    _nameController = TextEditingController(text: user.name);
+    _photoUrlController = TextEditingController(text: user.photoUrl);
     _emailController = TextEditingController(text: user.email);
-    _phoneController = TextEditingController(text: user.phoneNumber);
+    _phoneController = TextEditingController(text: user.phone);
     _passwordController = TextEditingController();
   }
   final _formKey = GlobalKey<FormState>();
@@ -84,14 +85,14 @@ class EditProfileScreen extends StatelessWidget {
             child: Column(
               children: [
                 const SizedBox(height: 10),
-                (user.photoURL != null
+                (user.photoUrl != null
                     ? Container(
                         width: 200,
                         height: 200,
                         clipBehavior: Clip.hardEdge,
                         decoration: BoxDecoration(shape: BoxShape.circle),
                         child: Image.network(
-                          "${user.photoURL}",
+                          "${user.photoUrl}",
                           fit: BoxFit.cover,
                         ),
                       )

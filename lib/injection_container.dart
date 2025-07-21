@@ -3,8 +3,18 @@ import 'package:hive_flutter/adapters.dart';
 import 'package:miuni_entrance_project/data/data_sources/local/app_database.dart';
 import 'package:miuni_entrance_project/data/data_sources/remote/firebase_service.dart';
 import 'package:miuni_entrance_project/data/data_sources/remote/services_service.dart';
+import 'package:miuni_entrance_project/data/data_sources/remote/users_service.dart';
 import 'package:miuni_entrance_project/data/repositories/service_repository_implementation.dart';
+import 'package:miuni_entrance_project/data/repositories/user_repository_implementation.dart';
 import 'package:miuni_entrance_project/domain/repositories/service_repository.dart';
+import 'package:miuni_entrance_project/domain/repositories/user_repository.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/fetch_current_user.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/login_user.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/logout_user.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/register_user.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/send_verification_email.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/update_password.dart';
+import 'package:miuni_entrance_project/domain/usecases/auth/update_user.dart';
 import 'package:miuni_entrance_project/domain/usecases/local/remove_all_services.dart';
 import 'package:miuni_entrance_project/domain/usecases/local/get_saved_services.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/services/create_service.dart';
@@ -46,7 +56,21 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GenerationCubit>(GenerationCubit());
 
   sl.registerSingleton<ThemeCubit>(ThemeCubit());
-  sl.registerSingleton<AuthCubit>(AuthCubit());
+
+  sl.registerSingleton<UsersService>(UsersService(sl()));
+  sl.registerSingleton<UserRepository>(UserRepositoryImpl(sl()));
+  sl.registerSingleton<FetchCurrentUserUseCase>(FetchCurrentUserUseCase(sl()));
+  sl.registerSingleton<LogInUseCase>(LogInUseCase(sl()));
+  sl.registerSingleton<LogOutUseCase>(LogOutUseCase(sl()));
+  sl.registerSingleton<RegisterUseCase>(RegisterUseCase(sl()));
+  sl.registerSingleton<SendVerificationEmailUseCase>(
+    SendVerificationEmailUseCase(sl()),
+  );
+  sl.registerSingleton<UpdateUserUseCase>(UpdateUserUseCase(sl()));
+  sl.registerSingleton<UpdatePasswordUseCase>(UpdatePasswordUseCase(sl()));
+  sl.registerSingleton<AuthCubit>(
+    AuthCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl()),
+  );
 
   sl.registerSingleton<ServicesService>(ServicesService(sl()));
   sl.registerSingleton<AppDatabase>(AppDatabase(servicesBox));

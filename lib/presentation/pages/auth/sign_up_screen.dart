@@ -153,6 +153,7 @@ class _SignUpFormState extends State<SignUpForm> {
                         );
                       }
                     } on FirebaseAuthException catch (e) {
+                      // TODO: fix this handling to match cubit state failure handling
                       if (context.mounted) {
                         if (e.code == 'invalid-email') {
                           ScaffoldMessenger.of(context).showSnackBar(
