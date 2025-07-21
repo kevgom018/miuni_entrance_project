@@ -105,7 +105,10 @@ class SavedServicesScreen extends StatelessWidget {
                         ),
                       );
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Service unsaved successfully')),
+                        SnackBar(
+                          content: Text('Service unsaved successfully'),
+                          duration: Duration(milliseconds: 500),
+                        ),
                       );
                     },
                     child: ListingCard(

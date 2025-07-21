@@ -56,14 +56,20 @@ class ServiceDetailScreen extends StatelessWidget {
                     RemoveService(service: service),
                   );
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Service unsaved successfully')),
+                    SnackBar(
+                      content: Text('Service unsaved successfully'),
+                      duration: Duration(milliseconds: 500),
+                    ),
                   );
                 } else {
                   context.read<LocalServicesBloc>().add(
                     SaveService(service: service),
                   );
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Service saved successfully')),
+                    SnackBar(
+                      content: Text('Service saved successfully'),
+                      duration: Duration(milliseconds: 500),
+                    ),
                   );
                 }
               },

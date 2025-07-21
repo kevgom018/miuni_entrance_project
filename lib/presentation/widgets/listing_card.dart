@@ -65,6 +65,7 @@ class ListingCard extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('Service unsaved successfully'),
+                            duration: Duration(milliseconds: 500),
                           ),
                         );
                       } else {
@@ -72,7 +73,10 @@ class ListingCard extends StatelessWidget {
                           SaveService(service: service),
                         );
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Service saved successfully')),
+                          SnackBar(
+                            content: Text('Service saved successfully'),
+                            duration: Duration(milliseconds: 500),
+                          ),
                         );
                       }
                     },
