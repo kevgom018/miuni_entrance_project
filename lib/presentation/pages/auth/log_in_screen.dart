@@ -58,6 +58,7 @@ class _LogInFormState extends State<LogInForm> {
               cursorColor: Theme.of(context).dividerColor,
               controller: _emailController,
               decoration: FormInputDecoration(
+                prefixIcon: const Icon(Icons.email_outlined),
                 context: context,
                 labelText: 'Email',
                 hintText: 'Enter your email',
@@ -72,6 +73,7 @@ class _LogInFormState extends State<LogInForm> {
               cursorColor: Theme.of(context).dividerColor,
               controller: _passwordController,
               decoration: FormInputDecoration(
+                prefixIcon: const Icon(Icons.lock_outline),
                 context: context,
                 labelText: 'Password',
                 hintText: 'Enter a password',

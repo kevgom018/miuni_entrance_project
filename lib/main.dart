@@ -12,6 +12,7 @@ import 'package:miuni_entrance_project/presentation/cubits/generation/generation
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
+import 'package:sizer/sizer.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,7 +42,14 @@ class MyApp extends StatelessWidget {
       ],
       child: Builder(
         builder: (context) {
-          return MaterialApp(
+          return
+          // TODO: use this for reactive sizes.
+          // Convert all sizes using these measurements as a reference:
+          // height of test device: 874.0
+          // width of test device: 402.0
+          // Sizer(
+          // builder: (context, orientation, deviceType) =>
+          MaterialApp(
             debugShowCheckedModeBanner: false,
             title: appName,
             theme: AppTheme.lightTheme,
@@ -51,6 +59,7 @@ class MyApp extends StatelessWidget {
                 : ThemeMode.dark,
             initialRoute: '/',
             onGenerateRoute: onGenerateRoute,
+            // ),
           );
         },
       ),

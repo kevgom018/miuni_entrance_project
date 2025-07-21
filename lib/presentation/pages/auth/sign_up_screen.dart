@@ -66,6 +66,7 @@ class _SignUpFormState extends State<SignUpForm> {
                 cursorColor: Theme.of(context).dividerColor,
                 controller: _nameController,
                 decoration: FormInputDecoration(
+                  prefixIcon: Icon(Icons.person),
                   context: context,
                   labelText: 'Name',
                   hintText: 'First Last',
@@ -79,6 +80,7 @@ class _SignUpFormState extends State<SignUpForm> {
                 cursorColor: Theme.of(context).dividerColor,
                 controller: _emailController,
                 decoration: FormInputDecoration(
+                  prefixIcon: Icon(Icons.email_outlined),
                   context: context,
                   labelText: 'Email',
                   hintText: 'Enter your email',
@@ -93,6 +95,7 @@ class _SignUpFormState extends State<SignUpForm> {
                 cursorColor: Theme.of(context).dividerColor,
                 controller: _phoneController,
                 decoration: FormInputDecoration(
+                  prefixIcon: Icon(Icons.phone),
                   context: context,
                   labelText: 'Phone Number',
                   hintText: '+1 123-456-7890',
@@ -107,6 +110,7 @@ class _SignUpFormState extends State<SignUpForm> {
                 cursorColor: Theme.of(context).dividerColor,
                 controller: _passwordController,
                 decoration: FormInputDecoration(
+                  prefixIcon: Icon(Icons.lock_outline),
                   context: context,
                   labelText: 'Password',
                   hintText: 'Enter a password',
@@ -121,6 +125,7 @@ class _SignUpFormState extends State<SignUpForm> {
                 cursorColor: Theme.of(context).dividerColor,
                 controller: _photoUrlController,
                 decoration: FormInputDecoration(
+                  prefixIcon: Icon(Icons.image_outlined),
                   context: context,
                   labelText: 'Photo URL',
                   hintText: 'https://example.com/images/2',

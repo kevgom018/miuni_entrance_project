@@ -56,11 +56,7 @@ class EditProfileScreen extends StatelessWidget {
                         duration: Duration(seconds: 2),
                       ),
                     );
-                    Navigator.pushReplacementNamed(
-                      context,
-                      '/profile',
-                      arguments: true,
-                    );
+                    Navigator.pop(context);
                   }
                 } on FirebaseAuthException catch (e) {
                   if (context.mounted) {
@@ -127,7 +123,7 @@ class EditProfileScreen extends StatelessWidget {
                   ),
                 ),
                 ListTile(
-                  leading: Icon(Icons.email),
+                  leading: Icon(Icons.email_outlined),
                   title: TextFormField(
                     controller: _emailController,
                     style: TextStyle(fontSize: 18),
@@ -147,7 +143,7 @@ class EditProfileScreen extends StatelessWidget {
                   ),
                 ),
                 ListTile(
-                  leading: Icon(Icons.password),
+                  leading: Icon(Icons.lock_outline),
                   title: TextFormField(
                     controller: _passwordController,
                     obscureText: true,
@@ -159,11 +155,7 @@ class EditProfileScreen extends StatelessWidget {
                 const SizedBox(height: 20),
                 ElevatedButton.icon(
                   onPressed: () {
-                    Navigator.pushReplacementNamed(
-                      context,
-                      '/profile',
-                      arguments: true,
-                    );
+                    Navigator.pop(context);
                   },
                   label: Text("Cancel"),
                   style: ElevatedButton.styleFrom(
