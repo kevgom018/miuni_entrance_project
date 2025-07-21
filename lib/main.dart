@@ -12,7 +12,7 @@ import 'package:miuni_entrance_project/presentation/cubits/generation/generation
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
-import 'package:sizer/sizer.dart';
+// import 'package:sizer/sizer.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
