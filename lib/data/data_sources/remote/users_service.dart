@@ -25,9 +25,8 @@ class UsersService {
   Future<DataState<UserModel>> fetchUser(String email) async {
     final userData = await _firebase.fetchByQuery('users', 'email', email);
     if (userData is DataSuccess) {
-      final user = userData.data!.docs[0].data()
-        ..addAll({'id': userData.data!.docs[0].id});
-      return DataSuccess(data: UserModel.fromJson(user));
+      final user = userData.data!.docs[0].data();
+      return DataSuccess(data: UserModel.fromJson(user..addAll({'id': userData.data!.docs[0].id})));
     } else if (userData is DataFailed) {
       return DataFailed(exception: userData.exception);
     }
