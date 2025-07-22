@@ -17,6 +17,7 @@ import 'package:miuni_entrance_project/domain/usecases/auth/update_password.dart
 import 'package:miuni_entrance_project/domain/usecases/auth/update_user.dart';
 import 'package:miuni_entrance_project/domain/usecases/local/remove_all_services.dart';
 import 'package:miuni_entrance_project/domain/usecases/local/get_saved_services.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/Users/fetch_User.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/services/create_service.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/services/delete_service.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/services/fetch_service.dart';
@@ -31,6 +32,7 @@ import 'package:miuni_entrance_project/presentation/cubits/generation/generation
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:miuni_entrance_project/firebase_options.dart';
@@ -71,6 +73,9 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<AuthCubit>(
     AuthCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl()),
   );
+
+  sl.registerSingleton<FetchUserUseCase>(FetchUserUseCase(sl()));
+  sl.registerSingleton<UserViewerCubit>(UserViewerCubit(sl()));
 
   sl.registerSingleton<ServicesService>(ServicesService(sl()));
   sl.registerSingleton<AppDatabase>(AppDatabase(servicesBox));

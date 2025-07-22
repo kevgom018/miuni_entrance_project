@@ -10,7 +10,7 @@ abstract class UserRepository {
 
   Future<DataState<UserEntity>> fetchCurrentUser();
 
-  Future<DataState<UserEntity>> fetchUser(String email);
+  Future<DataState<UserEntity>> fetchUser(String id);
 
   Future<DataState<List<UserEntity>>> fetchUsers();
 

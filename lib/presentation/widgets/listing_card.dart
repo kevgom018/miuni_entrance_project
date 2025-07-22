@@ -4,6 +4,7 @@ import 'package:miuni_entrance_project/data/models/service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_event.dart';
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
 
 class ListingCard extends StatelessWidget {
   final ServiceModel service;
@@ -119,23 +120,31 @@ class ListingCard extends StatelessWidget {
 
               Row(
                 children: [
-                  Visibility(
-                    visible: service.photoUrl != null,
-                    replacement: Icon(
-                      Icons.account_circle_outlined,
-                      color: Theme.of(context)
-                          .colorScheme
-                          .primary, // TODO: replace with corresponding color from theme
-                      size: 35,
-                    ),
-                    child: Container(
-                      width: 35,
-                      height: 35,
-                      clipBehavior: Clip.hardEdge,
-                      decoration: BoxDecoration(shape: BoxShape.circle),
-                      child: Image.network(
-                        service.photoUrl.toString(),
-                        fit: BoxFit.cover,
+                  GestureDetector(
+                    onTap: () async {
+                      await context.read<UserViewerCubit>().fetchAndWatchUser(service.userId);
+                      if(context.mounted){
+                        Navigator.pushNamed(context, '/profile');
+                      }
+                    },
+                    child: Visibility(
+                      visible: service.photoUrl != null,
+                      replacement: Icon(
+                        Icons.account_circle_outlined,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .primary, // TODO: replace with corresponding color from theme
+                        size: 35,
+                      ),
+                      child: Container(
+                        width: 35,
+                        height: 35,
+                        clipBehavior: Clip.hardEdge,
+                        decoration: BoxDecoration(shape: BoxShape.circle),
+                        child: Image.network(
+                          service.photoUrl.toString(),
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                   ),

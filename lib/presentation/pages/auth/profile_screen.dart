@@ -4,6 +4,7 @@ import 'package:miuni_entrance_project/data/models/user.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_state.dart';
+import 'package:url_launcher/url_launcher.dart';
 // import 'package:sizer/sizer.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -12,28 +13,35 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authCubit = context.watch<AuthCubit>();
-    if (authCubit.state.user == null) {
+    final UserModel? currUser = authCubit.state.user;
+    final viewer = context.watch<UserViewerCubit>();
+    if (viewer.state is UserViewerIdle) {
+      Navigator.pop(context);
       return Container();
     }
-    final UserModel user = authCubit.state.user!;
-    // final UserModel? currUser = authCubit.state.user;
-    // final viewer = context.watch<UserViewerCubit>();
-    // if (viewer.state is UserViewerIdle) {
-    //   print('not viewing anyone');
-    //   Navigator.pop(context);
-    //   return Container();
-    // }
-    // final UserModel user = (viewer.state as UserViewerActive).user!;
-    // final bool isCurrentUser = currUser != null && currUser.id == user.id;
+    final UserModel user = (viewer.state as UserViewerActive).user!;
+    final bool isCurrentUser = currUser != null && currUser.id == user.id;
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.pushNamed(context, '/editProfile');
+        onPressed: () async {
+          if (isCurrentUser) {
+            Navigator.pushNamed(context, '/editProfile');
+          } else {
+            final Uri launchUri = Uri(
+              scheme: 'tel',
+              path: user.phone.replaceAll(RegExp(r'[\s()-]'), ''),
+            );
+            await launchUrl(launchUri, mode: LaunchMode.externalApplication);
+          }
         },
         backgroundColor: Theme.of(context).colorScheme.secondary,
         shape: CircleBorder(),
-        child: Icon(Icons.edit, color: Theme.of(context).dividerColor),
+        child: Visibility(
+          visible: isCurrentUser,
+          replacement: Icon(Icons.call, color: Theme.of(context).dividerColor),
+          child: Icon(Icons.edit, color: Theme.of(context).dividerColor),
+        ),
       ),
 
       appBar: AppBar(
@@ -41,21 +49,24 @@ class ProfileScreen extends StatelessWidget {
         title: Text("Profile", style: TextStyle(fontSize: 30)),
         backgroundColor: Theme.of(context).colorScheme.secondary,
         actions: [
-          IconButton(
-            padding: EdgeInsets.only(right: 20),
-            onPressed: () async {
-              await authCubit.logout();
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text("Signed out"),
-                    duration: Duration(seconds: 2),
-                  ),
-                );
-                Navigator.pop(context);
-              }
-            },
-            icon: Icon(Icons.logout, size: 30),
+          Visibility(
+            visible: isCurrentUser,
+            child: IconButton(
+              padding: EdgeInsets.only(right: 20),
+              onPressed: () async {
+                await authCubit.logout();
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text("Signed out"),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                  Navigator.pop(context);
+                }
+              },
+              icon: Icon(Icons.logout, size: 30),
+            ),
           ),
         ],
       ),
@@ -111,7 +122,7 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 10),
 
               Visibility(
-                visible: !user.verified,
+                visible: !user.verified && isCurrentUser,
                 child: TextButton(
                   style: ButtonStyle(
                     backgroundColor: WidgetStatePropertyAll(

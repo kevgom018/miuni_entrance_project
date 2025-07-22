@@ -22,13 +22,13 @@ class UsersService {
     return _firebase.fetchCurrentUser();
   }
 
-  Future<DataState<UserModel>> fetchUser(String email) async {
-    final userData = await _firebase.fetchByQuery('users', 'email', email);
+  Future<DataState<UserModel>> fetchUser(String id) async {
+    final userData = await _firebase.get('users', id);
     if (userData is DataSuccess) {
-      final user = userData.data!.docs[0].data();
+      final user = userData.data!.data()!;
       return DataSuccess(
         data: UserModel.fromJson(
-          user..addAll({'id': userData.data!.docs[0].id}),
+          user..addAll({'id': userData.data!.id}),
         ),
       );
     } else if (userData is DataFailed) {

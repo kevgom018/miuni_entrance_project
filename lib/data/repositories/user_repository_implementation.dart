@@ -35,8 +35,8 @@ class UserRepositoryImpl implements UserRepository {
   }
 
   @override
-  Future<DataState<UserModel>> fetchUser(String email) {
-    return usersService.fetchUser(email);
+  Future<DataState<UserModel>> fetchUser(String id) {
+    return usersService.fetchUser(id);
   }
 
   @override

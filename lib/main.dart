@@ -12,7 +12,7 @@ import 'package:miuni_entrance_project/presentation/cubits/generation/generation
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
-// import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
 // import 'package:sizer/sizer.dart';
 
 void main() async {
@@ -40,7 +40,7 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(create: (context) => sl<ServiceCubit>()),
         BlocProvider(create: (context) => sl<GenerationCubit>()),
-        // BlocProvider(create: (context) => sl<UserViewerCubit>()),
+        BlocProvider(create: (context) => sl<UserViewerCubit>()),
       ],
       child: Builder(
         builder: (context) {

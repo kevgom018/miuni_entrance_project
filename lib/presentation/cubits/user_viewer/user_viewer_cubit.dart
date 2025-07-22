@@ -6,14 +6,17 @@ import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_view
 
 class UserViewerCubit extends Cubit<UserViewerState> {
   final FetchUserUseCase _fetchUserUseCase;
-  // TODO: use this cubit to view others and your own profiles
 
   UserViewerCubit(this._fetchUserUseCase) : super(UserViewerIdle());
 
-  Future<void> fetchUser(String email) async {
-    final dataState = await _fetchUserUseCase(params: email);
+  void watchUser(UserModel user) {
+    emit(UserViewerActive(user: user));
+  }
+
+  Future<void> fetchAndWatchUser(String id) async {
+    final dataState = await _fetchUserUseCase(params: id);
     if (dataState is DataSuccess) {
-      emit(UserViewerActive(user: UserModel.fromEntity(dataState.data!)));
+      watchUser(UserModel.fromEntity(dataState.data!));
     } else {
       emit(UserViewerIdle());
     }

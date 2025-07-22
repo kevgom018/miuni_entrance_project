@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/core/constants/strings.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
+import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
 
 AppBar buildAppBar(BuildContext context, AuthCubit authCubit) {
+  final user = authCubit.state.user;
   return AppBar(
     leading: IconButton(
       padding: EdgeInsets.only(left: 20, top: 5),
@@ -18,7 +21,7 @@ AppBar buildAppBar(BuildContext context, AuthCubit authCubit) {
       IconButton(
         padding: EdgeInsets.only(right: 28),
         icon: Visibility(
-          visible: authCubit.state.user?.photoUrl != null,
+          visible: user?.photoUrl != null,
           replacement: Icon(
             (authCubit.state is AuthLoggedIn)
                 ? Icons.account_circle_outlined
@@ -30,13 +33,16 @@ AppBar buildAppBar(BuildContext context, AuthCubit authCubit) {
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(50)),
             width: 35,
             height: 35,
-            child: Image.network("${authCubit.state.user?.photoUrl}"),
+            child: Image.network("${user?.photoUrl}"),
           ),
         ),
-        onPressed: () {
-          (authCubit.state is AuthLoggedIn)
-              ? Navigator.pushNamed(context, '/profile')
-              : Navigator.pushNamed(context, '/logIn');
+        onPressed: () async {
+          if (authCubit.state is AuthLoggedIn) {
+            context.read<UserViewerCubit>().watchUser(user!);
+            Navigator.pushNamed(context, '/profile');
+          } else {
+            Navigator.pushNamed(context, '/logIn');
+          }
         },
       ),
     ],

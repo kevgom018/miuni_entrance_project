@@ -9,6 +9,7 @@ import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote
 import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ServiceDetailScreen extends StatelessWidget {
@@ -85,21 +86,29 @@ class ServiceDetailScreen extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Visibility(
-                    visible: service.photoUrl != null,
-                    replacement: Icon(
-                      Icons.account_circle_outlined,
-                      color: Theme.of(context).colorScheme.secondary,
-                      size: 120,
-                    ),
-                    child: Container(
-                      width: 120,
-                      height: 120,
-                      clipBehavior: Clip.hardEdge,
-                      decoration: BoxDecoration(shape: BoxShape.circle),
-                      child: Image.network(
-                        service.photoUrl.toString(),
-                        fit: BoxFit.cover,
+                  GestureDetector(
+                    onTap: () async {
+                      await context.read<UserViewerCubit>().fetchAndWatchUser(service.userId);
+                      if(context.mounted){
+                        Navigator.pushNamed(context, '/profile');
+                      }
+                    },
+                    child: Visibility(
+                      visible: service.photoUrl != null,
+                      replacement: Icon(
+                        Icons.account_circle_outlined,
+                        color: Theme.of(context).colorScheme.secondary,
+                        size: 120,
+                      ),
+                      child: Container(
+                        width: 120,
+                        height: 120,
+                        clipBehavior: Clip.hardEdge,
+                        decoration: BoxDecoration(shape: BoxShape.circle),
+                        child: Image.network(
+                          service.photoUrl.toString(),
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                   ),
