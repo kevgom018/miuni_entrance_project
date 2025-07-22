@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:miuni_entrance_project/data/models/service.dart';
 import 'package:miuni_entrance_project/data/models/user.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_state.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_state.dart';
+import 'package:miuni_entrance_project/presentation/widgets/compact_listing_card.dart';
 import 'package:url_launcher/url_launcher.dart';
 // import 'package:sizer/sizer.dart';
 
@@ -23,6 +28,7 @@ class ProfileScreen extends StatelessWidget {
     final bool isCurrentUser = currUser != null && currUser.id == user.id;
 
     return Scaffold(
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
           if (isCurrentUser) {
@@ -123,37 +129,133 @@ class ProfileScreen extends StatelessWidget {
 
               Visibility(
                 visible: !user.verified && isCurrentUser,
-                child: TextButton(
-                  style: ButtonStyle(
-                    backgroundColor: WidgetStatePropertyAll(
-                      Theme.of(context).dividerColor.withAlpha(100),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 8.0),
+                  child: TextButton(
+                    style: ButtonStyle(
+                      backgroundColor: WidgetStatePropertyAll(
+                        Theme.of(context).dividerColor.withAlpha(100),
+                      ),
                     ),
-                  ),
-                  onPressed: () async {
-                    if (context.mounted) {
-                      await authCubit.sendVerificationEmail();
+                    onPressed: () async {
                       if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text("Verification email sent!")),
-                        );
+                        await authCubit.sendVerificationEmail();
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text("Verification email sent!")),
+                          );
+                        }
                       }
-                    }
-                  },
-                  child: Text(
-                    "Resend verification email",
-                    style: TextStyle(
-                      color: Theme.of(context).textTheme.bodyLarge!.color,
+                    },
+                    child: Text(
+                      "Resend verification email",
+                      style: TextStyle(
+                        color: Theme.of(context).textTheme.bodyLarge!.color,
+                      ),
                     ),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 10),
-              // TODO: add the services created by this user
+              MyServicesSection(user: user),
+              const SizedBox(height: 5),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class MyServicesSection extends StatefulWidget {
+  final UserModel user;
+  const MyServicesSection({super.key, required this.user});
+
+  @override
+  State<MyServicesSection> createState() => _MyServicesSectionState();
+}
+
+class _MyServicesSectionState extends State<MyServicesSection> {
+  @override
+  void initState() {
+    context.read<RemoteServicesBloc>().add(
+      SearchServices(field: 'userId', value: widget.user.id),
+    );
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<RemoteServicesBloc, RemoteServicesState>(
+      builder: (context, state) {
+        if (state is RemoteServicesLoading) {
+          return Flexible(
+            child: Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).cardColor,
+              ),
+            ),
+          );
+        } else if (state is RemoteServicesFailure) {
+          return Flexible(
+            child: Center(
+              child: IconButton(
+                onPressed: () {
+                  context.read<RemoteServicesBloc>().add(
+                    SearchServices(field: 'userId', value: widget.user.id),
+                  );
+                },
+                icon: Icon(Icons.refresh, color: Theme.of(context).cardColor),
+              ),
+            ),
+          );
+        } else if (state is RemoteServicesSuccess) {
+          return Flexible(
+            child: RefreshIndicator(
+              backgroundColor: Colors.transparent,
+              color: Theme.of(context).colorScheme.secondary,
+              elevation: 0,
+              onRefresh: () async {
+                context.read<RemoteServicesBloc>().add(
+                  SearchServices(field: 'userId', value: widget.user.id),
+                );
+              },
+              child: SizedBox(
+                height: 242,
+                child: GridView.count(
+                  crossAxisCount: 3,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
+                  shrinkWrap: true,
+                  children: List.generate(
+                    state.services!.length,
+                    (index) => Container(
+                      width: 80,
+                      height: 80,
+                      clipBehavior: Clip.hardEdge,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: CompactListingCard(
+                        service: ServiceModel.fromEntity(
+                          state.services![index],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
+        return const Center(
+          child: Text(
+            "Something went wrong. Contact Support.",
+            style: TextStyle(color: Colors.red),
+          ),
+        );
+      },
     );
   }
 }
