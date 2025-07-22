@@ -2,16 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/user.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
-import 'package:miuni_entrance_project/injection_container.dart';
+import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
+import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_state.dart';
 // import 'package:sizer/sizer.dart';
 
 class ProfileScreen extends StatelessWidget {
-  final UserModel user = sl<AuthCubit>().state.user!;
-  // TODO: update this so that it receives the user to be viewed as a param but still uses the current user for editing and logout capabilities
-  ProfileScreen({super.key});
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final authCubit = context.watch<AuthCubit>();
+    if (authCubit.state.user == null) {
+      return Container();
+    }
+    final UserModel user = authCubit.state.user!;
+    // final UserModel? currUser = authCubit.state.user;
+    // final viewer = context.watch<UserViewerCubit>();
+    // if (viewer.state is UserViewerIdle) {
+    //   print('not viewing anyone');
+    //   Navigator.pop(context);
+    //   return Container();
+    // }
+    // final UserModel user = (viewer.state as UserViewerActive).user!;
+    // final bool isCurrentUser = currUser != null && currUser.id == user.id;
+
     return Scaffold(
       floatingActionButton: FloatingActionButton(
         onPressed: () {
@@ -30,7 +44,7 @@ class ProfileScreen extends StatelessWidget {
           IconButton(
             padding: EdgeInsets.only(right: 20),
             onPressed: () async {
-              await context.read<AuthCubit>().logout();
+              await authCubit.logout();
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
@@ -106,7 +120,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   onPressed: () async {
                     if (context.mounted) {
-                      await context.read<AuthCubit>().sendVerificationEmail();
+                      await authCubit.sendVerificationEmail();
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text("Verification email sent!")),
