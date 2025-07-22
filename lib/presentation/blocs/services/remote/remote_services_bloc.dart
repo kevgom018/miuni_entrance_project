@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/core/resources/data_state.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/services/fetch_services.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/services/fetch_filtered_services.dart';
-import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
-import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_state.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_services_event.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_services_state.dart';
 
 class RemoteServicesBloc
     extends Bloc<RemoteServicesEvent, RemoteServicesState> {

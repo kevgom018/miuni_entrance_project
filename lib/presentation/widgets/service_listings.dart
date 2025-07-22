@@ -4,9 +4,9 @@ import 'package:miuni_entrance_project/data/models/service.dart';
 import 'package:miuni_entrance_project/domain/entities/service.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_bloc.dart';
 import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_state.dart';
-import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
-import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
-import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_state.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_services_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_services_event.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_services_state.dart';
 import 'package:miuni_entrance_project/presentation/widgets/listing_card.dart';
 
 class ServiceListings extends StatelessWidget {

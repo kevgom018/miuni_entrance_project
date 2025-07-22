@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/core/constants/strings.dart';
-import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
-import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_services_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_services_event.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/widgets/profile_button.dart';
 import 'package:miuni_entrance_project/presentation/widgets/service_listings.dart';
