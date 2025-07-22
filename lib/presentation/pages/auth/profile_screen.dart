@@ -29,26 +29,14 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          if (isCurrentUser) {
+      floatingActionButton: (isCurrentUser) ? FloatingActionButton(
+        onPressed: () {
             Navigator.pushNamed(context, '/editProfile');
-          } else {
-            final Uri launchUri = Uri(
-              scheme: 'tel',
-              path: user.phone.replaceAll(RegExp(r'[\s()-]'), ''),
-            );
-            await launchUrl(launchUri, mode: LaunchMode.externalApplication);
-          }
         },
         backgroundColor: Theme.of(context).colorScheme.secondary,
         shape: CircleBorder(),
-        child: Visibility(
-          visible: isCurrentUser,
-          replacement: Icon(Icons.call, color: Theme.of(context).dividerColor),
-          child: Icon(Icons.edit, color: Theme.of(context).dividerColor),
-        ),
-      ),
+        child: Icon(Icons.edit, color: Theme.of(context).dividerColor),
+      ): null,
 
       appBar: AppBar(
         // title: Text("Profile", style: TextStyle(fontSize: 3.4.h)), // TODO: use this for reactive sizes
@@ -57,6 +45,20 @@ class ProfileScreen extends StatelessWidget {
         actions: [
           Visibility(
             visible: isCurrentUser,
+            replacement: IconButton(
+              padding: EdgeInsets.only(right: 20),
+              onPressed: () async {
+                final Uri launchUri = Uri(
+                  scheme: 'tel',
+                  path: user.phone.replaceAll(RegExp(r'[\s()-]'), ''),
+                );
+                await launchUrl(
+                  launchUri,
+                  mode: LaunchMode.externalApplication,
+                );
+              },
+              icon: Icon(Icons.call, size: 30),
+            ),
             child: IconButton(
               padding: EdgeInsets.only(right: 20),
               onPressed: () async {
