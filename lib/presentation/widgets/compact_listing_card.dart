@@ -6,10 +6,7 @@ import 'package:miuni_entrance_project/presentation/widgets/rating_display.dart'
 
 // TODO: polish this UI element
 class CompactListingCard extends StatelessWidget {
-  const CompactListingCard({
-    super.key,
-    required this.service,
-  });
+  const CompactListingCard({super.key, required this.service});
   final ServiceModel service;
 
   @override
@@ -32,9 +29,7 @@ class CompactListingCard extends StatelessWidget {
               Text(
                 service.name,
                 style: TextStyle(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .primary,
+                  color: Theme.of(context).colorScheme.primary,
                   fontSize: 10 * 17 / service.name.length,
                   // fontSize: 10,
                   fontWeight: FontWeight.bold,
@@ -44,9 +39,7 @@ class CompactListingCard extends StatelessWidget {
               Text(
                 service.location,
                 style: TextStyle(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .primary,
+                  color: Theme.of(context).colorScheme.primary,
                   fontSize: 10 * 14 / service.location.length,
                   // fontSize: 10,
                   fontWeight: FontWeight.bold,

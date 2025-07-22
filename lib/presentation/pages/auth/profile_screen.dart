@@ -29,14 +29,16 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      floatingActionButton: (isCurrentUser) ? FloatingActionButton(
-        onPressed: () {
-            Navigator.pushNamed(context, '/editProfile');
-        },
-        backgroundColor: Theme.of(context).colorScheme.secondary,
-        shape: CircleBorder(),
-        child: Icon(Icons.edit, color: Theme.of(context).dividerColor),
-      ): null,
+      floatingActionButton: (isCurrentUser)
+          ? FloatingActionButton(
+              onPressed: () {
+                Navigator.pushNamed(context, '/editProfile');
+              },
+              backgroundColor: Theme.of(context).colorScheme.secondary,
+              shape: CircleBorder(),
+              child: Icon(Icons.edit, color: Theme.of(context).dividerColor),
+            )
+          : null,
 
       appBar: AppBar(
         // title: Text("Profile", style: TextStyle(fontSize: 3.4.h)), // TODO: use this for reactive sizes

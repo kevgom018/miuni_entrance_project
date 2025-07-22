@@ -1,71 +1,70 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_ai_toolkit/flutter_ai_toolkit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:miuni_entrance_project/core/constants/strings.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_bloc.dart';
+import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote_service_event.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
-import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
-import 'package:miuni_entrance_project/presentation/cubits/generation/generation_cubit.dart';
+import 'package:miuni_entrance_project/presentation/widgets/profile_button.dart';
+import 'package:miuni_entrance_project/presentation/widgets/service_listings.dart';
 
-// This is a temporary CHAT screen for experimentation which should be soon converted to a real search screen
 class SearchScreen extends StatelessWidget {
-  const SearchScreen({super.key});
+  SearchScreen({super.key});
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     final authCubit = context.read<AuthCubit>();
-    final generationCubit = context.watch<GenerationCubit>();
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
-        title: Text("Search", style: TextStyle(fontSize: 30)),
+        title: Text(appName, style: TextStyle(fontSize: 30)),
         backgroundColor: Theme.of(
           context,
         ).colorScheme.secondary, //.withAlpha(220),
-        actions: [
-          IconButton(
-            padding: EdgeInsets.only(right: 28),
-            icon: Visibility(
-              visible: authCubit.state.user?.photoUrl != null,
-              replacement: Icon(
-                (authCubit.state is AuthLoggedIn)
-                    ? Icons.account_circle_outlined
-                    : Icons.login,
-                size: 35,
-              ),
-              child: Container(
-                clipBehavior: Clip.hardEdge,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                width: 35,
-                height: 35,
-                child: Image.network("${authCubit.state.user?.photoUrl}"),
-              ),
-            ),
-            onPressed: () {
-              (authCubit.state is AuthLoggedIn)
-                  ? Navigator.pushNamed(context, '/profile')
-                  : Navigator.pushNamed(context, '/logIn');
-            },
-          ),
-        ],
+        actions: [ProfileButton(authCubit: authCubit)],
       ),
-      // body: const Center(
-      //   child: Text('Search Screen'),
-      // )
-      body: Padding(
-        padding: const EdgeInsets.only(bottom: 30.0),
-        child: LlmChatView(
-          provider: FirebaseProvider(model: generationCubit.model),
-          style: LlmChatViewStyle(
-            backgroundColor: Theme.of(context).primaryColor,
-            chatInputStyle: ChatInputStyle(
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: Colors.grey.shade300, width: 3),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 40.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Search",
+                style: TextStyle(
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
+              SearchBar(
+                backgroundColor: WidgetStatePropertyAll(
+                  Theme.of(context).unselectedWidgetColor,
+                ),
+                hintText: "Search...",
+                hintStyle: WidgetStatePropertyAll(
+                  TextStyle(
+                    color: Theme.of(
+                      context,
+                    ).textTheme.bodyLarge?.color?.withAlpha(150),
+                  ),
+                ),
+                leading: Icon(Icons.search),
+                controller: _searchController,
+                onSubmitted: (value) {
+                  context.read<RemoteServicesBloc>().add(
+                    SearchServices(
+                      field: 'name',
+                      value: _searchController.text.trim(),
+                    ),
+                  );
+                },
+              ),
+
+              const SizedBox(height: 10),
+
+              ServiceListings(),
+            ],
           ),
         ),
       ),

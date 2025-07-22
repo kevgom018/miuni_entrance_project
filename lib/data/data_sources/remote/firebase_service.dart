@@ -169,10 +169,19 @@ class FirebaseService {
     dynamic value,
   ) async {
     try {
-      final docs = await _firestore
-          .collection(collection)
-          .where(field, isEqualTo: value)
-          .get();
+      late final QuerySnapshot<Map<String, dynamic>> docs;
+      if (field == 'name') {
+        // TODO: make this better so it gets services whose name contains the value
+        docs = await _firestore
+            .collection(collection)
+            .where(field, isEqualTo: value)
+            .get();
+      } else {
+        docs = await _firestore
+            .collection(collection)
+            .where(field, isEqualTo: value)
+            .get();
+      }
       return DataSuccess(data: docs);
     } on Exception catch (e) {
       return DataFailed(exception: e);
