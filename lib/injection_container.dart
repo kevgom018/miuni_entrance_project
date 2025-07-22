@@ -20,6 +20,7 @@ import 'package:miuni_entrance_project/domain/usecases/local/get_saved_services.
 import 'package:miuni_entrance_project/domain/usecases/remote/Users/fetch_User.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/services/create_service.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/services/delete_service.dart';
+import 'package:miuni_entrance_project/domain/usecases/remote/services/fetch_filtered_services.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/services/fetch_service.dart';
 import 'package:miuni_entrance_project/domain/usecases/remote/services/fetch_services.dart';
 import 'package:miuni_entrance_project/domain/usecases/local/remove_service.dart';
@@ -82,7 +83,10 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<ServiceRepository>(ServiceRepositoryImpl(sl(), sl()));
 
   sl.registerSingleton<FetchServicesUseCase>(FetchServicesUseCase(sl()));
-  sl.registerSingleton<RemoteServicesBloc>(RemoteServicesBloc(sl()));
+  sl.registerSingleton<FetchFilteredServicesUseCase>(
+    FetchFilteredServicesUseCase(sl()),
+  );
+  sl.registerSingleton<RemoteServicesBloc>(RemoteServicesBloc(sl(), sl()));
 
   sl.registerSingleton<CreateServiceUseCase>(CreateServiceUseCase(sl()));
   sl.registerSingleton<FetchServiceUseCase>(FetchServiceUseCase(sl()));

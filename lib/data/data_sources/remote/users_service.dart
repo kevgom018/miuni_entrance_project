@@ -27,9 +27,7 @@ class UsersService {
     if (userData is DataSuccess) {
       final user = userData.data!.data()!;
       return DataSuccess(
-        data: UserModel.fromJson(
-          user..addAll({'id': userData.data!.id}),
-        ),
+        data: UserModel.fromJson(user..addAll({'id': userData.data!.id})),
       );
     } else if (userData is DataFailed) {
       return DataFailed(exception: userData.exception);

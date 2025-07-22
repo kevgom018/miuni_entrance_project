@@ -85,7 +85,6 @@ class HomeScreen extends StatelessWidget {
                 context.read<RemoteServicesBloc>().add(FetchServices());
               },
               child: ListView.builder(
-                physics: const AlwaysScrollableScrollPhysics(),
                 itemCount: state.services!.length,
                 itemBuilder: (context, index) => Padding(
                   padding: const EdgeInsets.only(top: 15),

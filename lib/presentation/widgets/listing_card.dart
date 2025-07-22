@@ -122,8 +122,10 @@ class ListingCard extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: () async {
-                      await context.read<UserViewerCubit>().fetchAndWatchUser(service.userId);
-                      if(context.mounted){
+                      await context.read<UserViewerCubit>().fetchAndWatchUser(
+                        service.userId,
+                      );
+                      if (context.mounted) {
                         Navigator.pushNamed(context, '/profile');
                       }
                     },
