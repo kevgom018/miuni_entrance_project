@@ -4,7 +4,6 @@ import 'package:miuni_entrance_project/data/models/service.dart';
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/widgets/rating_display.dart';
 
-// TODO: polish this UI element
 class CompactListingCard extends StatelessWidget {
   const CompactListingCard({super.key, required this.service});
   final ServiceModel service;
@@ -22,41 +21,44 @@ class CompactListingCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+          padding: const EdgeInsets.all(7),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              Spacer(),
               Text(
                 service.name,
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.primary,
-                  fontSize: 10 * 17 / service.name.length,
-                  // fontSize: 10,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
               ),
-
               Text(
                 service.location,
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.primary,
-                  fontSize: 10 * 14 / service.location.length,
-                  // fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
               ),
-
               Text(
                 service.price,
                 style: TextStyle(
                   color: Theme.of(context).primaryColor.withAlpha(200),
-                  fontSize: 13 * 13 / service.price.length,
-                  // fontSize: 10,
+                  fontSize: 13,
                   fontWeight: FontWeight.bold,
                 ),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
               ),
               Spacer(),
               RatingDisplay(service: service, iconSize: 20),
+              Spacer(),
             ],
           ),
         ),

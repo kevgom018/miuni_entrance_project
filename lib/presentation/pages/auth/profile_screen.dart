@@ -233,17 +233,9 @@ class _MyServicesSectionState extends State<MyServicesSection> {
                   shrinkWrap: true,
                   children: List.generate(
                     state.services!.length,
-                    (index) => Container(
-                      width: 80,
-                      height: 80,
-                      clipBehavior: Clip.hardEdge,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: CompactListingCard(
-                        service: ServiceModel.fromEntity(
-                          state.services![index],
-                        ),
+                    (index) => CompactListingCard(
+                      service: ServiceModel.fromEntity(
+                        state.services![index],
                       ),
                     ),
                   ),
