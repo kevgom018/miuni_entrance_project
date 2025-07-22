@@ -260,7 +260,7 @@ class ServiceDetailScreen extends StatelessWidget {
               const SizedBox(height: 10),
 
               SizedBox(
-                height: 242,
+                height: 241, // 242
                 child: GridView.count(
                   crossAxisCount: 3,
                   crossAxisSpacing: 8,
