@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
@@ -89,43 +88,24 @@ class _LogInFormState extends State<LogInForm> {
                 if (_formKey.currentState!.validate()) {
                   final email = _emailController.text;
                   final password = _passwordController.text;
-                  try {
-                    if (context.mounted) {
-                      await context.read<AuthCubit>().login(
-                        email: email,
-                        password: password,
-                      );
-                    }
-                  } on FirebaseAuthException catch (e) {
-                    // TODO: fix this handling to match cubit state failure handling
-                    if (context.mounted) {
-                      if (e.code == 'invalid-credential') {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            backgroundColor: Colors.redAccent.shade100,
-                            content: Text(
-                              'Email and/or password is incorrect.',
-                            ),
-                          ),
-                        );
-                      } else if (e.code == 'invalid-email') {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            backgroundColor: Colors.redAccent.shade100,
-                            content: Text('Invalid email.'),
-                          ),
-                        );
-                      } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            backgroundColor: Colors.redAccent.shade100,
-                            content: Text(
-                              'Something went wrong: ${e.code} ${e.message}',
-                            ),
-                          ),
-                        );
-                      }
-                    }
+                  if (context.mounted) {
+                    await context.read<AuthCubit>().login(
+                      email: email,
+                      password: password,
+                    );
+                  }
+                  if (context.mounted &&
+                      context.read<AuthCubit>().state is AuthLoggedOut) {
+                    final String message =
+                        (context.read<AuthCubit>().state as AuthLoggedOut)
+                            .reason!
+                            .split(']')[1];
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        backgroundColor: Colors.redAccent,
+                        content: Text(message),
+                      ),
+                    );
                   }
                   if (context.mounted &&
                       context.read<AuthCubit>().state is AuthLoggedIn) {

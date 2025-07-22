@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
@@ -141,41 +140,29 @@ class _SignUpFormState extends State<SignUpForm> {
                     final phone = _phoneController.text;
                     final password = _passwordController.text;
                     final photoUrl = _photoUrlController.text;
-                    try {
-                      if (context.mounted &&
-                          context.read<AuthCubit>().state is AuthLoggedOut) {
-                        await context.read<AuthCubit>().register(
-                          name: name,
-                          email: email,
-                          phone: phone,
-                          password: password,
-                          photoUrl: photoUrl,
-                        );
-                      }
-                    } on FirebaseAuthException catch (e) {
-                      // TODO: fix this handling to match cubit state failure handling
-                      if (context.mounted) {
-                        if (e.code == 'invalid-email') {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              backgroundColor: Colors.redAccent,
-                              content: Text('Email is invalid.'),
-                            ),
-                          );
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              backgroundColor: Colors.redAccent.shade100,
-                              content: Text(
-                                'Something went wrong: ${e.code} ${e.message}',
-                              ),
-                            ),
-                          );
-                        }
-                      }
+                    if (context.read<AuthCubit>().state is AuthLoggedOut) {
+                      await context.read<AuthCubit>().register(
+                        name: name,
+                        email: email,
+                        phone: phone,
+                        password: password,
+                        photoUrl: photoUrl,
+                      );
                     }
                     if (context.mounted &&
-                        context.read<AuthCubit>().state.user != null) {
+                        context.read<AuthCubit>().state is AuthLoggedOut) {
+                      final String message =
+                          (context.read<AuthCubit>().state as AuthLoggedOut)
+                              .reason!
+                              .split(']')[1];
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          backgroundColor: Colors.redAccent,
+                          content: Text(message),
+                        ),
+                      );
+                    } else if (context.mounted &&
+                        context.read<AuthCubit>().state is AuthLoggedIn) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text(

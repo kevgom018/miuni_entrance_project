@@ -87,10 +87,7 @@ class FirebaseService {
       );
       // Check if verified status has changed and update firestore it if it has
       if (doc.data!.data()?['verified'] != user.verified) {
-        await update('users', {
-          'id': user.id,
-          'verified': user.verified,
-        });
+        await update('users', {'id': user.id, 'verified': user.verified});
       }
       return DataSuccess(data: user);
     } on Exception catch (e) {

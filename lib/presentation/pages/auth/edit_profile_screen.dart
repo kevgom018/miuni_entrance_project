@@ -40,11 +40,10 @@ class EditProfileScreen extends StatelessWidget {
                 final phone = _phoneController.text;
                 final password = _passwordController.text;
                 try {
-                  if (context.mounted &&
-                      context.read<AuthCubit>().state is AuthLoggedIn) {
+                  if (context.read<AuthCubit>().state is AuthLoggedIn) {
                     await context.read<AuthCubit>().updateUserCredentials(
                       name: name,
-                      photoUrl: photoUrl,
+                      photoUrl: photoUrl.isNotEmpty ? photoUrl : null,
                       email: email,
                       phoneNumber: phone,
                       password: password,
@@ -149,7 +148,10 @@ class EditProfileScreen extends StatelessWidget {
                     controller: _passwordController,
                     obscureText: true,
                     style: TextStyle(fontSize: 18),
-                    decoration: FormInputDecoration(context: context),
+                    decoration: FormInputDecoration(
+                      context: context,
+                      hintText: "New Password (optional)",
+                    ),
                     cursorColor: Theme.of(context).dividerColor,
                   ),
                 ),
