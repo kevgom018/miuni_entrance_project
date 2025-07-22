@@ -5,6 +5,7 @@ import 'package:miuni_entrance_project/presentation/blocs/services/local/local_s
 import 'package:miuni_entrance_project/presentation/blocs/services/local/local_services_event.dart';
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
+import 'package:miuni_entrance_project/presentation/widgets/rating_display.dart';
 
 class ListingCard extends StatelessWidget {
   final ServiceModel service;
@@ -33,30 +34,7 @@ class ListingCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      SizedBox(
-                        height: 25,
-                        width: 120,
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: 5,
-                          itemBuilder: (context, index) {
-                            return Icon(
-                              (index < service.stars.truncate())
-                                  ? Icons.star
-                                  : (index < service.stars)
-                                  ? Icons.star_half
-                                  : Icons.star_border,
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .primary, // TODO: replace with corresponding color from theme
-                            );
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
+                  RatingDisplay(service: service, iconSize: 25),
                   GestureDetector(
                     onTap: () {
                       if (saved) {
