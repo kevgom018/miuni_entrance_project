@@ -43,15 +43,3 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
-
-# Added by me
-devtools_options.yaml
-firebase.json
-lib/firebase_options.dart
-android/app/google-services.json
-ios/Runner/GoogleService-Info.plist
-macos/Runner/GoogleService-Info.plist
-coverage/Icov.info
-ios/Podfile
-ios/Podfile.lock
-macos/Podfile

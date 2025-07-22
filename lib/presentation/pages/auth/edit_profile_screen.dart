@@ -40,8 +40,9 @@ class EditProfileScreen extends StatelessWidget {
                 final phone = _phoneController.text;
                 final password = _passwordController.text;
                 try {
-                  if (context.read<AuthCubit>().state is AuthLoggedIn) {
-                    await context.read<AuthCubit>().updateUserCredentials(
+                  final authCubit = context.read<AuthCubit>();
+                  if (authCubit.state is AuthLoggedIn) {
+                    await authCubit.updateUserCredentials(
                       name: name,
                       photoUrl: photoUrl.isNotEmpty ? photoUrl : null,
                       email: email,
