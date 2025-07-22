@@ -156,9 +156,10 @@ class ListingCard extends StatelessWidget {
                             service.workerName,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Theme.of(context).colorScheme.primary.withAlpha(
-                                150,
-                              ), // TODO: replace with corresponding color from theme
+                              color: Theme.of(context).colorScheme.primary
+                                  .withAlpha(
+                                    150,
+                                  ), // TODO: replace with corresponding color from theme
                             ),
                           ),
                         ),
@@ -171,9 +172,10 @@ class ListingCard extends StatelessWidget {
                             service.formatedDate(),
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Theme.of(context).colorScheme.primary.withAlpha(
-                                100,
-                              ), // TODO: replace with corresponding color from theme
+                              color: Theme.of(context).colorScheme.primary
+                                  .withAlpha(
+                                    100,
+                                  ), // TODO: replace with corresponding color from theme
                             ),
                           ),
                         ),

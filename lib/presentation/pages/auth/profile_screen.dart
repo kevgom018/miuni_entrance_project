@@ -123,14 +123,17 @@ class ProfileScreen extends StatelessWidget {
               ListTile(
                 leading: Icon(Icons.email_outlined),
                 title: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Text(user.email, style: TextStyle(fontSize: 18))),
+                  scrollDirection: Axis.horizontal,
+                  child: Text(user.email, style: TextStyle(fontSize: 18)),
+                ),
               ),
               Divider(),
 
               ListTile(
                 leading: Icon(Icons.phone),
-                title: SingleChildScrollView(child: Text(user.phone, style: TextStyle(fontSize: 18))),
+                title: SingleChildScrollView(
+                  child: Text(user.phone, style: TextStyle(fontSize: 18)),
+                ),
               ),
               Divider(),
 
