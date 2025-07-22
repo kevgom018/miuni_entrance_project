@@ -35,7 +35,6 @@ class AuthCubit extends HydratedCubit<AuthState> {
     if (result is DataSuccess) {
       emit(AuthLoggedIn(user: UserModel.fromEntity(result.data!)));
     } else if (result is DataFailed) {
-      // TODO: maybe add a new state for errors
       emit(AuthLoggedOut(reason: result.exception.toString()));
     }
   }
