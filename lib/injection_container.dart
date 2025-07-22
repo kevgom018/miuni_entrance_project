@@ -77,7 +77,7 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<ServiceRepository>(ServiceRepositoryImpl(sl(), sl()));
 
   sl.registerSingleton<FetchServicesUseCase>(FetchServicesUseCase(sl()));
-  sl.registerFactory<RemoteServicesBloc>(() => RemoteServicesBloc(sl()));
+  sl.registerSingleton<RemoteServicesBloc>(RemoteServicesBloc(sl()));
 
   sl.registerSingleton<CreateServiceUseCase>(CreateServiceUseCase(sl()));
   sl.registerSingleton<FetchServiceUseCase>(FetchServiceUseCase(sl()));
@@ -94,7 +94,7 @@ Future<void> initializeDependencies() async {
     RemoveAllServicesUseCase(sl()),
   );
   sl.registerSingleton<GetSavedServicesUseCase>(GetSavedServicesUseCase(sl()));
-  sl.registerFactory<LocalServicesBloc>(
-    () => LocalServicesBloc(sl(), sl(), sl(), sl()),
+  sl.registerSingleton<LocalServicesBloc>(
+    LocalServicesBloc(sl(), sl(), sl(), sl()),
   );
 }
