@@ -110,7 +110,10 @@ class ProfileScreen extends StatelessWidget {
               Divider(),
               ListTile(
                 leading: Icon(Icons.person),
-                title: Text(user.name, style: TextStyle(fontSize: 18)),
+                title: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Text(user.name, style: TextStyle(fontSize: 18)),
+                ),
                 trailing: (user.verified)
                     ? Icon(Icons.verified, color: Colors.blueAccent)
                     : null,
@@ -119,13 +122,15 @@ class ProfileScreen extends StatelessWidget {
               Divider(),
               ListTile(
                 leading: Icon(Icons.email_outlined),
-                title: Text(user.email, style: TextStyle(fontSize: 18)),
+                title: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Text(user.email, style: TextStyle(fontSize: 18))),
               ),
               Divider(),
 
               ListTile(
                 leading: Icon(Icons.phone),
-                title: Text(user.phone, style: TextStyle(fontSize: 18)),
+                title: SingleChildScrollView(child: Text(user.phone, style: TextStyle(fontSize: 18))),
               ),
               Divider(),
 
@@ -234,9 +239,7 @@ class _MyServicesSectionState extends State<MyServicesSection> {
                   children: List.generate(
                     state.services!.length,
                     (index) => CompactListingCard(
-                      service: ServiceModel.fromEntity(
-                        state.services![index],
-                      ),
+                      service: ServiceModel.fromEntity(state.services![index]),
                     ),
                   ),
                 ),

@@ -295,6 +295,7 @@ class EditServiceScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("Posted: ${service.formatedDate()}"),
+                    const SizedBox(width: 5),
                     PriceEditor(
                       priceUnitController: _priceUnitController,
                       paymentRateController: _paymentRateController,
@@ -515,7 +516,7 @@ class _PriceEditorState extends State<PriceEditor> {
                   constraints: BoxConstraints(
                     minWidth: 12,
                     maxWidth: min(
-                      72,
+                      65,
                       max(12, widget.paymentRateController.text.length * 12),
                     ),
                     maxHeight: 30,

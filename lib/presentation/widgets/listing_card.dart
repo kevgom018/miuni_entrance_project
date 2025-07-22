@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
@@ -71,26 +73,38 @@ class ListingCard extends StatelessWidget {
 
               const SizedBox(height: 10),
 
-              Text(
-                service.name,
-                style: TextStyle(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .primary, // TODO: replace with corresponding color from theme
-                  fontSize: 25,
-                  fontWeight: FontWeight.bold,
+              SizedBox(
+                width: 292,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Text(
+                    service.name,
+                    style: TextStyle(
+                      color: Theme.of(context)
+                          .colorScheme
+                          .primary, // TODO: replace with corresponding color from theme
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
 
               const SizedBox(height: 10),
 
-              Text(
-                service.location,
-                style: TextStyle(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .primary, // TODO: replace with corresponding color from theme
-                  fontSize: 15,
+              SizedBox(
+                width: 292,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Text(
+                    service.location,
+                    style: TextStyle(
+                      color: Theme.of(context)
+                          .colorScheme
+                          .primary, // TODO: replace with corresponding color from theme
+                      fontSize: 15,
+                    ),
+                  ),
                 ),
               ),
 
@@ -134,22 +148,34 @@ class ListingCard extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        service.workerName,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).colorScheme.primary.withAlpha(
-                            150,
-                          ), // TODO: replace with corresponding color from theme
+                      SizedBox(
+                        width: 110,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Text(
+                            service.workerName,
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Theme.of(context).colorScheme.primary.withAlpha(
+                                150,
+                              ), // TODO: replace with corresponding color from theme
+                            ),
+                          ),
                         ),
                       ),
-                      Text(
-                        service.formatedDate(),
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).colorScheme.primary.withAlpha(
-                            100,
-                          ), // TODO: replace with corresponding color from theme
+                      SizedBox(
+                        width: 110,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Text(
+                            service.formatedDate(),
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Theme.of(context).colorScheme.primary.withAlpha(
+                                100,
+                              ), // TODO: replace with corresponding color from theme
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -157,14 +183,19 @@ class ListingCard extends StatelessWidget {
 
                   const Spacer(),
 
-                  Text(
-                    service.price,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).primaryColor.withAlpha(200),
+                  SizedBox(
+                    width: min(120, service.price.length * 8.1),
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Text(
+                        service.price,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).primaryColor.withAlpha(200),
+                        ),
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 12),
                 ],
               ),
             ],
