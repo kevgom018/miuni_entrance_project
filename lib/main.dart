@@ -13,7 +13,7 @@ import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit
 import 'package:miuni_entrance_project/presentation/cubits/theme/theme_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
-// import 'package:sizer/sizer.dart';
+import 'package:sizer/sizer.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -45,23 +45,22 @@ class MyApp extends StatelessWidget {
       child: Builder(
         builder: (context) {
           return
-          // TODO: use this for reactive sizes.
+          // TODO: use this for remaining reactive sizes.
           // Convert all sizes using these measurements as a reference:
           // height of test device: 874.0
           // width of test device: 402.0
-          // Sizer(
-          // builder: (context, orientation, deviceType) =>
-          MaterialApp(
-            debugShowCheckedModeBanner: false,
-            title: appName,
-            theme: AppTheme.lightTheme,
-            darkTheme: AppTheme.darkTheme,
-            themeMode: context.watch<ThemeCubit>().state is LightThemeState
-                ? ThemeMode.light
-                : ThemeMode.dark,
-            initialRoute: '/',
-            onGenerateRoute: onGenerateRoute,
-            // ),
+          Sizer(
+            builder: (context, orientation, deviceType) => MaterialApp(
+              debugShowCheckedModeBanner: false,
+              title: appName,
+              theme: AppTheme.lightTheme,
+              darkTheme: AppTheme.darkTheme,
+              themeMode: context.watch<ThemeCubit>().state is LightThemeState
+                  ? ThemeMode.light
+                  : ThemeMode.dark,
+              initialRoute: '/',
+              onGenerateRoute: onGenerateRoute,
+            ),
           );
         },
       ),

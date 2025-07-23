@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/data/models/service.dart';
@@ -10,6 +12,7 @@ import 'package:miuni_entrance_project/presentation/blocs/services/remote/remote
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/service/service_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/user_viewer/user_viewer_cubit.dart';
+import 'package:sizer/sizer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ServiceDetailScreen extends StatelessWidget {
@@ -36,20 +39,23 @@ class ServiceDetailScreen extends StatelessWidget {
     final bool saved = savedServices.any((element) => element.id == service.id);
     return Scaffold(
       appBar: AppBar(
-        title: Text("Details", style: TextStyle(fontSize: 30)),
+        title: Text("Details", style: TextStyle(fontSize: min(7.46268656716.w, 3.43249427918.h))),
+        // title: Text("Details", style: TextStyle(fontSize: 30)),
         backgroundColor: Theme.of(context).colorScheme.secondary,
         actions: [
           Visibility(
             visible: user?.id != service.userId,
             replacement: IconButton(
-              padding: EdgeInsets.only(right: 28),
+              padding: EdgeInsets.only(right: 6.96517412935.w),
+              // padding: EdgeInsets.only(right: 28),
               icon: const Icon(Icons.edit),
               onPressed: () {
                 Navigator.pushNamed(context, '/editService');
               },
             ),
             child: IconButton(
-              padding: EdgeInsets.only(right: 28),
+              padding: EdgeInsets.only(right: 6.96517412935.w),
+              // padding: EdgeInsets.only(right: 28),
               icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border),
               onPressed: () {
                 if (saved) {
@@ -80,7 +86,8 @@ class ServiceDetailScreen extends StatelessWidget {
       ),
       backgroundColor: Theme.of(context).primaryColor,
       body: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding: EdgeInsets.symmetric(horizontal: 4.97512437811.w, vertical: 2.28832951945.h),
+        // padding: const EdgeInsets.all(20.0),
         child: Center(
           child: Column(
             children: [
@@ -100,11 +107,14 @@ class ServiceDetailScreen extends StatelessWidget {
                       replacement: Icon(
                         Icons.account_circle_outlined,
                         color: Theme.of(context).colorScheme.secondary,
-                        size: 120,
+                        size: min(29.8507462687.w, 13.7299771167.h),
+                        // size: 120,
                       ),
                       child: Container(
-                        width: 120,
-                        height: 120,
+                        width: min(29.8507462687.w, 13.7299771167.h),
+                        // width: 120,
+                        height: min(29.8507462687.w, 13.7299771167.h),
+                        // height: 120,
                         clipBehavior: Clip.hardEdge,
                         decoration: BoxDecoration(shape: BoxShape.circle),
                         child: Image.network(
@@ -116,18 +126,21 @@ class ServiceDetailScreen extends StatelessWidget {
                   ),
 
                   Padding(
-                    padding: const EdgeInsets.only(left: 12.0),
+                    padding: EdgeInsets.only(left: 2.98507462687.w),
+                    // padding: const EdgeInsets.only(left: 12.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(
-                          width: 230,
+                          width: 57.2139303483.w,
+                          // width: 230,
                           child: SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: Text(
                               service.name,
                               style: TextStyle(
-                                fontSize: 24,
+                                fontSize: min(5.97014925373.w, 2.74599542334.h),
+                                // fontSize: 24,
                                 fontWeight: FontWeight.bold,
                                 color: Theme.of(
                                   context,
@@ -138,13 +151,15 @@ class ServiceDetailScreen extends StatelessWidget {
                         ),
 
                         SizedBox(
-                          width: 230,
+                          width: 57.2139303483.w,
+                          // width: 230,
                           child: SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: Text(
                               service.location,
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: min(3.98009950249.w, 1.83066361556.h),
+                                // fontSize: 16,
                                 color: Theme.of(
                                   context,
                                 ).textTheme.bodyMedium?.color,
@@ -154,13 +169,15 @@ class ServiceDetailScreen extends StatelessWidget {
                         ),
 
                         SizedBox(
-                          width: 230,
+                          width: 57.2139303483.w,
+                          // width: 230,
                           child: SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: Text(
                               service.workerName,
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: min(3.98009950249.w, 1.83066361556.h),
+                                // fontSize: 16,
                                 color: Theme.of(
                                   context,
                                 ).textTheme.bodyMedium?.color,
@@ -169,13 +186,16 @@ class ServiceDetailScreen extends StatelessWidget {
                           ),
                         ),
 
-                        const SizedBox(height: 10),
+                        SizedBox(height: 1.14416475973.h),
+                        // const SizedBox(height: 10),
 
                         Row(
                           children: [
                             SizedBox(
-                              width: 150,
-                              height: 50,
+                              width: 37.3134328358.w,
+                              // width: 150,
+                              height: 5.72082379863.h,
+                              // height: 50,
                               child: TextButton(
                                 style: ButtonStyle(
                                   backgroundColor: WidgetStateProperty.all(
@@ -200,7 +220,8 @@ class ServiceDetailScreen extends StatelessWidget {
                                 child: Text(
                                   " Contact Worker ",
                                   style: TextStyle(
-                                    fontSize: 15,
+                                    fontSize: min(3.73134328358.w, 1.71624713959.h),
+                                    // fontSize: 15,
                                     color: Colors
                                         .white, // TODO: replace with corresponding text color
                                   ),
@@ -215,22 +236,26 @@ class ServiceDetailScreen extends StatelessWidget {
                 ],
               ),
 
-              const SizedBox(height: 10),
+              SizedBox(height: 1.14416475973.h),
+              // const SizedBox(height: 10),
 
               Divider(),
 
-              const SizedBox(height: 10),
+              SizedBox(height: 1.14416475973.h),
+              // const SizedBox(height: 10),
 
               Rater(service: service),
 
-              const SizedBox(height: 20),
+              SizedBox(height: 2.28832951945.h),
+              // const SizedBox(height: 20),
 
               Row(
                 children: [
                   Text(
                     "Description:",
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: min(4.97512437811.w, 2.28832951945.h),
+                      // fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Theme.of(context).textTheme.bodyLarge?.color,
                     ),
@@ -242,17 +267,20 @@ class ServiceDetailScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("Posted: ${service.formatedDate()}"),
-                  const SizedBox(width: 10),
+                  SizedBox(width: 2.48756218905.w),
+                  // const SizedBox(width: 10),
                   Flexible(
                     child: SizedBox(
-                      height: 23,
+                      height: 2.63157894737.h,
+                      // height: 23,
                       child: SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Text(
                           service.price,
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            fontSize: 16,
+                            fontSize: min(3.98009950249.w, 1.83066361556.h),
+                            // fontSize: 16,
                           ),
                         ),
                       ),
@@ -261,26 +289,31 @@ class ServiceDetailScreen extends StatelessWidget {
                 ],
               ),
 
-              const SizedBox(height: 10),
+              SizedBox(height: 1.14416475973.h),
+              // const SizedBox(height: 10),
 
               SizedBox(
-                height: 70,
+                height: 8.00915331808.h,
+                // height: 70,
                 child: SingleChildScrollView(
                   child: Text(
                     service.description,
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(fontSize: min(3.98009950249.w, 1.83066361556.h)),
+                    // style: TextStyle(fontSize: 16),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 10),
+              SizedBox(height: 1.14416475973.h),
+              // const SizedBox(height: 10),
 
               Row(
                 children: [
                   Text(
                     "Images:",
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: min(4.97512437811.w, 2.28832951945.h),
+                      // fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Theme.of(context).textTheme.bodyLarge?.color,
                     ),
@@ -288,14 +321,18 @@ class ServiceDetailScreen extends StatelessWidget {
                 ],
               ),
 
-              const SizedBox(height: 10),
+              SizedBox(height: 1.14416475973.h),
+              // const SizedBox(height: 10),
 
               SizedBox(
-                height: 241, // 242
+                height: 27.6887871854.h,
+                // height: 242,
                 child: GridView.count(
                   crossAxisCount: 3,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
+                  crossAxisSpacing: 1.99004975124.w,
+                  // crossAxisSpacing: 8,
+                  mainAxisSpacing: 0.91533180778.h,
+                  // mainAxisSpacing: 8,
                   shrinkWrap: true,
                   children:
                       (service.imagesUrls != null &&
@@ -303,8 +340,10 @@ class ServiceDetailScreen extends StatelessWidget {
                       ? List.generate(
                           service.imagesUrls!.length,
                           (index) => Container(
-                            width: 80,
-                            height: 80,
+                            width: min(19.9004975124.w, 9.1533180778.h),
+                            // width: 80,
+                            height: min(19.9004975124.w, 9.1533180778.h),
+                            // height: 80,
                             clipBehavior: Clip.hardEdge,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(10),
@@ -317,7 +356,8 @@ class ServiceDetailScreen extends StatelessWidget {
                         )
                       : List.generate(
                           6,
-                          (index) => Icon(Icons.image_outlined, size: 90),
+                          (index) => Icon(Icons.image_outlined, size: min(22.3880597015.w, 10.2974828375.h)),
+                          // (index) => Icon(Icons.image_outlined, size: 90),
                         ),
                 ),
               ),
@@ -340,20 +380,24 @@ class Rater extends StatelessWidget {
         Text(
           "Rate Service: (${service.numVotes})",
           style: TextStyle(
-            fontSize: 20,
+            fontSize: min(4.97512437811.w, 2.28832951945.h),
+            // fontSize: 20,
             fontWeight: FontWeight.bold,
             color: Theme.of(context).textTheme.bodyLarge?.color,
           ),
         ),
         SizedBox(
-          height: 50,
-          width: 250,
+          height: 5.72082379863.h,
+          // height: 50,
+          width: 62.1890547264.w,
+          // width: 250,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: 5,
             itemBuilder: (context, index) {
               return IconButton(
-                iconSize: 50,
+                iconSize: min(12.4378109453.w, 5.72082379863.h),
+                // iconSize: 50,
                 padding: EdgeInsets.all(0),
                 onPressed: () {
                   if (service.userId !=

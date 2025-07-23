@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:miuni_entrance_project/presentation/pages/chat_screen.dart';
 import 'package:miuni_entrance_project/presentation/pages/search_screen.dart';
 import 'package:miuni_entrance_project/presentation/pages/services/create_service_screen.dart';
 import 'package:miuni_entrance_project/presentation/pages/auth/edit_profile_screen.dart';
@@ -102,6 +103,14 @@ Route<MaterialPageRoute> onGenerateRoute(RouteSettings settings) {
     case '/search':
       return PageRouteBuilder(
         pageBuilder: (_, __, ___) => SearchScreen(),
+        transitionsBuilder: (_, animation, __, child) {
+          return FadeTransition(opacity: animation, child: child);
+        },
+      );
+
+    case '/chat':
+      return PageRouteBuilder(
+        pageBuilder: (_, __, ___) => ChatScreen(),
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(opacity: animation, child: child);
         },

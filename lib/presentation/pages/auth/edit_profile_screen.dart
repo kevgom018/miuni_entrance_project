@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,6 +8,7 @@ import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_c
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
 import 'package:miuni_entrance_project/presentation/widgets/form_input_decoration.dart';
 import 'package:miuni_entrance_project/injection_container.dart';
+import 'package:sizer/sizer.dart';
 
 class EditProfileScreen extends StatelessWidget {
   final UserModel user = sl<AuthCubit>().state.user!;
@@ -27,11 +30,13 @@ class EditProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Profile", style: TextStyle(fontSize: 30)),
+        title: Text("Profile", style: TextStyle(fontSize: min(7.46268656716.w, 3.43249427918.h))),
+        // title: Text("Profile", style: TextStyle(fontSize: 30)),
         backgroundColor: Theme.of(context).colorScheme.secondary,
         actions: [
           IconButton(
-            padding: EdgeInsets.only(right: 20),
+            padding: EdgeInsets.only(right: 4.97512437811.w),
+            // padding: EdgeInsets.only(right: 20),
             onPressed: () async {
               if (_formKey.currentState!.validate()) {
                 final name = _nameController.text;
@@ -78,21 +83,23 @@ class EditProfileScreen extends StatelessWidget {
       ),
       backgroundColor: Theme.of(context).primaryColor,
       body: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Center(
+        padding: EdgeInsets.symmetric(horizontal: 4.97512437811.w, vertical: 2.28832951945.h),
+        // padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        child: SingleChildScrollView(
           child: Form(
             key: _formKey,
             child: Column(
               children: [
-                const SizedBox(height: 10),
+                SizedBox(height: 1.14416475973.h),
+                // SizedBox(height: 10),
                 (user.photoUrl != null
                     ? Container(
-                        width: 200,
-                        height: 200,
                         clipBehavior: Clip.hardEdge,
                         decoration: BoxDecoration(shape: BoxShape.circle),
                         child: Image.network(
                           "${user.photoUrl}",
+                          width: min(49.7512437811.w, 22.8832951945.h),
+                          height: min(49.7512437811.w, 22.8832951945.h),
                           fit: BoxFit.cover,
                         ),
                       )
@@ -101,14 +108,17 @@ class EditProfileScreen extends StatelessWidget {
                         color: Theme.of(
                           context,
                         ).colorScheme.secondary.withAlpha(200),
-                        size: 200,
+                        size: min(49.7512437811.w, 22.8832951945.h),
+                        // size: 200,
                       )),
-                const SizedBox(height: 20),
+                SizedBox(height: 2.28832951945.h),
+                // SizedBox(height: 20),
                 ListTile(
                   leading: Icon(Icons.person),
                   title: TextFormField(
                     controller: _nameController,
-                    style: TextStyle(fontSize: 18),
+                    style: TextStyle(fontSize: min(4.4776119403.w, 2.05949656751.h)),
+                    // style: TextStyle(fontSize: 18),
                     decoration: FormInputDecoration(context: context),
                     cursorColor: Theme.of(context).dividerColor,
                   ),
@@ -117,7 +127,8 @@ class EditProfileScreen extends StatelessWidget {
                   leading: Icon(Icons.image_outlined),
                   title: TextFormField(
                     controller: _photoUrlController,
-                    style: TextStyle(fontSize: 18),
+                    style: TextStyle(fontSize: min(4.4776119403.w, 2.05949656751.h)),
+                    // style: TextStyle(fontSize: 18),
                     decoration: FormInputDecoration(context: context),
                     cursorColor: Theme.of(context).dividerColor,
                     keyboardType: TextInputType.url,
@@ -127,7 +138,8 @@ class EditProfileScreen extends StatelessWidget {
                   leading: Icon(Icons.email_outlined),
                   title: TextFormField(
                     controller: _emailController,
-                    style: TextStyle(fontSize: 18),
+                    style: TextStyle(fontSize: min(4.4776119403.w, 2.05949656751.h)),
+                    // style: TextStyle(fontSize: 18),
                     decoration: FormInputDecoration(context: context),
                     cursorColor: Theme.of(context).dividerColor,
                     keyboardType: TextInputType.emailAddress,
@@ -137,7 +149,8 @@ class EditProfileScreen extends StatelessWidget {
                   leading: Icon(Icons.phone),
                   title: TextFormField(
                     controller: _phoneController,
-                    style: TextStyle(fontSize: 18),
+                    style: TextStyle(fontSize: min(4.4776119403.w, 2.05949656751.h)),
+                    // style: TextStyle(fontSize: 18),
                     decoration: FormInputDecoration(context: context),
                     cursorColor: Theme.of(context).dividerColor,
                     keyboardType: TextInputType.phone,
@@ -148,7 +161,8 @@ class EditProfileScreen extends StatelessWidget {
                   title: TextFormField(
                     controller: _passwordController,
                     obscureText: true,
-                    style: TextStyle(fontSize: 18),
+                    style: TextStyle(fontSize: min(4.4776119403.w, 2.05949656751.h)),
+                    // style: TextStyle(fontSize: 18),
                     decoration: FormInputDecoration(
                       context: context,
                       hintText: "New Password (optional)",
@@ -156,7 +170,8 @@ class EditProfileScreen extends StatelessWidget {
                     cursorColor: Theme.of(context).dividerColor,
                   ),
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 2.28832951945.h),
+                // const SizedBox(height: 20),
                 ElevatedButton.icon(
                   onPressed: () {
                     Navigator.pop(context);
@@ -164,11 +179,14 @@ class EditProfileScreen extends StatelessWidget {
                   label: Text("Cancel"),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Theme.of(context).cardColor,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                      vertical: 12,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 5.97014925373.w,
+                      // horizontal: 24,
+                      vertical: 1.37299771167.h,
+                      // vertical: 12,
                     ),
-                    textStyle: const TextStyle(fontSize: 16),
+                    textStyle: TextStyle(fontSize: min(3.98009950249.w, 1.83066361556.h)),
+                    // textStyle: const TextStyle(fontSize: 16),
                   ),
                 ),
               ],

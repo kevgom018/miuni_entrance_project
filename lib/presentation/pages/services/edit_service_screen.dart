@@ -117,7 +117,7 @@ class EditServiceScreen extends StatelessWidget {
       backgroundColor: Theme.of(context).primaryColor,
       body: Padding(
         padding: const EdgeInsets.all(20.0),
-        child: Center(
+        child: SingleChildScrollView(
           child: Form(
             key: _formKey,
             child: Column(

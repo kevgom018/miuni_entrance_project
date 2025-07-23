@@ -15,6 +15,16 @@ class SearchScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final authCubit = context.read<AuthCubit>();
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.pushNamed(
+            context,
+            '/chat'
+          );
+        },
+        backgroundColor: Theme.of(context).colorScheme.secondary,
+        child: Icon(Icons.chat_bubble),
+      ),
       backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
         title: Text(appName, style: TextStyle(fontSize: 30)),

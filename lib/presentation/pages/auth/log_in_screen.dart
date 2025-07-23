@@ -1,8 +1,11 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_cubit.dart';
 import 'package:miuni_entrance_project/presentation/cubits/authentication/auth_state.dart';
 import 'package:miuni_entrance_project/presentation/widgets/form_input_decoration.dart';
+import 'package:sizer/sizer.dart';
 
 class LogInScreen extends StatelessWidget {
   const LogInScreen({super.key});
@@ -12,7 +15,8 @@ class LogInScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
-        title: Text("Log In", style: TextStyle(fontSize: 30)),
+        title: Text("Log In", style: TextStyle(fontSize: min(7.46268656716.w, 3.43249427918.h))),
+        // title: Text("Log In", style: TextStyle(fontSize: 30)),
         backgroundColor: Theme.of(context).colorScheme.secondary,
       ),
       body: SingleChildScrollView(child: Center(child: LogInForm())),
@@ -35,24 +39,29 @@ class _LogInFormState extends State<LogInForm> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: EdgeInsets.symmetric(horizontal: 3.98009950249.w, vertical: 1.83066361556.h),
+      // padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16),
       child: Form(
         key: _formKey,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 20),
+            SizedBox(height: 2.28832951945.h),
+            // const SizedBox(height: 20),
             Container(
               clipBehavior: Clip.hardEdge,
               decoration: BoxDecoration(shape: BoxShape.circle),
               child: Image.asset(
                 'assets/images/logo.png',
-                width: 200,
-                height: 200,
+                width: min(49.7512437811.w, 22.8832951945.h),
+                // width: 200,
+                height: min(49.7512437811.w, 22.8832951945.h),
+                // height: 200,
               ),
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: 2.28832951945.h),
+            // const SizedBox(height: 20),
             TextFormField(
               cursorColor: Theme.of(context).dividerColor,
               controller: _emailController,
@@ -67,7 +76,8 @@ class _LogInFormState extends State<LogInForm> {
                   ? 'Please enter your email'
                   : null,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 1.83066361556.h),
+            // const SizedBox(height: 16),
             TextFormField(
               cursorColor: Theme.of(context).dividerColor,
               controller: _passwordController,
@@ -82,7 +92,8 @@ class _LogInFormState extends State<LogInForm> {
                   ? 'Please enter a password'
                   : null,
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: 2.28832951945.h),
+            // const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () async {
                 if (_formKey.currentState!.validate()) {
@@ -121,9 +132,11 @@ class _LogInFormState extends State<LogInForm> {
                   Theme.of(context).colorScheme.secondary,
                 ),
               ),
-              child: Text('Log In', style: TextStyle(fontSize: 18)),
+              child: Text('Log In', style: TextStyle(fontSize: min(4.4776119403.w, 2.05949656751.h))),
+              // child: Text('Log In', style: TextStyle(fontSize: 18)),
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: 2.28832951945.h),
+            // const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
                 Navigator.of(context).pop();
@@ -131,7 +144,8 @@ class _LogInFormState extends State<LogInForm> {
               style: ButtonStyle(
                 backgroundColor: WidgetStatePropertyAll(Colors.grey),
               ),
-              child: Text('Cancel', style: TextStyle(fontSize: 18)),
+              child: Text('Cancel', style: TextStyle(fontSize: min(4.4776119403.w, 2.05949656751.h))),
+              // child: Text('Cancel', style: TextStyle(fontSize: 18)),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,

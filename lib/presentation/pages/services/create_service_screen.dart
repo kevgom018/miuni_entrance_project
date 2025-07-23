@@ -132,7 +132,6 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                       hintText: 'Where is the service offered?',
                       prefixIcon: Icon(Icons.location_on_outlined),
                     ),
-                    keyboardType: TextInputType.number,
                   ),
                   const SizedBox(height: 16),
                   DropdownMenu(
